@@ -1,8 +1,8 @@
 # AdminPath · Roadmapa administratora IT
 
-[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Dla pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
+[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Biuro i współpraca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro) · [Szkolenia pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
 
-Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 65 narzędzi i zestawów, zadania do portfolio oraz 22 ścieżki potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
+Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 81 narzędzi i zestawów, zadania do portfolio oraz 25 ścieżek potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
 
 ## Jak korzystać
 
@@ -13,9 +13,26 @@ Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie lic
 
 Plan i preferencje, w tym kolejność listy, są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
 
+## [Biuro i współpraca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro)
+
+W lewym menu wybierz **Biuro i współpraca**, aby zobaczyć wszystkie 21 narzędzi biurowych, lub wybierz jedną z sześciu grup. Na telefonie otwórz **Kategorie**. Strzałka obok nagłówka zwija i rozwija grupy.
+
+| Zastosowanie | Co można udostępnić pracownikom |
+| --- | --- |
+| [Poczta i kalendarz](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/poczta) | Thunderbird i Roundcube do istniejących skrzynek. Własny serwer z mailcow lub Postfix i Dovecot |
+| [Pakiety biurowe](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/aplikacje) | LibreOffice i ONLYOFFICE Desktop Editors na komputerze, CryptPad do wspólnej edycji w przeglądarce |
+| [Pliki i storage](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/pliki) | Nextcloud do udostępniania, openmediavault jako dysk sieciowy, Syncthing do synchronizacji i Paperless-ngx do archiwizacji skanów |
+| [Czat i spotkania](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/komunikacja) | Jitsi Meet do wideokonferencji, Zulip lub Element z Synapse do rozmów zespołowych |
+| [Projekty i wiedza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/projekty) | Kanboard do zadań, OpenProject CE do harmonogramów i BookStack do procedur |
+| [Narzędzia do pracy](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro/narzedzia) | Microsoft PowerToys, PDF Arranger, draw.io Desktop i lokalny silnik Ollama |
+
+**Zestaw biurowy dla 50 osób** zakłada, że firma ma już pocztę. Kliknij nazwę aplikacji, aby przejść do jej karty. Przycisk **Dodaj do planu** dopisuje brakujące narzędzia z zestawu i zachowuje wcześniejsze postępy. Koszt serwerów i utrzymania zależy od wybranej architektury. Każde proponowane tu wydanie oprogramowania jest bezpłatne i otwarte.
+
+**Potwierdzenie umiejętności online** obejmuje dwie [ścieżki LibreOffice](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/libreoffice) i [szkolenie OpenProject](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/openproject). The Document Foundation ocenia doświadczenie we wdrożeniach lub prowadzeniu szkoleń. Uzgodnij wideorozmowę z komisją przed przystąpieniem do oceny. [Wymagania TDF](https://www.documentfoundation.org/media/tdf-certificationprerequisites-v3.pdf) podają bezpłatny udział w chwili publikacji i opisują dodatkową ścieżkę z mentoringiem. [OpenProject Certification](https://www.openproject.org/training-and-consulting/#certification) to trzygodzinne szkolenie z certyfikatem za 750 EUR od osoby.
+
 ## [Szkolenia dla pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy)
 
-Widok **Dla pracowników** łączy dwie symulacje phishingu (OFFSEC) i platformę do nauki (TRN). Możesz go też otworzyć z kategorii **Szkolenia** lub **Testy zabezpieczeń**. Podział i oceny nawiązują do [taksonomii ECSO, slajdy 15 i 20](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=20). Każdą kartę liczymy raz.
+Widok **Szkolenia pracowników** łączy dwie symulacje phishingu (OFFSEC) i platformę do nauki (TRN). Możesz go też otworzyć z kategorii **Szkolenia** lub **Testy zabezpieczeń**. Podział i oceny nawiązują do [taksonomii ECSO, slajdy 15 i 20](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=20). Każdą kartę liczymy raz.
 
 | Narzędzie | Kiedy warto je rozważyć | Co sprawdzić |
 | --- | --- | --- |
@@ -35,12 +52,12 @@ Kolejność poniżej odpowiada liczbie gwiazdek w dniu dodania kart. Aktualne wy
 
 | Narzędzie | Kategoria | Co można pokazać klientowi |
 | --- | --- | --- |
-| [Ollama](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/ollama) | Usługi firmowe | Jakość odpowiedzi lokalnego modelu na pytania pracowników |
-| [scrcpy](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/scrcpy) | Usługi firmowe | Procedura pomocy użytkownikowi telefonu z Androidem |
-| [Microsoft PowerToys](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/powertoys) | Fundamenty IT | Profile stanowisk i kontrola dostępnych modułów |
-| [RustDesk](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/rustdesk) | Usługi firmowe | Obsługa zgłoszeń przez własny serwer OSS |
+| [Ollama](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/ollama) | Narzędzia do pracy | Porównanie streszczenia z oryginalnym protokołem spotkania |
+| [scrcpy](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/scrcpy) | Obsługa IT | Procedura pomocy użytkownikowi telefonu z Androidem |
+| [Microsoft PowerToys](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/powertoys) | Narzędzia do pracy | Profile stanowisk i kontrola dostępnych modułów |
+| [RustDesk](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/rustdesk) | Obsługa IT | Obsługa zgłoszeń przez własny serwer OSS |
 | [Uptime Kuma](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/uptime-kuma) | Monitoring | Czas wykrycia przerwy w działaniu firmowego portalu |
-| [Syncthing](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/syncthing) | Usługi firmowe | Rozwiązanie konfliktu wersji dokumentu z dwóch oddziałów |
+| [Syncthing](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/syncthing) | Pliki i storage | Rozwiązanie konfliktu wersji dokumentu z dwóch oddziałów |
 | [Vaultwarden](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/vaultwarden) | Tożsamość i dostęp | Odtworzenie sejfu haseł i przegląd dostępu zespołu |
 | [BorgBackup](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/borgbackup) | Kopie zapasowe | Protokół odtworzenia danych na innym serwerze |
 | [Atomic Red Team](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/atomic-red-team) | Testy zabezpieczeń | Ocena skuteczności detekcji na podstawie raportu |
@@ -48,10 +65,10 @@ Kolejność poniżej odpowiada liczbie gwiazdek w dniu dodania kart. Aktualne wy
 
 ## Odświeżanie gwiazdek GitHuba
 
-W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 63 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
+W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 79 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
 
 - Bez internetu możesz korzystać z ostatnio pobranych wartości lub danych dołączonych do strony. Zwykłe otwarcie strony nie wysyła zapytań do API GitHuba.
-- Przycisk korzysta z [wyszukiwania repozytoriów w publicznym API GitHuba](https://docs.github.com/en/rest/search/search#search-repositories) bez logowania. Pełny odczyt zwykle wymaga 8 zapytań. Brakujące pozycje przeglądarka sprawdza pojedynczo. GitHub stosuje [limity zapytań](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), więc ponowne odświeżenie może wymagać odczekania. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
+- Przycisk korzysta z [wyszukiwania repozytoriów w publicznym API GitHuba](https://docs.github.com/en/rest/search/search#search-repositories) bez logowania. Pełny odczyt zwykle wymaga 10 zapytań. Brakujące pozycje przeglądarka sprawdza pojedynczo. GitHub stosuje [limity zapytań](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), więc ponowne odświeżenie może wymagać odczekania. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
 - Dla każdego narzędzia z licznikiem wskazujemy jedno repozytorium. Dla Linuksa liczymy gwiazdki jądra, dla Proxmox VE kopii kodu panelu i API, dla Tailscale + Headscale serwera Headscale, a dla Postfix + Dovecot projektu Dovecot. Kopie kodu mogą mieć niewiele gwiazdek mimo popularności oprogramowania. Purple Knight i Veeam nie mają tu porównywalnych repozytoriów. Przy sortowaniu według gwiazdek brak danych oznaczamy kreską i umieszczamy na końcu w obu kierunkach.
 
 ## [Mapa nauki Zabbix Certified Specialist 8.0](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/zabbix/zabbix-roadmapa.html)
@@ -64,13 +81,13 @@ Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów.
 
 ## Co oznaczają dane
 
-**Podział.** Źródłem jest prezentacja [ECSO / The Cyberhive Europe, A new Taxonomy for Cybersecurity solutions](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=8), slajdy 7–20. Uwzględniono wszystkie 12 kategorii. ECSO wyłącza ogólną infrastrukturę, dlatego **Fundamenty IT** i **Usługi firmowe** stanowią dwa osobne dodatki. Kolejność nauki, przypisania i oceny są autorskie. Główną funkcję narzędzia oceniamy w realiach małej firmy. Przykładowo Wazuh jest pokazany jako XDR w DnR, a pełni też funkcję SIEM z MON.
+**Podział.** Źródłem jest prezentacja [ECSO / The Cyberhive Europe, A new Taxonomy for Cybersecurity solutions](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=8), slajdy 7–20. Uwzględniono wszystkie 12 kategorii. Zgodnie z [zasadą ze slajdu 7](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=7) poza ECSO pozostają **Fundamenty IT**, **Obsługa IT** i sześć grup obszaru **Biuro i współpraca**. Do biura przeniesiono Nextcloud, Syncthing, Postfix z Dovecotem, PowerToys i Ollamę. Ich identyfikatory i zapisane postępy pozostały bez zmian. Rspamd nadal służy wykrywaniu zagrożeń w poczcie, a RustDesk i scrcpy pomocy technicznej. Kolejność nauki, przypisania i oceny są autorskie. Główną funkcję narzędzia oceniamy w realiach małej firmy. Przykładowo Wazuh jest pokazany jako XDR w DnR, a pełni też funkcję SIEM z MON.
 
 **Oceny 1–10.** Popularność odnosi się do rozpoznawalności i ekosystemu w grupie. Uznanie w produkcji uwzględnia dojrzałość, wsparcie i eksploatację. Wartość w CV dotyczy przydatności kompetencji dla jedynego administratora. To jakościowe wskazówki do porównań zbliżonych zastosowań, bez statystyki udziałów rynkowych lub badania ofert pracy. Lista zbiorcza sortuje według jednego kryterium naraz. Oceny zachowują kontekst kategorii. Gwiazdki pokazują zainteresowanie konkretnym repozytorium, a liczbę wdrożeń trudno z nich wywnioskować.
 
-**Poświadczenia.** Katalog rozdziela 13 ścieżek egzaminacyjnych, 3 kursy z zaświadczeniem i 6 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
+**Poświadczenia.** Katalog rozdziela 15 ścieżek certyfikacji, w tym dwie z oceną doświadczenia przez komisję, 4 kursy z zaświadczeniem i 6 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
 
-**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 62 otwarte pozycje. Wyłącza PingCastle Community ze względu na ograniczenia wykorzystania komercyjnego, Purple Knight i Veeam. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt w proponowanym zestawie to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
+**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 78 otwartych pozycji. Wyłącza PingCastle Community ze względu na ograniczenia wykorzystania komercyjnego, Purple Knight i Veeam. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt w proponowanym zestawie to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
 
 ## Uruchomienie i aktualizacje
 
@@ -97,6 +114,8 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 Otwórz [stronę lokalną](http://127.0.0.1:3000/). Przed publikacją sprawdź sortowanie i odświeżanie na [liście zbiorczej](http://127.0.0.1:3000/#lista), wyszukiwanie, filtry, zapis i pobranie planu, widok mobilny oraz link do [przykładowej karty](http://127.0.0.1:3000/#karta/proxmox).
 
+Sprawdź też [widok biurowy](http://127.0.0.1:3000/#biuro), jego sześć grup i dodawanie zestawu do istniejącego planu.
+
 Po zatwierdzeniu zmian w `main` opublikuj sprawdzoną wersję z lokalnej gałęzi `main` poleceniem `git push origin main main:gh-pages`.
 
 ## Źródła i licencje
@@ -108,3 +127,4 @@ Warunki egzaminów i ceny pochodzą ze stron organizatorów dostępnych na karta
 - [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), [Apache 2.0](licenses/Dashboard-Icons.txt). Ikony produktów podlegają również zasadom odpowiednich projektów.
 - Pozostałe oznaczenia pochodzą z profili GitHub projektów intuitem, Samba, Shuffle, Coraza, OWASP ModSecurity, OpenTelemetry, OCSInventory-NG, DefectDojo, Sleuth Kit, OpenAEV, Juice Shop, WebGoat oraz CTFd. Użyto też ikon ze stron [Suricata](https://suricata.io/) i [Threat Dragon](https://www.threatdragon.com/) oraz logo [ClamAV](https://github.com/Cisco-Talos/clamav).
 - Ikona Moodle pochodzi z Dashboard Icons. Inne oznaczenia pobrano ze stron [Gophish](https://getgophish.com/img/logo.min.svg), [PingCastle](https://www.pingcastle.com/assets/img/favicon.svg), [Atomic Red Team](https://www.atomicredteam.io/), [Purple Knight](https://www.semperis.com/purple-knight/) i [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/settings-ui/Settings.UI/Assets/Settings/logo.png).
+- Ikony biurowe pochodzą z Dashboard Icons i Lucide. [Ikona PDF Arranger](https://github.com/pdfarranger/pdfarranger/blob/main/data/icons/hicolor/scalable/apps/com.github.jeromerobert.pdfarranger.svg) pochodzi z projektu PDF Arranger i jest dołączona w oryginalnej postaci na [licencji GPL-3.0](licenses/PDF-Arranger.txt).

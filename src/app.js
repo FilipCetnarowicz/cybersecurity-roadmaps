@@ -26,12 +26,38 @@ const byID = (id) => tools.find((t) => t.id === id);
 // Skrót tematyczny zachowuje grupę ECSO i oceny każdego narzędzia.
 const staff = {
   id: 'pracownicy',
-  title: 'Dla pracowników',
+  title: 'Szkolenia pracowników',
   icon: 'clipboard-check',
   simulations: ['gophish', 'openaev'],
 };
 const forStaff = (t) => t.id === 'moodle' || staff.simulations.includes(t.id);
-const group = (id) => (id === staff.id ? staff : groups.find((g) => g.id === id));
+const group = (id) => (id === staff.id ? staff : id === office.id ? office : groups.find((g) => g.id === id));
+const officeIDs = new Set(officeGroups.map((g) => g.id));
+const inOffice = (t) => officeIDs.has(t.group);
+function inCategory(t) {
+  if (category === office.id) return inOffice(t);
+  if (category === staff.id) return forStaff(t);
+  return !category || category === t.group;
+}
+const officeAliases = {
+  thunderbird: 'mozilla klient poczty imap kalendarze',
+  roundcube: 'webmail poczta przez przeglądarkę klient poczty imap',
+  mailcow: 'sogo webmail poczta firmowa serwer kalendarze grupowe',
+  libreoffice: 'libre office word excel powerpoint odt ods odf dokumenty',
+  onlyoffice: 'only office word excel powerpoint dokumenty ooxml',
+  cryptpad: 'edytor online formularze współdzielenie dokumenty',
+  nextcloud: 'chmura dysk sieciowy webdav drive synchronizacja next cloud',
+  openmediavault: 'omv open media vault dysk sieciowy udziały samba',
+  syncthing: 'sync folder offline',
+  'paperless-ngx': 'papier skany faktury digitalizacja dms',
+  jitsi: 'wideo wideokonferencje wideorozmowy',
+  element: 'komunikator matrix synapse',
+  bookstack: 'wiki intranet baza wiedzy',
+  openproject: 'open project gantt planowanie',
+  kanboard: 'kanban tablica',
+  pdfarranger: 'pdf arranger łączenie pdfów',
+  drawio: 'draw io diagrams.net schematy diagram',
+};
 const types = {
   exam: 'Egzamin online',
   course: 'Kurs z zaświadczeniem',
@@ -39,6 +65,7 @@ const types = {
   lab: 'Portfolio',
 };
 const typeIcon = { exam: 'award', course: 'graduation-cap', badge: 'badge-check', lab: 'folder-open' };
+const credentialLabel = (c) => (c.tool === 'libreoffice' ? 'Rozmowa online' : types[c.type]);
 const levels = ['', 'Podstawy', 'Rozszerzenie', 'Specjalizacja'];
 const metrics = [
   ['chart-no-axes-column', 'Popularność', 'blue'],
@@ -133,6 +160,11 @@ function starDetail(t) {
     tailscale: 'Serwer Headscale',
     rustdesk: 'Klient RustDesk',
     postfix: 'Serwer Dovecot',
+    thunderbird: 'Repozytorium klienta na komputery',
+    libreoffice: 'Kopia kodu pakietu LibreOffice',
+    element: 'Klient Element Web',
+    mailcow: 'Zestaw mailcow-dockerized',
+    drawio: 'Aplikacja draw.io Desktop',
   }[t.id];
   return `<p class="signal">${starValue(t)} ${source} · ${stars.date(t.github)}${scope ? '<br>' + scope : ''}</p>`;
 }
@@ -187,6 +219,7 @@ const saved = restoredIDs('saved'),
   done = restoredIDs('done');
 let view = current(),
   category = '',
+  officeExpanded = true,
   q = '',
   f = filters(),
   mode = stored('mode', 'map') === 'list' ? 'list' : 'map',
@@ -218,7 +251,7 @@ function filtered() {
       g = group(t.group),
       cs = row.tool ? [row] : courseList(t.id);
     if (
-      (category === staff.id ? !forStaff(t) : category && category !== g.id) ||
+      !inCategory(t) ||
       (f.level && Number(f.level) !== t.level) ||
       (f.software && !t.oss) ||
       (f.done && (f.done === 'yes') !== done.has(t.id))
@@ -233,9 +266,10 @@ function filtered() {
         t.id,
         t.role,
         t.license,
-        g.en,
+        g.en || g.keywords,
         g.id,
         g.title,
+        g.office ? 'biuro biurowe współpraca ' + (officeAliases[t.id] || '') : '',
         ...cs.flatMap((c) => [c.name, c.issuer]),
         t.id === 'openvas' ? 'greenbone gvm' : '',
         t.id === 'purple-knight' ? 'semperis purpleknight active directory entra id okta ispm' : '',
@@ -283,7 +317,7 @@ function header() {
   const [title, subtitle] = {
     mapa: [
       'Roadmapa administratora IT',
-      'Narzędzia open source i certyfikaty online dla administratora firmy do 50 osób.',
+      'Open source i certyfikaty online dla administratora biura do 50 osób.',
     ],
     certyfikaty: [
       'Certyfikaty online',
@@ -329,9 +363,19 @@ function categories() {
     return `<button data-cat="${id}" aria-pressed="${category === id}" ${!n && id ? 'disabled' : ''}>${icon(i, 17)}<span>${name}</span><small>${n}</small></button>`;
   }
   const rows = (arr) => arr.map((g) => cat(g.id, g.icon, g.title, counts[g.id] || 0)).join('');
+  const officeCount = baseList().filter((r) => inOffice(ofTool(r))).length;
+  const officeMenu = officeCount
+    ? `<div class="office-menu">
+    <div class="office-title">${cat(office.id, office.icon, office.title, officeCount)}
+      <button data-fold-office aria-label="Kategorie biurowe" aria-expanded="${officeExpanded}">${icon('chevron-down', 16)}</button>
+    </div>
+    <div class="office-rows" ${officeExpanded ? '' : 'hidden'}>${rows(officeGroups)}</div>
+  </div>`
+    : '';
   return `<div class="cat-title">Kategorie</div>${cat('', 'layout-grid', 'Wszystkie', baseList().length)}
  ${view === 'mapa' ? cat(staff.id, staff.icon, staff.title, tools.filter(forStaff).length) : ''}
- ${rows(groups.filter((g) => !g.page))}
+ ${rows(groups.filter((g) => !g.page && !g.office))}
+ ${officeMenu}
  <div class="rule"></div><div class="cat-source">${link('ECSO / Cyberhive', taxonomy)}</div>
  ${rows(groups.filter((g) => g.page))}`;
 }
@@ -339,7 +383,7 @@ function bar() {
   const num = Object.values(f).filter(Boolean).length;
   $('#bar').innerHTML =
     `<label class="query">${icon('search', 19)}<input type="search" id="query" aria-label="Wyszukaj narzędzie lub certyfikat" autocomplete="off" placeholder="Szukaj narzędzia lub certyfikatu…" value="${escapeHTML(q)}"><kbd>/</kbd></label>
- <button class="control mobile-cats" data-cats>${icon('layers')} ${category ? group(category).title : 'Kategorie'}</button>
+ <button class="control mobile-cats" data-cats>${icon('layers')} ${category === office.id ? 'Biuro' : category === staff.id ? 'Szkolenia' : category ? group(category).title : 'Kategorie'}</button>
  <button class="control filter ${num ? 'has-filter' : ''}" data-filter>${icon('sliders-horizontal', 17)} Filtry${num ? ` <span class="counter">${num}</span>` : ''}</button>
  ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" aria-label="Mapa" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" aria-label="Lista zbiorcza" title="Lista zbiorcza z sortowaniem i gwiazdkami GitHuba" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista<span class="full-label">zbiorcza</span></button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
 }
@@ -374,7 +418,9 @@ function card(t) {
       : 'Egzamin pokrewny'
     : type === 'course'
       ? 'Kurs online'
-      : types[type];
+      : top
+        ? credentialLabel(top)
+        : types.lab;
   return `<article id="card-${t.id}" class="tool ${open ? 'open' : ''} ${done.has(t.id) ? 'complete' : ''}">
  <button data-tool="${t.id}" class="tool-face" aria-expanded="${open}" ${open ? 'aria-controls="details"' : ''}>
  <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${diagram() ? '' : group(t.group).title + ' · '}${t.role}</span></span></span>
@@ -391,7 +437,7 @@ function credentialRow(c, standalone = false) {
   const t = byID(c.tool);
   return `<article class="credential ${standalone ? 'standalone' : ''}">
  ${standalone ? `<div class="cert-label">${logo(t)}<span>${t.name} ${licenseTag(t)}</span>${bookmark(t)}</div>` : ''}
- <div class="mini">${badge(c.type)}${c.related ? '<span class="related">Pokrewne</span>' : ''}<span>${c.issuer}</span></div>
+ <div class="mini">${badge(c.type, credentialLabel(c))}${c.related ? '<span class="related">Pokrewne</span>' : ''}<span>${c.issuer}</span></div>
  <h4>${c.name}</h4>
  <div class="conditions"><b>${icon('tag', 15)}${c.price}</b><span>${icon('clock', 15)}${c.format}</span></div>
  <p>${c.info}</p>${standalone ? studyLink(t) : ''}<div class="links">${link('Program i zapisy', c.url)}${links(c.more)}</div></article>`;
@@ -416,6 +462,23 @@ function details(t) {
  <button class="primary" data-done="${t.id}">${icon('check', 16)}${done.has(t.id) ? 'Cofnij ukończenie' : 'Oznacz jako ukończone'}</button>
  <button class="control" data-share="${t.id}">${icon('link', 16)} Kopiuj link</button>
  <button class="collapse" data-close-card>Zwiń ${icon('chevron-down', 16)}</button></div></section>`;
+}
+function officeGuide() {
+  if (view !== 'mapa' || category !== office.id || q.trim() || f.type || f.cost || f.level || f.direct)
+    return '';
+  const remaining = officePack.filter((id) => !saved.has(id)).length;
+  const links = officePack
+    .map((id) => {
+      const t = byID(id);
+      return `<button data-jump="${id}" title="Przejdź do karty · ${t.name}">${logo(t)}<span>${t.name}</span>${icon('chevron-right', 14)}</button>`;
+    })
+    .join('');
+  return `<section class="office-guide" aria-labelledby="office-heading">
+    <div><h2 id="office-heading">Zestaw biurowy dla 50 osób</h2>
+    <p>Jeśli firma ma już skrzynki pocztowe, zacznij od tych sześciu aplikacji. Thunderbird łączy się z obecną pocztą. Dla usług zespołowych zaplanuj własny serwer.</p></div>
+    <div class="office-shortcuts">${links}</div>
+    ${remaining ? `<button class="control" data-office-pack>${icon('bookmark', 16)} Dodaj do planu (${remaining})</button>` : `<a href="#plan" data-nav="plan">${icon('circle-check', 17)} Zestaw w planie ${icon('arrow-right', 16)}</a>`}
+  </section>`;
 }
 function staffGuide() {
   if (view !== 'mapa') return '';
@@ -447,7 +510,7 @@ function toolGroup(g, ts) {
   }
   const source = g.page ? `<small>${g.id}</small>` : '';
   return `<section class="group ${g.color}" id="group-${g.id}"><h2><span>${icon(g.icon, 19)}${g.title}${source}</span></h2>
- ${category === g.id ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
+ ${category === g.id || category === office.id ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
  ${g.id === 'TRN' && !category && view === 'mapa' ? '<div class="intro-group"><a href="#pracownicy">Szkolenia pracowników i symulacje phishingu ' + icon('arrow-right', 15) + '</a></div>' : ''}
  <div class="branches">${rows}</div></section>`;
 }
@@ -474,17 +537,31 @@ function results() {
       '</div>';
     return;
   }
+  const guide = officeGuide() + staffGuide();
   if (!diagram()) {
-    $('#results').innerHTML = staffGuide() + combinedList(items);
+    $('#results').innerHTML = guide + combinedList(items);
     return;
   }
-  const body = groups
-    .map((g) => {
-      const ts = items.filter((t) => g.id === t.group);
-      return ts.length ? toolGroup(g, ts) : '';
-    })
-    .join('');
-  $('#results').innerHTML = staffGuide() + legend() + '<div class="board tree">' + body + '</div>';
+  // Oddzielamy zastosowania biurowe od ścieżki administratora również na pełnej mapie.
+  const tree = (sections) => {
+    const body = sections
+      .map((g) => {
+        const ts = items.filter((t) => g.id === t.group);
+        return ts.length ? toolGroup(g, ts) : '';
+      })
+      .join('');
+    return body ? '<div class="board tree">' + body + '</div>' : '';
+  };
+  const adminTree = tree(groups.filter((g) => !g.office));
+  const officeTree = tree(officeGroups);
+  const divider =
+    adminTree && officeTree
+      ? `<div class="office-divider">
+    <h2>${icon(office.icon, 20)} ${office.title}</h2>
+    ${view === 'mapa' ? '<a href="#biuro">Zobacz zestaw biurowy ' + icon('arrow-right', 16) + '</a>' : ''}
+  </div>`
+      : '';
+  $('#results').innerHTML = guide + legend() + adminTree + divider + officeTree;
 }
 function render() {
   header();
@@ -514,7 +591,7 @@ function filterDialog() {
     )
       .map(([v, s]) => `<option value="${v}" ${f[key] === v ? 'selected' : ''}>${s}</option>`)
       .join('')}</select></label>`;
-  const available = { ...types };
+  const available = { ...types, exam: 'Egzamin lub rozmowa online' };
   if (view === 'certyfikaty') delete available.lab;
   dialog(
     'Filtry',
@@ -566,12 +643,12 @@ function method() {
  <p>Gwiazdki pokazują zainteresowanie repozytorium. Liczba wdrożeń i ocena popularności w kategorii to odrębne informacje. Każda karta wskazuje źródło i datę odczytu. Dla zestawów liczymy jedno repozytorium, np. Headscale lub Dovecot. Kopie kodu na GitHubie, np. panel Proxmox VE, mogą mieć mniej gwiazdek. Kreska oznacza brak danych.</p>
  <p>W widoku listy wybierz „Odśwież gwiazdki”. Przeglądarka pobierze dane z publicznego API GitHuba i zapamięta je lokalnie. Jeśli GitHub ograniczy liczbę zapytań lub połączenie zostanie przerwane, przy brakujących odczytach pozostaną poprzednie wartości.</p>
  <h3>Poświadczenia i opłaty</h3>
- ${['Certyfikacja z egzaminem zdalnym. Praktyka i testy są opisane osobno.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
+ ${['Certyfikacja z egzaminem zdalnym. Przy LibreOffice komisja ocenia portfolio i prowadzi rozmowę online w uzgodnionym terminie.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
  <p>Poza OSS są trzy oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny. PingCastle Community udostępnia kod, ale bezpłatna licencja obejmuje audyt własnej organizacji. Audyt klienta wymaga osobnej płatnej licencji. Veeam to płatny backup. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
  <h3>Taksonomia i źródła</h3>
- <p>„Dla pracowników” łączy symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Każde narzędzie liczymy raz, w jego kategorii ECSO.</p>
- <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=8')} definiuje 12 funkcjonalnych kategorii bezpieczeństwa (slajdy 8–20). Fundamenty IT i Usługi firmowe to dwa dodatki spoza taksonomii. Przypisania i oceny są niezależną interpretacją według głównego zastosowania w tej firmie.</p>
+ <p>„Szkolenia pracowników” łączą symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Każde narzędzie liczymy raz, w jego kategorii ECSO.</p>
+ <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=7')} wyłącza z taksonomii rozwiązania, których głównym celem jest ogólna obsługa IT lub praca w aplikacji (slajd 7). Dlatego Fundamenty IT, Obsługa IT oraz sześć grup w sekcji Biuro i współpraca są dodatkiem do 12 kategorii bezpieczeństwa. O przypisaniu decyduje główne zastosowanie. Przykładowo poczta należy do biura, a filtrowanie spamu do detekcji i reakcji.</p>
  <p>W każdej karcie znajdziesz stronę projektu, a przy poświadczeniu ofertę organizatora. Dane i ceny zebrano ${stamp}. Dostępność może się zmienić. ${link('Źródła i licencje', repository + '#źródła-i-licencje')}</p>`,
   );
 }
@@ -602,7 +679,7 @@ function exportPlan() {
             '](' +
             c.url +
             ') · ' +
-            types[c.type] +
+            credentialLabel(c) +
             ' · ' +
             c.price +
             (c.related ? ' · pokrewne' : ''),
@@ -623,6 +700,8 @@ function clear() {
   q = '';
 }
 function mapRoute() {
+  if (category === office.id) return '#biuro';
+  if (officeIDs.has(category)) return '#biuro/' + category;
   return category === staff.id ? '#pracownicy' : mode === 'list' ? '#lista' : '#mapa';
 }
 function change(page) {
@@ -678,11 +757,27 @@ document.addEventListener('click', (event) => {
     } catch {}
     header();
     $('[data-theme]').focus({ preventScroll: true });
+  } else if ('foldOffice' in d) {
+    officeExpanded = !officeExpanded;
+    for (const button of $$('[data-fold-office]')) {
+      button.setAttribute('aria-expanded', String(officeExpanded));
+      button.closest('.office-menu').querySelector('.office-rows').hidden = !officeExpanded;
+    }
+  } else if ('jump' in d) {
+    if (expanded !== d.jump) setExpanded(d.jump);
+    const card = $('#card-' + d.jump);
+    card.scrollIntoView({ block: 'start' });
+    card.querySelector('[data-tool]').focus({ preventScroll: true });
+  } else if ('officePack' in d) {
+    for (const id of officePack) saved.add(id);
+    if (persistPlan()) toast('Zestaw biurowy jest w Twoim planie');
+    change('plan');
   } else if ('tool' in d) setExpanded(d.tool);
   else if ('closeCard' in d) setExpanded(expanded);
   else if ('cat' in d) {
     if (modal.open) modal.close();
     category = d.cat;
+    if (category === office.id) officeExpanded = true;
     expanded = '';
     if (view === 'mapa') history.replaceState(null, '', mapRoute());
     render();
@@ -796,11 +891,15 @@ function restorePage() {
   if (location.hash === '#lista') mode = 'list';
   else if (location.hash === '#mapa') mode = 'map';
   else if (location.hash === '#pracownicy') category = staff.id;
+  else if (location.hash === '#biuro') category = office.id;
+  else if (location.hash.startsWith('#biuro/') && officeIDs.has(location.hash.slice(7)))
+    category = location.hash.slice(7);
+  if (category === office.id || officeIDs.has(category)) officeExpanded = true;
   const deep = location.hash.startsWith('#karta/') && byID(location.hash.slice(7));
   if (deep) expanded = deep.id;
   render();
   if (deep) $('#card-' + deep.id).scrollIntoView({ block: 'start' });
-  else if (category === staff.id) $('.layout').scrollIntoView({ block: 'start' });
+  else if (category) $('.layout').scrollIntoView({ block: 'start' });
   else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', restorePage);

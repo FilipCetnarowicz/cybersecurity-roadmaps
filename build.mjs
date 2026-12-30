@@ -6,12 +6,19 @@ const text = (path) => read(path, 'utf8');
 const src = (file) => text('src/' + file);
 const data = src('data.js'),
   credentials = src('credentials.js');
-const { tools, groups, certs } = runInNewContext(
-  data + '\n' + credentials + '\n;({tools,groups,certs:credentials})',
+const { tools, groups, certs, officePack } = runInNewContext(
+  data + '\n' + credentials + '\n;({tools,groups,certs:credentials,officePack})',
 );
 const ids = new Set(tools.map((t) => t.id));
 assert.equal(ids.size, tools.length);
+assert.equal(new Set(groups.map((g) => g.id)).size, groups.length);
 assert.equal(groups.filter((g) => g.page).length, 12);
+const officeGroups = groups.filter((g) => g.office);
+const officeTools = tools.filter((t) => officeGroups.some((g) => t.group === g.id));
+assert.ok(officeGroups.every((g) => !g.page && officeTools.some((t) => t.group === g.id)));
+assert.ok(officeTools.every((t) => t.oss && !t.paid));
+assert.equal(new Set(officePack).size, officePack.length);
+assert.ok(officePack.every((id) => officeTools.some((t) => t.id === id)));
 const https = (url) => assert.ok(new URL(url).protocol === 'https:', url);
 for (const t of tools) {
   assert.ok(groups.some((g) => g.id === t.group));
@@ -41,7 +48,15 @@ for (const file of readdirSync('assets/brands')) {
   brands[id] = 'data:image/' + mime + ';base64,' + read('assets/brands/' + file, 'base64');
 }
 for (const id of ids) assert.ok(brands[id], id);
-const sprite = text('assets/icons.svg').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1];
+const symbols = (path) => text(path).match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1];
+const sprite = symbols('assets/icons.svg');
+const licenses = (files) =>
+  files
+    .sort()
+    .map((file) => text('licenses/' + file))
+    .join('\n')
+    .replaceAll('--', '- -');
+const licenseFiles = readdirSync('licenses');
 const css = src('style.css').replace(/@@(latin(?:-ext)?)@@/g, (_, name) =>
   read('assets/fonts/' + name + '.woff2', 'base64'),
 );
@@ -54,12 +69,8 @@ const fields = {
   HERO: src('hero.svg'),
   MARK: read('src/mark.svg', 'base64'),
   BRANDS: JSON.stringify(brands),
-  SPRITE: sprite,
-  LICENSES: readdirSync('licenses')
-    .sort()
-    .map((file) => text('licenses/' + file))
-    .join('\n')
-    .replaceAll('--', '- -'),
+  SPRITE: sprite + symbols('assets/office-icons.svg'),
+  LICENSES: licenses(licenseFiles),
 };
 const html = src('template.html').replace(/@([A-Z]+)@/g, (_, key) => {
   assert.ok(fields[key], key);
@@ -101,7 +112,8 @@ const zfields = {
   LOGO: read('assets/brands/zabbix.svg', 'base64'),
   FONTS: css.substring(0, css.indexOf(':root')),
   CSS: zfile('styl.css'),
-  SPRITE: sprite + zfile('ikony.svg').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1],
+  SPRITE: sprite + symbols('zabbix/zabbix-ikony.svg'),
+  LICENSES: licenses(licenseFiles.filter((file) => file !== 'PDF-Arranger.txt')),
   DATA: zdata,
   APP: zapp,
 };

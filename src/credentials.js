@@ -262,6 +262,43 @@ credential(
   {},
   true,
 );
+const tdf = 'https://www.documentfoundation.org/';
+const libreInfo = {
+  'Wymagania i opłaty (PDF)': tdf + 'media/tdf-certificationprerequisites-v3.pdf',
+  'Tryb rozmowy': tdf + 'certification-qna/',
+};
+credential(
+  'libreoffice',
+  'exam',
+  'The Document Foundation',
+  'LibreOffice Certified Migration Professional',
+  '0 zł',
+  'Ocena portfolio i wideorozmowa po uzgodnieniu',
+  'Dla osób prowadzących migracje. Przedstaw plan wdrożenia, testy zgodności i wyniki pilotażu. Komisja zatwierdza zgłoszenie i ocenia doświadczenie po angielsku. Poproś o sesję zdalną i potwierdź termin. Ścieżka dla osób bez wymaganej praktyki obejmuje co najmniej sześć miesięcy mentoringu. Dokument wymagań podaje obecnie brak opłat. Sprawdź warunki przy zgłoszeniu.',
+  tdf + 'certification-program/',
+  libreInfo,
+);
+credential(
+  'libreoffice',
+  'exam',
+  'The Document Foundation',
+  'LibreOffice Certified Professional Trainer',
+  '0 zł',
+  'Ocena portfolio i wideorozmowa po uzgodnieniu',
+  'Dla trenerów prowadzących zajęcia grupowe. Przygotuj program, ćwiczenia i dowody przeprowadzonych szkoleń. Komisja zatwierdza zgłoszenie. Uzgodnij ocenę online w języku angielskim. Bez wymaganej praktyki przewidziano co najmniej sześć miesięcy mentoringu. Dokument wymagań podaje obecnie brak opłat. Potwierdź je przy zgłoszeniu.',
+  tdf + 'certification-program/',
+  libreInfo,
+);
+credential(
+  'openproject',
+  'course',
+  'OpenProject GmbH',
+  'OpenProject Certification',
+  '750 EUR / os.',
+  'Wideokonferencja · 3 godz.',
+  'Szkolenie z certyfikatem potwierdzającym znajomość OpenProject. Organizator wymaga podstawowej praktyki. Sesja obejmuje konfigurację projektów, uprawnienia i pracę z modułami. Producent nie wymienia osobnego egzaminu. Opłata dotyczy szkolenia, a edycja Community jest bezpłatna.',
+  'https://www.openproject.org/training-and-consulting/#certification',
+);
 const extra = {
   gophish:
     'Pokaż zanonimizowane podsumowanie ćwiczenia i sposób oceny efektów szkolenia. Dołącz uzasadnienie decyzji, czy stan utrzymania projektu pozwala na użycie go w firmie.',
