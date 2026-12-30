@@ -1,6 +1,6 @@
 # AdminPath · Roadmapa administratora IT
 
-[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
+[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
 
 Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 52 narzędzia i zestawy, zadania do portfolio oraz 21 ścieżek potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
 
@@ -8,10 +8,18 @@ Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie lic
 
 1. Otwórz **Plan na 12 tygodni**, by poznać proponowaną kolejność i dodać osiem narzędzi startowych.
 2. Wybierz kategorię albo użyj klawisza `/` i wpisz nazwę programu, skrót lub kod egzaminu. Kliknięcie karty rozwija opis. Klawisz Esc zamyka okno lub zwija opis.
-3. Porównuj rozwiązania w ramach tej samej kategorii. W filtrach możesz posortować narzędzia wewnątrz każdej grupy. Widok listy ułatwia porównanie wielu wyników.
+3. Wybierz **Lista zbiorcza** i **Wszystkie**, aby zobaczyć narzędzia ze wszystkich kategorii w jednej kolejności. Kliknij **Gwiazdki GitHub**, **Popularność**, **Uznanie w produkcji**, **Wartość w CV** lub **Nazwa**. Ponowne kliknięcie zmienia kierunek. Na telefonie służą do tego pole wyboru i przycisk ze strzałką. Wyszukiwanie i filtry zawężają listę. Widok **Mapa** zachowuje podział na grupy i osobne sortowanie w każdej z nich.
 4. Użyj zakładki, aby zapisać narzędzie. Wykonaj zadanie, zachowaj zanonimizowany dowód i oznacz pozycję jako ukończoną. Możesz pobrać plan w formacie Markdown.
 
-Plan i preferencje są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
+Plan i preferencje, w tym kolejność listy, są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
+
+## Odświeżanie gwiazdek GitHuba
+
+W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 51 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
+
+- Bez internetu możesz korzystać z ostatnio pobranych wartości lub danych dołączonych do strony. Zwykłe otwarcie strony nie wysyła zapytań do API GitHuba.
+- Przycisk korzysta z [publicznego API GitHuba](https://docs.github.com/en/rest/repos/repos#get-a-repository) bez logowania. Jeden pełny odczyt wymaga 51 zapytań. [Limit GitHuba](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) wynosi zwykle 60 zapytań na godzinę z jednego adresu IP. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
+- Dla każdego narzędzia wskazujemy jedno repozytorium. Dla Linuksa liczymy gwiazdki jądra, dla Proxmox VE kopii kodu panelu i API, dla Tailscale + Headscale serwera Headscale, a dla Postfix + Dovecot projektu Dovecot. Kopie kodu mogą mieć niewiele gwiazdek mimo popularności oprogramowania. Veeam nie ma tu porównywalnego repozytorium. Przy sortowaniu według gwiazdek brak danych oznaczamy kreską i umieszczamy na końcu w obu kierunkach.
 
 ## [Mapa nauki Zabbix Certified Specialist 8.0](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/zabbix/zabbix-roadmapa.html)
 
@@ -25,7 +33,7 @@ Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów.
 
 **Podział.** Źródłem jest prezentacja [ECSO / The Cyberhive Europe, A new Taxonomy for Cybersecurity solutions](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=8), slajdy 7–20. Uwzględniono wszystkie 12 kategorii. ECSO wyłącza ogólną infrastrukturę, dlatego **Fundamenty IT** i **Usługi firmowe** stanowią dwa osobne dodatki. Kolejność nauki, przypisania i oceny są autorskie. Główną funkcję narzędzia oceniamy w realiach małej firmy. Przykładowo Wazuh jest pokazany jako XDR w DnR, a pełni też funkcję SIEM z MON.
 
-**Oceny 1–10.** Popularność odnosi się do rozpoznawalności i ekosystemu w grupie. Uznanie w produkcji uwzględnia dojrzałość, wsparcie i eksploatację. Wartość w CV dotyczy przydatności kompetencji dla jedynego administratora. To jakościowe wskazówki do porównań zbliżonych zastosowań, bez statystyki udziałów rynkowych lub badania ofert pracy. Nie ma łącznego rankingu między grupami. Gwiazdki wskazanych repozytoriów są osobnym, przybliżonym sygnałem zainteresowania społeczności. Liczby mogą się zmieniać.
+**Oceny 1–10.** Popularność odnosi się do rozpoznawalności i ekosystemu w grupie. Uznanie w produkcji uwzględnia dojrzałość, wsparcie i eksploatację. Wartość w CV dotyczy przydatności kompetencji dla jedynego administratora. To jakościowe wskazówki do porównań zbliżonych zastosowań, bez statystyki udziałów rynkowych lub badania ofert pracy. Lista zbiorcza sortuje według jednego kryterium naraz. Oceny zachowują kontekst kategorii. Gwiazdki pokazują zainteresowanie konkretnym repozytorium, a liczbę wdrożeń trudno z nich wywnioskować.
 
 **Poświadczenia.** Katalog rozdziela 13 ścieżek egzaminacyjnych, 3 kursy z zaświadczeniem i 5 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
 
@@ -33,9 +41,10 @@ Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów.
 
 ## Uruchomienie i aktualizacje
 
-Gotowy [index.html](index.html) zawiera skrypty, czcionki, style i ikony. Można go pobrać i otworzyć offline w przeglądarce z włączonym JavaScriptem. Odnośniki do źródeł wymagają połączenia z internetem. Źródła są w gałęzi `main`. GitHub Pages publikuje zawartość katalogu głównego gałęzi `gh-pages`.
+Gotowy [index.html](index.html) zawiera skrypty, czcionki, style i ikony. Można go pobrać i otworzyć offline w przeglądarce z włączonym JavaScriptem. Odnośniki do źródeł i odświeżanie gwiazdek wymagają połączenia z internetem. Źródła są w gałęzi `main`. GitHub Pages publikuje zawartość katalogu głównego gałęzi `gh-pages`.
 
 - [src/data.js](src/data.js) zawiera grupy, opisy, metryki, wersje licencji i odnośniki do projektów.
+- [src/github.js](src/github.js) pobiera i zapisuje lokalnie liczby gwiazdek. W [src/data.js](src/data.js) wartości początkowe podano w sztukach.
 - [src/credentials.js](src/credentials.js) zawiera poświadczenia, ceny i odnośniki organizatorów.
 - [src/app.js](src/app.js) obsługuje interakcje i datę przeglądu danych. Szablon, ilustracja i style znajdują się w [src](src/).
 - [build.mjs](build.mjs) sprawdza poprawność danych i składa obie strony. Wymaga Node.js 20+ i nie pobiera zależności.
@@ -46,12 +55,14 @@ Po zmianie źródeł wykonaj poniższe polecenia w katalogu repozytorium i doł�
 
 ```sh
 node --check src/app.js
+node --check src/github.js
+node --test
 node --check zabbix/zabbix-aplikacja.js
 node build.mjs
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-Otwórz [stronę lokalną](http://127.0.0.1:3000/). Przed publikacją sprawdź wyszukiwanie, filtry, zapis i pobranie planu, widok mobilny oraz link do [przykładowej karty](http://127.0.0.1:3000/#karta/proxmox).
+Otwórz [stronę lokalną](http://127.0.0.1:3000/). Przed publikacją sprawdź sortowanie i odświeżanie na [liście zbiorczej](http://127.0.0.1:3000/#lista), wyszukiwanie, filtry, zapis i pobranie planu, widok mobilny oraz link do [przykładowej karty](http://127.0.0.1:3000/#karta/proxmox).
 
 Po zatwierdzeniu zmian w `main` opublikuj sprawdzoną wersję z lokalnej gałęzi `main` poleceniem `git push origin main main:gh-pages`.
 

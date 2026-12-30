@@ -922,21 +922,6 @@ aside {
   padding: 0 20px 20px;
   background: var(--canvas);
 }
-.list h2 {
-  justify-content: flex-start;
-  padding: 24px 0 8px;
-}
-.list h2 .i {
-  color: var(--tone);
-}
-.list h2 small {
-  background: var(--node);
-  color: white;
-}
-.list .intro-group {
-  text-align: left;
-  margin: 2px 0 15px;
-}
 .list .row {
   margin-top: 9px;
 }
@@ -1770,9 +1755,6 @@ select {
   .list .badge .i {
     display: none;
   }
-  .list h2 {
-    padding-top: 17px;
-  }
   .details {
     padding: 16px 14px;
   }
@@ -1993,6 +1975,339 @@ select {
   }
   .detail-bottom .primary {
     order: -1;
+  }
+}
+
+/* Zbiorcza lista narzędzi */
+.full-label {
+  margin-left: -5px;
+}
+.sort-bar,
+.sort-buttons,
+.list-header,
+.list-header h2,
+.star-value,
+.sort-arrow {
+  display: flex;
+  align-items: center;
+}
+.sort-bar {
+  gap: 10px;
+  padding: 13px 0;
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.sort-caption {
+  font-weight: 550;
+  margin-right: 2px;
+}
+.sort-buttons {
+  gap: 4px;
+}
+.sort-buttons button,
+.sort-help {
+  min-height: 34px;
+  gap: 6px;
+  padding: 0 10px;
+  font-weight: 540;
+  border-radius: 8px;
+}
+.sort-bar button:hover,
+.sort-buttons button[aria-pressed='true'] {
+  color: var(--link);
+  background: var(--tint);
+}
+.sort-buttons button[aria-pressed='true'] {
+  font-weight: 650;
+}
+.sort-buttons button > .i {
+  color: var(--tone);
+  stroke-width: 2.2;
+}
+.sort-arrow .i {
+  stroke-width: 2.6;
+}
+.sort-arrow.down {
+  transform: rotate(180deg);
+}
+.sort-help {
+  margin-left: auto;
+}
+.sort-bar select,
+[data-direction] {
+  display: none;
+}
+.list-header {
+  gap: 15px;
+  justify-content: space-between;
+  padding: 15px 0 6px;
+}
+.list-header h2 {
+  margin: 0;
+  flex-shrink: 0;
+  gap: 9px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  font-weight: 670;
+}
+.list-header h2 span {
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--link);
+  padding: 3px 7px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+#star-update {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.45;
+  text-align: right;
+  margin-left: auto;
+}
+[data-refresh-stars] {
+  flex: none;
+  gap: 7px;
+  height: 36px;
+  font-size: 12.5px;
+  padding-inline: 12px;
+}
+[data-refresh-stars]:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.star-value {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+.star-value .i,
+.sort-buttons .gold > .i {
+  fill: #ffde84;
+  color: #ad6800;
+}
+.dark .star-value .i,
+.dark .sort-buttons .gold > .i {
+  color: #ffdc79;
+  fill: #705326;
+}
+.star-value.missing,
+.star-value.missing .i {
+  color: var(--sub);
+  fill: none;
+}
+.signal .star-value {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.list .tool-main {
+  min-width: 0;
+}
+.list .tool-foot > .star-value {
+  min-width: 82px;
+  justify-content: flex-end;
+}
+.list .scores [data-metric] {
+  justify-content: center;
+}
+.list[data-sorted='stars'] .tool-foot > .star-value:not(.missing) {
+  color: var(--ink);
+  font-weight: 680;
+}
+.list[data-sorted='1'] [data-metric='1'],
+.list[data-sorted='2'] [data-metric='2'],
+.list[data-sorted='3'] [data-metric='3'] {
+  border-radius: 4px;
+  background: var(--tint);
+  box-shadow: 0 0 0 4px var(--tint);
+  color: var(--ink);
+}
+@media (max-width: 1180px) {
+  .sort-caption {
+    display: none;
+  }
+  .sort-buttons button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1060px) {
+  .full-label {
+    display: none;
+  }
+}
+@media (max-width: 875px) {
+  .sort-buttons {
+    display: none;
+  }
+  .sort-bar select,
+  [data-direction] {
+    display: flex;
+    height: 37px;
+    align-items: center;
+    background: var(--card);
+    border-radius: 9px;
+    border: 1px solid var(--edge);
+    color: var(--text);
+    padding: 0 10px;
+    font-size: 13px;
+    min-width: 0;
+    font-weight: 550;
+  }
+  .sort-caption {
+    display: block;
+  }
+  .sort-bar select {
+    flex: 1;
+    max-width: 235px;
+    cursor: pointer;
+  }
+  .sort-bar {
+    gap: 8px;
+  }
+  .list-header {
+    gap: 10px;
+  }
+  .list-header h2 {
+    font-size: 15px;
+  }
+  .list-header h2 span {
+    font-size: 11px;
+  }
+  .list .tool-foot > .star-value {
+    min-width: 70px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 720px) {
+  .list-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 8px;
+    padding: 10px 3px 4px;
+  }
+  .list-header h2 {
+    gap: 6px;
+    font-size: 14px;
+  }
+  #star-update {
+    grid-row: 2;
+    grid-column: span 2;
+    text-align: left;
+    margin: 0;
+    font-size: 11.5px;
+  }
+  [data-refresh-stars] {
+    height: 33px;
+    padding-inline: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  [data-refresh-stars] .i {
+    width: 15px;
+  }
+  .list .tool-face {
+    gap: 11px 6px;
+  }
+  .list .tool-foot > .star-value {
+    min-width: 0;
+  }
+  .list .tool-foot {
+    gap: 12px;
+  }
+  .list .scores {
+    gap: 10px;
+  }
+  .list .badges {
+    max-width: none;
+  }
+  .list .tool-face .name > span {
+    font-size: 12px;
+  }
+  .star-value .i {
+    width: 14px;
+  }
+  .sort-bar select {
+    max-width: none;
+  }
+  .sort-help {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 480px) {
+  .sort-caption {
+    display: none;
+  }
+  .list .tool-face {
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+    gap: 8px;
+  }
+  .list .badges {
+    grid-row: 2;
+    grid-column: 1;
+    max-width: 100%;
+    margin-right: 78px;
+  }
+  .list .tool-foot {
+    display: contents;
+  }
+  .list .chev {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+  }
+  .list .tool-foot > .star-value {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    justify-self: end;
+    align-self: center;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .list .scores {
+    grid-row: 3;
+    grid-column: 1;
+    gap: 21px;
+    padding-top: 9px;
+    border-top: 1px solid var(--soft);
+    width: calc(100% + 26px);
+  }
+  .list .scores span {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .list .scores .i {
+    width: 16px;
+  }
+  .list .chev {
+    padding-top: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .list-header h2 {
+    font-size: 12px;
+    gap: 4px;
+  }
+  [data-refresh-stars] {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  [data-refresh-stars] .i {
+    display: none;
+  }
+  .sort-bar select,
+  [data-direction] {
+    font-size: 12px;
+    padding-inline: 7px;
+    gap: 5px;
   }
 }
 </style>
@@ -2454,11 +2769,25 @@ const groups = [
 
 // Kolejność ocen: popularność w grupie, uznanie produkcyjne, użyteczność w CV.
 // Poziom 1 – rdzeń, 2 – rozszerzenie, 3 – specjalizacja. Oceny są opinią redakcyjną.
+// Pełne liczby gwiazdek na dzień przeglądu. Jedno repozytorium na narzędzie.
+// Dla produktów z osobną stroną projektu wskazujemy źródło licznika wprost.
+const starSnapshot = '30.12.2026';
+const starSources = {
+  tux: 'torvalds/linux',
+  proxmox: 'proxmox/pve-manager',
+  'proxmox-backup-server': 'proxmox/proxmox-backup',
+  wireguard: 'WireGuard/wireguard-tools',
+  postfix: 'dovecot/core',
+  postgresql: 'postgres/postgres',
+  caldera: 'apache/caldera',
+};
 const tools = [];
 function tool(group, id, name, role, license, scores, level, repo, stars, why, proof, refs = {}) {
   const paid = id === 'veeam';
-  const url = repo.startsWith('https:') ? repo : 'https://github.com/' + repo;
-  tools.push({ group, id, name, role, license, scores, level, url, stars, why, proof, refs, paid });
+  const projectSite = repo.startsWith('https:');
+  const url = projectSite ? repo : 'https://github.com/' + repo;
+  const github = projectSite ? starSources[id] ?? null : repo;
+  tools.push({ group, id, name, role, license, scores, level, url, github, stars, why, proof, refs, paid });
 }
 tool(
   'IT',
@@ -2469,7 +2798,7 @@ tool(
   [10, 10, 10],
   1,
   'https://www.debian.org/',
-  null,
+  258417,
   'Na Linuksie uruchomisz większość usług z tej mapy. Znajomość uprawnień, dzienników i sieci przydaje się przy każdej awarii. Debian w wariancie main pozwala oprzeć serwer na wolnym oprogramowaniu.',
   'Przygotuj szablon serwera Debian, harmonogram aktualizacji i instrukcję przywrócenia usługi po błędnej zmianie. Sprawdź, czy inna osoba potrafi z niej skorzystać.',
   { 'Jądro Linux': 'https://github.com/torvalds/linux' },
@@ -2483,7 +2812,7 @@ tool(
   [9, 9, 10],
   1,
   'https://www.proxmox.com/en/products/proxmox-virtual-environment/overview',
-  null,
+  123,
   'Maszyny KVM i kontenery LXC pozwalają rozdzielić usługi na wspólnym sprzęcie. Brak opłat licencyjnych obniża próg wejścia. Jeden host nadal oznacza pojedynczy punkt awarii, a repozytorium bez subskrypcji ma krótszy cykl testów.',
   'Pokaż schemat sieci i magazynów danych, szablon VM oraz protokół odtworzenia całej maszyny na innym hoście. Podaj zmierzony czas przerwy.',
   { 'Repozytoria pakietów': 'https://pve.proxmox.com/wiki/Package_Repositories' },
@@ -2497,7 +2826,7 @@ tool(
   [8, 9, 8],
   1,
   'netbox-community/netbox',
-  22.2,
+  22231,
   'Ewidencja adresów IP, sieci VLAN, urządzeń i połączeń pomaga przy zmianach i zastępstwach. Dojrzałe API ułatwia automatyzację, ale w małej sieci opłaca się rejestrować tylko dane, które ktoś aktualizuje.',
   'Udokumentuj fikcyjne biuro, magazyn i łącze zapasowe. Wyeksportuj listę urządzeń do inwentarza Ansible i pokaż, jak wykryjesz różnice.',
   { 'Szkolenia NetBox Labs': 'https://netboxlabs.com/netbox-training/' },
@@ -2511,7 +2840,7 @@ tool(
   [8, 9, 9],
   1,
   'https://www.proxmox.com/en/products/proxmox-backup-server/overview',
-  null,
+  271,
   'Dedupikacja, weryfikacja i integracja z Proxmox VE upraszczają codzienne kopie. Najwięcej daje w środowisku Proxmox. Oddziel zasoby dyskowe, uprawnienia i miejsce przechowywania kolejnej kopii.',
   'Odtwórz VM w izolowanej sieci. Sprawdź spójność danych aplikacji, ustal faktyczny punkt odzysku i opisz sposób odzyskania klucza po utracie hosta.',
   { 'Dokumentacja PBS': 'https://pbs.proxmox.com/docs/' },
@@ -2525,7 +2854,7 @@ tool(
   [8, 8, 8],
   1,
   'restic/restic',
-  38.4,
+  38384,
   'Sprawdza się przy plikach na serwerach i komputerach. Dobrze współpracuje ze skryptami i różnymi magazynami. O spójny eksport działającej bazy i raport błędów musisz zadbać oddzielnie.',
   'Przywróć trzy wersje dokumentu i kopię eksportu bazy do pustej lokalizacji. Udokumentuj próbę z nowego urządzenia oraz reakcję na brak nocnej kopii.',
 );
@@ -2551,7 +2880,7 @@ tool(
   [10, 10, 9],
   2,
   'keycloak/keycloak',
-  38.8,
+  38810,
   'Rozpoznawalny dostawca tożsamości dla aplikacji z OIDC i SAML. Daje szerokie możliwości integracji i wymaga planu aktualizacji, odtwarzania oraz awaryjnego dostępu.',
   'Zintegruj dwie aplikacje testowe. Ustal mapowanie grup na role, wymuś drugi składnik i zmierz czas utraty dostępu po odebraniu roli.',
 );
@@ -2564,7 +2893,7 @@ tool(
   [8, 8, 8],
   1,
   'goauthentik/authentik',
-  26.8,
+  26848,
   'Ułatwia wspólne logowanie do usług we własnej infrastrukturze. Przy kilku aplikacjach przydaje się funkcja pośrednika dostępu. Sprawdź zgodność potrzebnych funkcji z otwartym wydaniem.',
   'Udokumentuj przyjęcie i odejście pracownika. Przetestuj MFA, zakończenie sesji i awaryjne konto administratora przy niedostępności dostawcy tożsamości.',
 );
@@ -2577,7 +2906,7 @@ tool(
   [7, 9, 8],
   2,
   'FreeIPA/freeipa',
-  1.3,
+  1314,
   'Centralizuje konta, grupy i polityki dostępu do serwerów Linux. Wartość rośnie z liczbą hostów. W środowisku złożonym głównie z aplikacji WWW prostsze może być samo SSO.',
   'Pokaż nadawanie uprawnień do dwóch grup hostów oraz udaną próbę odtworzenia katalogu. Zaznacz zależności od DNS i synchronizacji czasu.',
 );
@@ -2590,7 +2919,7 @@ tool(
   [9, 9, 9],
   1,
   'samba-team/samba',
-  1.2,
+  1172,
   'Domena i współdzielone katalogi rozwiązują typowe potrzeby biura. Znajomość DNS, grup, ACL i zasad domenowych ma wartość także w środowiskach mieszanych.',
   'Rozpisz uprawnienia udziałów dla księgowości i sprzedaży. Przeprowadź przegląd dostępu użytkownika zmieniającego dział i próbę odzyskania katalogu domeny.',
   { 'Projekt Samba': 'https://www.samba.org/' },
@@ -2604,7 +2933,7 @@ tool(
   [9, 9, 7],
   1,
   'keepassxreboot/keepassxc',
-  31,
+  30970,
   'Dobry wybór dla pojedynczego operatora i kontrolowanej kopii danych awaryjnych. Jeden wspólny plik dla pięćdziesięciu osób utrudnia rozliczanie i odbieranie uprawnień.',
   'Na fikcyjnych wpisach sprawdź odzyskanie sejfu z kopii oraz procedurę przekazania dostępu zastępcy. Nie umieszczaj sekretów w portfolio.',
 );
@@ -2617,7 +2946,7 @@ tool(
   [7, 8, 8],
   2,
   'passbolt/passbolt_api',
-  6.3,
+  6297,
   'Umożliwia grupowe udostępnianie haseł. Przy wyborze Community Edition zweryfikuj proces odzyskiwania dla pracownika, który utracił klucz. Zaplanuj rotację współdzielonych sekretów po odejściu.',
   'Utwórz trzy grupy i testowych właścicieli zasobów. Udokumentuj, jak usunąć użytkownika bez pozostawienia osieroconych wpisów.',
 );
@@ -2630,7 +2959,7 @@ tool(
   [10, 9, 9],
   1,
   'pfsense/pfsense',
-  5.8,
+  5829,
   'Popularny wybór do segmentacji biura i obsługi wielu łączy. Wdrożenie dotyczy wyłącznie otwartej edycji CE. Przed sprzedażą sprzętu z preinstalacją sprawdź zasady dystrybucji i znaków towarowych.',
   'Zaprojektuj segmenty biura, gości i urządzeń IoT. Przedstaw macierz dozwolonych połączeń, wynik próby przełączenia łącza i plan wycofania zmiany.',
   { 'Projekt pfSense': 'https://www.pfsense.org/' },
@@ -2644,7 +2973,7 @@ tool(
   [9, 9, 9],
   1,
   'opnsense/core',
-  5,
+  4952,
   'Alternatywa dla pfSense CE z funkcjami routingu, VPN i filtrowania. W małej firmie wybierz jeden standard zapory i przetestuj procedurę wymiany urządzenia.',
   'Przygotuj dokumentację reguł z właścicielem i terminem przeglądu. Odtwórz konfigurację na urządzeniu zastępczym i sprawdź dostęp działów.',
   { 'Projekt OPNsense': 'https://opnsense.org/' },
@@ -2658,7 +2987,7 @@ tool(
   [10, 10, 9],
   1,
   'https://www.wireguard.com/',
-  null,
+  771,
   'Lekki VPN do łączenia dwóch lokalizacji lub kilku administratorów. Przy dużej rotacji pracowników ręczne utrzymywanie powiązań urządzeń i kluczy wymaga dyscypliny.',
   'Narysuj połączenie biura z oddziałem. Pokaż zakresy dostępnych usług, procedurę zgubienia laptopa i sposób potwierdzenia odebrania dostępu.',
 );
@@ -2671,7 +3000,7 @@ tool(
   [8, 8, 8],
   2,
   'netbirdio/netbird',
-  32.4,
+  32363,
   'Wersja samodzielnie hostowana łączy dostęp zdalny z tożsamością. Nadaje się dla zmiennych zespołów. Utrzymujesz też komponenty zarządzania, sygnalizacji i przekazywania ruchu.',
   'Przetestuj polityki dla księgowości i serwisu zewnętrznego. Zapisz wyniki odebrania dostępu po zakończeniu umowy i zachowanie przy przerwie w działaniu serwera.',
   { 'Wariant self-hosted': 'https://netbird.io/pricing' },
@@ -2685,7 +3014,7 @@ tool(
   [7, 6, 7],
   3,
   'juanfont/headscale',
-  47.5,
+  47559,
   'Użyj otwartego klienta tailscaled/CLI w Linuksie i niezależnego serwera Headscale. Usługa koordynacji Tailscale i zamknięte interfejsy graficzne są poza zakresem. Headscale zakłada jedną sieć i małe wdrożenia. Ocena dotyczy tej pary.',
   'Przeprowadź pilotaż na kilku urządzeniach. Udokumentuj zgodność klientów, zakres obsługiwanych polityk oraz procedurę odtworzenia serwera przed decyzją o wdrożeniu dla 50 osób.',
   {
@@ -2703,7 +3032,7 @@ tool(
   [6, 7, 7],
   2,
   'corazawaf/coraza',
-  4.2,
+  4161,
   'Silnik WAF napisany w Go. W połączeniu z OWASP Core Rule Set chroni aplikacje za zgodnym serwerem pośredniczącym. Sprawdź obsługę konkretnego konektora oraz wpływ na czas odpowiedzi.',
   'Przygotuj plan przejścia od rejestrowania zdarzeń do blokowania. Pokaż wyniki testów zwykłych formularzy, uzasadnienie wyjątków i sposób wycofania polityki.',
   { 'OWASP CRS': 'https://coreruleset.org/' },
@@ -2717,7 +3046,7 @@ tool(
   [9, 9, 8],
   2,
   'owasp-modsecurity/ModSecurity',
-  9.9,
+  9938,
   'Rozpoznawalny silnik ochrony HTTP, szczególnie w istniejących wdrożeniach. Dobierz utrzymywany moduł do serwera WWW i zaplanuj aktualizacje reguł oraz ochronę danych w logach.',
   'Pokaż tygodniowe zestawienie błędnych blokad w środowisku testowym oraz procedurę zatwierdzania i wygaszania wyjątków dla konkretnej aplikacji.',
   { 'Projekt OWASP': 'https://owasp.org/projects/modsecurity', 'OWASP CRS': 'https://coreruleset.org/' },
@@ -2731,7 +3060,7 @@ tool(
   [9, 9, 9],
   1,
   'nextcloud/server',
-  38.1,
+  38110,
   'Wspólny obieg plików daje użytkownikom widoczny efekt wdrożenia. Zaplanuj limity, wygaśnięcie linków i spójny backup bazy, danych oraz konfiguracji. Synchronizacja propaguje też przypadkowe usunięcia.',
   'Pokaż bezpieczne udostępnienie dokumentu kontrahentowi, odebranie dostępu i odzyskanie usuniętego folderu z kopii zapasowej.',
 );
@@ -2744,7 +3073,7 @@ tool(
   [7, 7, 9],
   1,
   'MeshCentral-org/MeshCentral',
-  8,
+  8010,
   'Ułatwia zdalny serwis komputerów z jednego panelu. Serwer zarządzający wymaga szczególnej ochrony, regularnych aktualizacji, ograniczonego dostępu i rejestrowania sesji.',
   'Opracuj procedurę zgody na sesję pomocy, podział uprawnień, dziennik interwencji i kontrolę usuwania agenta przy wycofaniu sprzętu.',
 );
@@ -2757,7 +3086,7 @@ tool(
   [7, 8, 8],
   2,
   'OCSInventory-NG/OCSInventory-Server',
-  0.405,
+  405,
   'Automatyczna inwentaryzacja stacji ułatwia planowanie wymiany sprzętu i aktualizacji. Jeśli GLPI Agent pokrywa potrzeby, unikaj powielania ewidencji.',
   'Przygotuj przykładowy raport o wersjach systemów i stanie gwarancji. Porównaj stan ewidencji przed i po wymianie laptopa.',
 );
@@ -2770,7 +3099,7 @@ tool(
   [9, 10, 8],
   3,
   'https://www.postfix.org/',
-  null,
+  1318,
   'Dojrzały zestaw do obsługi SMTP i IMAP. Utrzymanie reputacji adresu IP, zgodności DNS i ciągłości poczty może przekroczyć możliwości jednoosobowej obsługi. Przed ofertą policz koszt dyżurów.',
   'Opisz SPF, DKIM i DMARC dla przykładowej domeny, obsługę kolejki i odzyskiwanie skrzynki. Dodaj procedurę działania podczas niedostępności serwera.',
   { 'Dovecot CE': 'https://dovecot.org/' },
@@ -2784,7 +3113,7 @@ tool(
   [10, 10, 9],
   1,
   'https://www.postgresql.org/',
-  null,
+  23401,
   'Powszechny fundament usług biznesowych, w tym wielu aplikacji z tej mapy. Codzienna praca obejmuje role, pojemność dysku, kopie i aktualizacje głównych wersji.',
   'Odtwórz bazę do wskazanego punktu w czasie i sprawdź wynik zapytaniem biznesowym. Udokumentuj minimalne uprawnienia konta aplikacji.',
 );
@@ -2797,7 +3126,7 @@ tool(
   [8, 8, 8],
   2,
   'caddyserver/caddy',
-  80.6,
+  80620,
   'Upraszcza publikację usług WWW i automatyzuje obsługę certyfikatów TLS. Nadal potrzebujesz nadzoru nad DNS, odnowieniami i dostępem do paneli administracyjnych.',
   'Pokaż obsługę dwóch domen testowych, powiadomienie o zbliżającym się terminie ważności certyfikatu i bezpieczny powrót do poprzedniej konfiguracji.',
 );
@@ -2810,7 +3139,7 @@ tool(
   [10, 9, 10],
   1,
   'moby/moby',
-  72.6,
+  72558,
   'Ułatwia powtarzalne uruchamianie usług na serwerze Linux. Zakres obejmuje otwarty silnik i Compose, bez Docker Desktop. Najważniejsze eksploatacyjnie są trwałe dane, aktualizacje i uprawnienia.',
   'Przenieś przykładową usługę z wolumenem na nowy host. Pokaż kontrolę wersji, test działania i przywrócenie poprzedniego obrazu po nieudanej aktualizacji.',
   { 'Edycje silnika': 'https://docs.docker.com/engine/' },
@@ -2824,7 +3153,7 @@ tool(
   [9, 10, 6],
   3,
   'kubernetes/kubernetes',
-  128,
+  128029,
   'Ceniony w zespołach platformowych. Dla jednego administratora przy kilku usługach obsługa klastra oznacza dodatkowe aktualizacje, sieć, monitoring i kopie. Wybierz przy uzasadnionej potrzebie klienta.',
   'Porównaj roczny nakład pracy dla klastra i jednego hosta kontenerowego. Pokaż wymagania dostępności, które uzasadniają dodatkowe koszty.',
 );
@@ -2837,7 +3166,7 @@ tool(
   [10, 10, 10],
   1,
   'zabbix/zabbix',
-  6.7,
+  6737,
   'Obejmuje serwery, przełączniki, urządzenia biurowe i usługi. Gotowe szablony oraz zależności alertów pomagają jednej osobie ograniczyć lawinę powiadomień po awarii łącza.',
   'Zbuduj ekran dostępności biura, monitoruj wiek ostatniej kopii i ważność certyfikatu. Zasymuluj przerwę w łączu i pokaż jedno użyteczne powiadomienie.',
 );
@@ -2850,7 +3179,7 @@ tool(
   [10, 10, 9],
   2,
   'prometheus/prometheus',
-  68.5,
+  68538,
   'Standard w wielu środowiskach kontenerowych. Zapytania PromQL pozwalają opisać zachowanie aplikacji, ale koszty przechowywania rosną przy zbyt wielu kombinacjach etykiet.',
   'Pokaż wykres dostępności, opóźnień i błędów aplikacji. Uzasadnij okres przechowywania oraz próg alarmu na podstawie uzgodnionego poziomu usługi.',
 );
@@ -2863,7 +3192,7 @@ tool(
   [10, 10, 9],
   2,
   'grafana/grafana',
-  78.6,
+  78640,
   'Łączy dane z różnych źródeł na czytelnych pulpitach. Kompetencję widać najlepiej, gdy zarząd i administrator dostają różne widoki z odpowiednio ograniczonym dostępem.',
   'Przygotuj ekran zarządczy z dostępnością i czasem przywrócenia oraz techniczny z przyczynami alarmów. Wyeksportuj oba bez danych klientów.',
 );
@@ -2876,7 +3205,7 @@ tool(
   [8, 9, 7],
   3,
   'open-telemetry/opentelemetry-collector',
-  7.9,
+  7934,
   'Wspólny standard zbierania metryk, śladów i logów daje dużą wartość przy własnych aplikacjach. Do prostego monitorowania routerów nie jest konieczny.',
   'Pokaż przebieg jednego testowego żądania między usługami. Udokumentuj, które pola zawierające dane osobowe wykluczasz przed eksportem.',
 );
@@ -2889,7 +3218,7 @@ tool(
   [10, 10, 10],
   1,
   'ansible/ansible',
-  72.2,
+  72224,
   'Daje jednej osobie powtarzalny sposób zarządzania wieloma hostami. W ORC uwzględniamy go jako narzędzie koordynowania zmian bezpieczeństwa. Do samodzielnego wdrożenia wystarczy ansible-core i odpowiednie otwarte kolekcje.',
   'Przygotuj rolę zarządzania dostępem do serwerów, przegląd zmian i plan wycofania. Pokaż, że drugie wykonanie bez zmian wejściowych niczego nie modyfikuje.',
 );
@@ -2902,7 +3231,7 @@ tool(
   [9, 9, 10],
   1,
   'glpi-project/glpi',
-  6.8,
+  6791,
   'Łączy zgłoszenia i sprzęt. W taksonomii ORC pełni funkcję systemu obsługi zgłoszeń. Historia zgłoszeń pomaga wykazać czas reakcji i uzasadnić koszt obsługi IT.',
   'Udokumentuj wydanie laptopa, awarię dysku i zwrot sprzętu. Pokaż automatyczne przypisanie priorytetu oraz miesięczny raport czasu obsługi.',
   { 'Szkolenia GLPI': 'https://www.glpi-project.org/en/trainings/' },
@@ -2916,7 +3245,7 @@ tool(
   [6, 7, 6],
   3,
   'Shuffle/Shuffle',
-  2.5,
+  2544,
   'Łączy alerty bezpieczeństwa z systemem zgłoszeń. Samodzielny hosting ułatwia kontrolę danych. Przy małej liczbie incydentów porównaj oszczędność czasu z kosztem utrzymania integracji.',
   'Na fikcyjnym alercie pokaż utworzenie jednego zgłoszenia mimo powtórzeń, kolejkę błędów i obowiązkową akceptację operatora przed zmianą uprawnień.',
 );
@@ -2929,7 +3258,7 @@ tool(
   [8, 7, 8],
   2,
   'intuitem/ciso-assistant-community',
-  4.8,
+  4835,
   'Porządkuje ryzyka, kontrole i dowody dla przeglądów zarządczych. Zakres obejmuje wyłącznie edycję Community. Samo wdrożenie narzędzia nie potwierdza zgodności organizacji.',
   'Stwórz rejestr pięciu ryzyk z właścicielami, terminami i ryzykiem pozostałym. Podepnij wynik testu kopii jako dowód oraz dodaj decyzję o akceptacji ryzyka.',
 );
@@ -2942,7 +3271,7 @@ tool(
   [7, 7, 7],
   2,
   'OWASP/threat-dragon',
-  1.7,
+  1740,
   'Pozwala przełożyć diagram przepływu danych na decyzje o zabezpieczeniach. Przypisanie do GRC dotyczy analizy ryzyka projektu. Wartość rośnie przy wdrażaniu aplikacji z danymi klientów.',
   'Narysuj przepływ dokumentu od klienta do archiwum. Zaznacz granice zaufania i połącz trzy zagrożenia z kontrolami, właścicielami i sposobem weryfikacji.',
   { 'Projekt OWASP': 'https://owasp.org/projects/threat-dragon' },
@@ -2956,7 +3285,7 @@ tool(
   [10, 9, 9],
   2,
   'wazuh/wazuh',
-  18.5,
+  18524,
   'Łączy analizę zdarzeń i nadzór nad stacjami. Tutaj priorytet ma detekcja i reakcja XDR. Dla samego zbierania logów i SIEM właściwa jest też grupa MON. O wartości decydują strojenie reguł i gotowość do reakcji.',
   'Na testowych logach przygotuj raport zmian uprawnień, ścieżkę eskalacji i miarę liczby fałszywych alarmów. Oszacuj wymaganą przestrzeń dla 50 stacji.',
   { 'Szkolenia Wazuh': 'https://wazuh.com/services/training-courses/' },
@@ -2970,7 +3299,7 @@ tool(
   [9, 9, 8],
   2,
   'OISF/suricata',
-  7.1,
+  7101,
   'Przydatna do nadzoru nad ruchem w wybranych segmentach. Widoczność ograniczają szyfrowanie i miejsce obserwacji. Utrzymanie reguł wymaga czasu i wiedzy o normalnym ruchu firmy.',
   'Opracuj schemat punktów obserwacji i raport jakości danych na neutralnym ruchu testowym. Wskaż ograniczenia, retencję i właściciela przeglądu alarmów.',
 );
@@ -2983,7 +3312,7 @@ tool(
   [9, 8, 7],
   2,
   'Cisco-Talos/clamav',
-  7.9,
+  7945,
   'Rozpoznawalny silnik kontroli plików na bramie pocztowej lub serwerze współdzielonym. Wymaga aktualnej bazy i limitów przetwarzania. Pełna ochrona stacji wymaga także innych kontroli.',
   'Zaprojektuj nadzór nad aktualnością bazy, zachowanie przy braku odpowiedzi skanera oraz ścieżkę wyjaśniania fałszywego alarmu.',
 );
@@ -2996,7 +3325,7 @@ tool(
   [8, 9, 7],
   3,
   'rspamd/rspamd',
-  2.6,
+  2590,
   'Pomaga filtrować spam i oceniać uwierzytelnienie wiadomości przy własnej poczcie. Jakość wdrożenia zależy od kontroli skuteczności i obsługi błędnie zatrzymanych wiadomości.',
   'Przygotuj miesięczny raport fikcyjnej domeny z podziałem decyzji, pomyłkami i czasem reakcji na reklamacje. Nie publikuj treści korespondencji.',
 );
@@ -3009,7 +3338,7 @@ tool(
   [10, 9, 9],
   2,
   'greenbone/openvas-scanner',
-  5,
+  5044,
   'Skaner w otwartym zestawie Greenbone Community pomaga prowadzić cykl obsługi podatności. Potrzebuje aktualnego Community Feed i czasu na ocenę wyników. Uzgodnij zakres z właścicielami zasobów.',
   'Z przygotowanego raportu szkoleniowego zrób listę działań naprawczych z terminami. Pokaż, jak krytyczność usługi zmienia priorytet i jaki dowód pozwala zamknąć zgłoszenie.',
   { 'Greenbone Community': 'https://greenbone.github.io/docs/latest/' },
@@ -3023,7 +3352,7 @@ tool(
   [9, 9, 8],
   2,
   'aquasecurity/trivy',
-  41.5,
+  41507,
   'Przydatny dla zespołów utrzymujących własne obrazy kontenerów. Dane o składnikach pomagają planować aktualizacje. Ustal, kto odpowiada za akceptację wyjątków i kontrolę źródeł aktualizacji.',
   'Na przykładowym wykazie komponentów SBOM przygotuj decyzję o aktualizacji obrazu. Dodaj termin ponownego przeglądu i kryteria akceptacji.',
 );
@@ -3036,7 +3365,7 @@ tool(
   [7, 8, 6],
   3,
   'DefectDojo/django-DefectDojo',
-  5.5,
+  5461,
   'Centralizuje wyniki z różnych narzędzi i pomaga usuwać duplikaty. Sprawdza się przy wielu zespołach i cyklicznych audytach. Do pojedynczych raportów może wystarczyć system zgłoszeń.',
   'Na fikcyjnych ustaleniach z dwóch przeglądów pokaż ponowne otwarcie sprawy, akceptację ryzyka i pomiar czasu do naprawy.',
 );
@@ -3049,7 +3378,7 @@ tool(
   [9, 9, 8],
   2,
   'Velocidex/velociraptor',
-  4.7,
+  4661,
   'Pomaga zebrać i porównać artefakty z wielu urządzeń. Uprawnienia i zakres przetwarzania danych pracowników wymagają uzgodnienia z firmą. Przy poważnym incydencie zaplanuj kontakt z ekspertem DFIR.',
   'Na danych szkoleniowych sporządź oś czasu, listę osób z dostępem i rejestr przekazania materiału. Wyraźnie oddziel obserwacje od przypuszczeń.',
   { 'Materiały projektu': 'https://docs.velociraptor.app/training/' },
@@ -3063,7 +3392,7 @@ tool(
   [9, 9, 6],
   3,
   'sleuthkit/autopsy',
-  3.5,
+  3517,
   'Rozpoznawalne środowisko analizy danych z nośników. Przydaje się przy analizie pojedynczych spraw. W jednoosobowej obsłudze ważna jest umiejętność zabezpieczenia materiału dla specjalisty.',
   'Dla gotowego obrazu szkoleniowego przygotuj kartę sprawy z pochodzeniem materiału, weryfikacją integralności i ograniczeniami analizy.',
 );
@@ -3076,7 +3405,7 @@ tool(
   [10, 10, 7],
   3,
   'MISP/MISP',
-  6.8,
+  6835,
   'Uznany format i platforma wymiany informacji między organizacjami. Wymaga oceny wiarygodności i zasad dalszej dystrybucji. Dla małej firmy wartościowe mogą być już same komunikaty branżowego CSIRT.',
   'Na przykładowym biuletynie opracuj reguły oznaczania poufności, daty utraty aktualności i sposób udokumentowania decyzji administratora.',
 );
@@ -3089,7 +3418,7 @@ tool(
   [9, 9, 6],
   3,
   'OpenCTI-Platform/opencti',
-  10.7,
+  10709,
   'Pozwala mapować zależności między źródłami informacji, kampaniami i technologiami. Koszt utrzymania platformy uzasadnia raczej obsługa wielu firm ze wspólnymi potrzebami analitycznymi.',
   'Opracuj jednostronicowy biuletyn dla zarządu o ryzyku dotyczącym używanej technologii. Uwzględnij poziom pewności i zalecaną decyzję.',
 );
@@ -3102,7 +3431,7 @@ tool(
   [9, 8, 5],
   3,
   'https://caldera.apache.org/',
-  null,
+  7678,
   'Platforma stosowana przy specjalistycznej weryfikacji zabezpieczeń. Projekt jest w inkubacji Apache. Dla małej firmy zwykle korzystniej zamówić kontrolowany przegląd i zająć się wdrożeniem zaleceń.',
   'Przygotuj dla zewnętrznego zespołu wzór zasad współpracy obejmujący upoważnienia, wyłączenia, ochronę danych, warunki przerwania i odbiór raportu.',
 );
@@ -3115,7 +3444,7 @@ tool(
   [6, 7, 5],
   3,
   'OpenAEV-Platform/openaev',
-  1.9,
+  1913,
   'Dawniej OpenBAS. Organizuje programy walidacji gotowości na incydenty. Rozwiązanie przydatne, jeśli istnieje już zespół odpowiedzialny za odbiór wyników i realizację zaleceń.',
   'Sporządź wzór raportu z ćwiczenia sztabowego. Przypisz zadania do właścicieli i ustal termin przeglądu skuteczności zmian.',
 );
@@ -3128,7 +3457,7 @@ tool(
   [10, 9, 6],
   3,
   'juice-shop/juice-shop',
-  14.9,
+  14924,
   'Popularne środowisko szkoleniowe dla zespołów wytwarzających aplikacje. Zawiera celowe błędy. Wykorzystuj wyłącznie w izolowanym laboratorium, bez danych firmy i bez publicznego dostępu.',
   'Zaprojektuj zajęcia o zgłaszaniu problemów bezpieczeństwa. Przygotuj kryteria zaliczenia i ankietę przed oraz po szkoleniu.',
 );
@@ -3141,7 +3470,7 @@ tool(
   [9, 9, 5],
   3,
   'WebGoat/WebGoat',
-  9.6,
+  9552,
   'Lekcje o bezpieczeństwie aplikacji przydają się przy wewnętrznym wytwarzaniu oprogramowania. Aplikacja jest celowo podatna i przeznaczona wyłącznie do odizolowanego środowiska edukacyjnego.',
   'Przygotuj zestaw pytań do przeglądu zmian w aplikacji oraz krótką lekcję o odpowiedzialności za dane użytkownika.',
 );
@@ -3154,7 +3483,7 @@ tool(
   [8, 9, 5],
   3,
   'CTFd/CTFd',
-  7,
+  6963,
   'Ułatwia prowadzenie punktowanych zajęć z bezpieczeństwa. Dla administratora kilku firm ma sens przy powtarzalnych szkoleniach. Do jednorazowego warsztatu wystarczy prostszy format.',
   'Przygotuj scenariusz szkolenia o utracie laptopa, z punktami za właściwe decyzje, oraz anonimowy raport wyników dla właściciela firmy.',
 );
@@ -3428,6 +3757,117 @@ const extra = {
     'Zademonstruj przepływ logowania i odzyskania konta w otwartym wydaniu. Kurs z innego dostawcy tożsamości nie jest certyfikatem authentik.',
 };
 
+// Jedna próbka na repozytorium. Zachowujemy także daty częściowych aktualizacji.
+function githubStars(read, save) {
+  const sources = [...new Set(tools.map((t) => t.github).filter(Boolean))];
+  const key = 'stars-v1-' + starSnapshot;
+  const validCount = (n) => Number.isSafeInteger(n) && n >= 0;
+  const cache = {};
+  const data = read(key, {});
+  for (const repo of sources) {
+    const row = data[repo];
+    if (validCount(row?.count) && row.time > 0 && row.time <= Date.now() && Number.isSafeInteger(row.time))
+      cache[repo] = { count: row.count, time: row.time };
+  }
+  const time = (repo) => cache[repo]?.time || 0;
+  const date = (repo) =>
+    time(repo)
+      ? new Date(time(repo)).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })
+      : starSnapshot;
+  const count = (t) => cache[t.github]?.count ?? t.stars;
+  const size = sources.length;
+  let busy = false,
+    message = '',
+    progress = 0;
+  function status() {
+    if (busy) return 'Pobieranie z GitHuba · ' + progress + ' / ' + size;
+    if (message) return message;
+    if (!sources.length) return 'Brak repozytoriów';
+    const newest = sources.reduce((a, b) => (time(a) > time(b) ? a : b));
+    const current = sources.filter((r) => time(r) === time(newest)).length;
+    return current === size
+      ? 'Gwiazdki z ' + date(newest)
+      : 'Ostatnia aktualizacja · ' + current + ' / ' + size + ' · ' + date(newest);
+  }
+
+  async function refresh(onProgress) {
+    if (busy) return;
+    busy = true;
+    progress = 0;
+    message = '';
+    onProgress();
+    const started = Date.now();
+    let updated = 0,
+      failures = 0,
+      local = true,
+      reason = '';
+    // Najstarsze wpisy w pierwszej kolejności, żeby po wyczerpaniu limitu można było uzupełnić braki.
+    const queue = [...sources].sort((a, b) => time(a) - time(b));
+    for (const repo of queue) {
+      if (!navigator.onLine) {
+        reason = 'Brak połączenia z internetem.';
+        break;
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch('https://api.github.com/repos/' + repo, {
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        const limited =
+          response.status === 429 ||
+          response.status === 403 ||
+          response.headers.get('x-ratelimit-remaining') === '0';
+        if (response.ok) {
+          const value = (await response.json()).stargazers_count;
+          if (validCount(value)) {
+            cache[repo] = { count: value, time: started };
+            updated++;
+            local = save(key, cache);
+          }
+        }
+        failures = 0;
+        if (limited && updated < size) {
+          const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000;
+          const retry =
+            reset > Date.now() && reset < Date.now() + 86400000
+              ? ' po ' + new Date(reset).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })
+              : ' później';
+          reason = 'GitHub ograniczył dostęp. Spróbuj ponownie' + retry + '.';
+          break;
+        }
+      } catch {
+        if (++failures >= 3) {
+          reason = 'Nie udało się połączyć z GitHubem.';
+          break;
+        }
+      } finally {
+        clearTimeout(timer);
+        progress++;
+        onProgress();
+      }
+    }
+    busy = false;
+    message = 'Odświeżono ' + updated + ' z ' + size + ' repozytoriów.';
+    if (updated === size) message = 'Odświeżono ' + size + ' repozytoriów · ' + date(sources[0]);
+    else message += ' ' + reason + ' Pozostałe wartości zachowano.';
+    if (!local) message += ' Zmiany tylko w tej karcie.';
+  }
+  return {
+    count,
+    date,
+    status,
+    refresh,
+    size,
+    get busy() {
+      return busy;
+    },
+  };
+}
+
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const escapeHTML = (s) =>
@@ -3487,6 +3927,117 @@ const persist = (key, data) => {
     return false;
   }
 };
+const stars = githubStars(stored, persist);
+const starNumber = new Intl.NumberFormat('pl-PL', { useGrouping: 'always' });
+const nameOrder = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
+const listFields = [
+  ['stars', 'star', 'Gwiazdki GitHub', 'gold'],
+  ...metrics.map(([i, label, color], index) => [String(index + 1), i, label, color]),
+  ['name', null, 'Nazwa', ''],
+];
+const preference = stored('list-order', {});
+let order = listFields.some(([key]) => key === preference.key) ? preference.key : 'stars',
+  ascending = preference.ascending === true;
+function compareTools(a, b, key, asc) {
+  const tie = nameOrder.compare(a.name, b.name);
+  if (key === 'name') return asc ? tie : -tie;
+  const value = (t) => (key === 'stars' ? stars.count(t) : t.scores[Number(key) - 1]);
+  const x = value(a),
+    y = value(b);
+  if (x == null || y == null) return Number(x == null) - Number(y == null) || tie;
+  return (asc ? x - y : y - x) || tie;
+}
+function sortList(key, focus) {
+  ascending = order === key ? !ascending : key === 'name';
+  order = key;
+  persist('list-order', { key: order, ascending });
+  results();
+  $(focus)?.focus({ preventScroll: true });
+}
+function sortBar() {
+  const direction = ascending ? 'rosnąco' : 'malejąco';
+  const arrow =
+    '<span class="sort-arrow ' + (ascending ? '' : 'down') + '">' + icon('arrow-up', 15) + '</span>';
+  const buttons = listFields
+    .map(([key, i, label, color]) => {
+      const active = order === key;
+      const hint =
+        (active ? 'Teraz ' + direction + '. ' : '') +
+        'Sortuj ' +
+        ((active ? !ascending : key === 'name') ? 'rosnąco' : 'malejąco');
+      return `<button class="${color}" data-order="${key}" aria-pressed="${active}" aria-label="${label} · ${hint}" title="${hint}">${i ? icon(i, 16) : ''}${label}${active ? arrow : ''}</button>`;
+    })
+    .join('');
+  return `<div class="sort-bar" role="group" aria-label="Sortowanie listy zbiorczej"><span class="sort-caption">Sortuj</span>
+    <div class="sort-buttons">${buttons}</div>
+    <select aria-label="Sortuj listę według" id="list-field">${listFields.map(([key, , label]) => `<option value="${key}" ${key === order ? 'selected' : ''}>${label}</option>`).join('')}</select>
+    <button class="control" data-direction aria-label="Teraz ${direction}. Sortuj ${ascending ? 'malejąco' : 'rosnąco'}">${arrow} ${direction}</button>
+    <button class="sort-help" data-method aria-label="Jak czytać oceny?" title="Jak czytać oceny?">${icon('info', 17)}</button></div>`;
+}
+function starValue(t) {
+  const value = stars.count(t);
+  const title = t.github
+    ? t.github + ' · ' + stars.date(t.github)
+    : 'Brak porównywalnego repozytorium na GitHubie';
+  return `<span class="star-value ${value == null ? 'missing' : ''}" title="${title}" aria-label="Gwiazdki GitHub · ${value ?? 'brak danych'} · ${title}">${icon('star', 16)}${value == null ? '—' : starNumber.format(value)}</span>`;
+}
+function starDetail(t) {
+  if (!t.github) return '<p class="signal">Brak porównywalnego publicznego repozytorium na GitHubie.</p>';
+  const source = link(t.github, 'https://github.com/' + t.github);
+  const scope = {
+    tux: 'Jądro Linux',
+    proxmox: 'Kopia kodu panelu i API',
+    'proxmox-backup-server': 'Kopia kodu serwera i klienta',
+    freeipa: 'Kopia repozytorium FreeIPA',
+    samba: 'Kopia repozytorium Samba',
+    wireguard: 'Kopia kodu wireguard-tools',
+    postgresql: 'Kopia repozytorium PostgreSQL',
+    tailscale: 'Serwer Headscale',
+    postfix: 'Serwer Dovecot',
+  }[t.id];
+  return `<p class="signal">${starValue(t)} ${source} · ${stars.date(t.github)}${scope ? '<br>' + scope : ''}</p>`;
+}
+function combinedList(items) {
+  const title = category ? group(category).title : view === 'plan' ? 'Mój plan' : 'Wszystkie kategorie';
+  const rows = items
+    .sort((a, b) => compareTools(a, b, order, ascending))
+    .map(
+      (t) =>
+        `<div class="row ${group(t.group).color}">${card(t)}${t.id === expanded ? details(t) : ''}</div>`,
+    )
+    .join('');
+  return `${sortBar()}<section class="board list" aria-label="Lista zbiorcza" data-sorted="${order}">
+    <div class="list-header"><h2>${title} <span>${items.length}</span></h2>
+      <span id="star-update" role="status">${stars.status()}</span>
+      <button class="control" data-refresh-stars ${stars.busy ? 'disabled' : ''} title="Pobierz liczby gwiazdek dla wszystkich repozytoriów (${stars.size})">${icon('github', 17)}Odśwież gwiazdki</button>
+    </div>${rows}</section>`;
+}
+async function refreshStars() {
+  if (stars.busy) return;
+  await stars.refresh(() => {
+    const status = $('#star-update');
+    if (!status) return;
+    status.textContent = stars.status();
+    $('[data-refresh-stars]').disabled = true;
+  });
+  if (view === 'certyfikaty') return;
+  // Podczas pobierania można nadal zmieniać filtry i czytać karty. Zachowaj widoczną pozycję.
+  const anchor = $$('.tool, .details').find((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top < 0 && rect.bottom > 0;
+  });
+  const top = anchor?.getBoundingClientRect().top;
+  const focus = document.activeElement;
+  const activeId = focus?.closest('.tool')?.id;
+  results();
+  if (anchor) window.scrollBy(0, document.getElementById(anchor.id).getBoundingClientRect().top - top);
+  if (activeId)
+    document
+      .getElementById(activeId)
+      ?.querySelector(focus.matches('.save') ? '.save' : '.tool-face')
+      ?.focus({ preventScroll: true });
+}
+
 const filters = () => ({ type: '', level: '', cost: '', direct: false, software: false, done: '', sort: '' });
 const current = () => navs.find((n) => n[0] === location.hash.slice(1))?.[0] || 'mapa';
 const restoredIDs = (key) => {
@@ -3635,13 +4186,13 @@ function bar() {
     `<label class="query">${icon('search', 19)}<input type="search" id="query" aria-label="Wyszukaj narzędzie lub certyfikat" autocomplete="off" placeholder="Szukaj narzędzia lub certyfikatu…" value="${escapeHTML(q)}"><kbd>/</kbd></label>
  <button class="control mobile-cats" data-cats>${icon('layers')} ${category ? group(category).title : 'Kategorie'}</button>
  <button class="control filter ${num ? 'has-filter' : ''}" data-filter>${icon('sliders-horizontal', 17)} Filtry${num ? ` <span class="counter">${num}</span>` : ''}</button>
- ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" title="Widok listy" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista</button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
+ ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" aria-label="Mapa" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" aria-label="Lista zbiorcza" title="Lista zbiorcza z sortowaniem i gwiazdkami GitHuba" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista<span class="full-label">zbiorcza</span></button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
 }
 function legend() {
   return `<div class="legend">${metrics.map(([i, s, c]) => `<span class="${c}">${icon(i, 17)} ${s}</span>`).join('')}<button data-method aria-label="Jak czytać oceny?">${icon('info', 16)}<span>Jak czytać oceny?</span></button></div>`;
 }
 function score(t) {
-  return `<span class="scores">${metrics.map(([i, n, c], idx) => `<span aria-label="${n} ${t.scores[idx]} na 10" title="${n} · ${t.scores[idx]}/10" class="${c}">${icon(i, 17)}${t.scores[idx]}</span>`).join('')}</span>`;
+  return `<span class="scores">${metrics.map(([i, n, c], idx) => `<span aria-label="${n} ${t.scores[idx]} na 10" title="${n} · ${t.scores[idx]}/10" class="${c}" data-metric="${idx + 1}">${icon(i, 17)}${t.scores[idx]}</span>`).join('')}</span>`;
 }
 function badge(type, label = types[type]) {
   return `<span class="badge type-${type}">${icon(typeIcon[type], 15)}${label}</span>`;
@@ -3667,13 +4218,14 @@ function card(t) {
       : types[type];
   return `<article id="card-${t.id}" class="tool ${open ? 'open' : ''} ${done.has(t.id) ? 'complete' : ''}">
  <button data-tool="${t.id}" class="tool-face" aria-expanded="${open}" ${open ? 'aria-controls="details"' : ''}>
- <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${t.role}</span></span></span>
+ <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${diagram() ? '' : group(t.group).title + ' · '}${t.role}</span></span></span>
  <span class="badges">${priceTag(t)}${badge(type, desc)}${done.has(t.id) ? '<span class="finished" title="Ukończone" aria-label="Ukończone">' + icon('circle-check', 16) + '</span>' : ''}</span>
- <span class="tool-foot">${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
+ <span class="tool-foot">${diagram() ? '' : starValue(t)}${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
 }
 function studyLink(t) {
   if (t.id !== 'zabbix') return '';
-  const base = location.protocol === 'file:' ? 'https://filipcetnarowicz.github.io/cybersecurity-roadmaps/' : './';
+  const base =
+    location.protocol === 'file:' ? 'https://filipcetnarowicz.github.io/cybersecurity-roadmaps/' : './';
   return `<a class="study-link primary" href="${base}zabbix/zabbix-roadmapa.html">${icon('route', 18)}Mapa nauki Zabbix ZCS${icon('arrow-right', 17)}</a>`;
 }
 function credentialRow(c, standalone = false) {
@@ -3694,7 +4246,7 @@ function details(t) {
  ${studyLink(t)}
  <div class="detail-body"><div><h4>Rola w firmie</h4><p>${t.why}</p>
  <div class="breakdown">${metrics.map(([i, s, c], k) => `<div class="${c}">${icon(i, 16)}${s}<b>${t.scores[k]}/10</b></div>`).join('')}</div>
- ${t.stars ? `<p class="signal">${icon('star', 15)} ${t.stars < 1 ? t.stars * 1000 : t.stars.toLocaleString('pl-PL') + ' tys.'} gwiazdek repozytorium${t.id === 'tailscale' ? ' Headscale' : ''} na GitHubie</p>` : ''}
+ ${starDetail(t)}
  <div class="links">${link('Strona projektu', t.url)}${links(t.refs)}</div>
  <div class="proof"><h4>${icon('folder-open', 17)} Zadanie do portfolio</h4><p>${t.proof}</p></div>
  </div><div><h4>Jak potwierdzić umiejętności?</h4>
@@ -3707,9 +4259,8 @@ function details(t) {
  <button class="collapse" data-close-card>Zwiń ${icon('chevron-down', 16)}</button></div></section>`;
 }
 function toolGroup(g, ts) {
-  const tree = diagram(),
-    per = tree && !isNarrow.matches ? 3 : 1;
-  if (f.sort) ts.sort((a, b) => b.scores[Number(f.sort) - 1] - a.scores[Number(f.sort) - 1]);
+  const per = isNarrow.matches ? 1 : 3;
+  if (f.sort) ts.sort((a, b) => compareTools(a, b, f.sort, false));
   let rows = '';
   for (let i = 0; i < ts.length; ) {
     const n = per === 3 && ts.length - i === 4 ? 2 : per;
@@ -3745,14 +4296,17 @@ function results() {
       '</div>';
     return;
   }
+  if (!diagram()) {
+    $('#results').innerHTML = combinedList(items);
+    return;
+  }
   const body = groups
     .map((g) => {
       const ts = items.filter((t) => g.id === t.group);
       return ts.length ? toolGroup(g, ts) : '';
     })
     .join('');
-  $('#results').innerHTML =
-    legend() + '<div class="board ' + (diagram() ? 'tree' : 'list') + '">' + body + '</div>';
+  $('#results').innerHTML = legend() + '<div class="board tree">' + body + '</div>';
 }
 function render() {
   header();
@@ -3790,7 +4344,7 @@ function filterDialog() {
  ${select('type', 'Sposób potwierdzenia', available)}
  ${select('cost', 'Koszt poświadczenia online', { free: 'Bezpłatne', paid: 'Płatne' }, 'Dowolny')}
  ${select('level', 'Etap nauki', { 1: 'Podstawy', 2: 'Rozszerzenie', 3: 'Specjalizacja' })}
- ${view !== 'certyfikaty' ? select('sort', 'Kolejność w kategorii', Object.fromEntries(metrics.map((m, i) => [i + 1, m[1] + ' · malejąco'])), 'Sugerowana kolejność nauki') : ''}
+ ${diagram() ? select('sort', 'Kolejność w kategorii', Object.fromEntries([...metrics.map((m, i) => [i + 1, m[1] + ' · malejąco']), ['stars', 'Gwiazdki GitHub · malejąco']]), 'Sugerowana kolejność nauki') : ''}
  ${view === 'plan' ? select('done', 'Status zadania', { yes: 'Ukończone', no: 'Do zrobienia' }) : ''}
  <label class="checkbox"><input type="checkbox" name="direct" ${f.direct ? 'checked' : ''}>Tylko poświadczenia bezpośrednio związane z narzędziem</label>
  <label class="checkbox"><input type="checkbox" name="software" ${f.software ? 'checked' : ''}>Tylko bezpłatne oprogramowanie OSS</label>
@@ -3827,9 +4381,12 @@ function method() {
     'Jak czytać mapę?',
     `<p>Mapa pomaga wybrać narzędzia do obsługi firmy zatrudniającej około 50 osób. Kolejność grup to propozycja nauki. Rozgałęzienia pokazują narzędzia z danego obszaru. Wybierz te, których potrzebuje klient.</p>
  <h3>Trzy niezależne oceny od 1 do 10</h3>
- <p>To oceny autorskie, bez pomiaru udziału w rynku ani badania ofert pracy. Porównuj rozwiązania w obrębie jednej grupy i podobnego zastosowania. Wyników nie sumujemy.</p>
- ${['Rozpoznawalność w danym obszarze, społeczność, dokumentacja i dostępność integracji. Gwiazdki GitHub to osobny sygnał zainteresowania kodem. Nie przeliczamy ich na wdrożenia. Podano przybliżenia dla wskazanych repozytoriów, z pominięciem wybranych luster.', 'Dojrzałość rozwiązania, utrzymanie wydań, ekosystem wsparcia i możliwość bezpiecznej eksploatacji. W grupie TRN oceniamy zastosowanie szkoleniowe.', 'Przydatność umiejętności w rekrutacji samodzielnego administratora, częstotliwość zadań i możliwość pokazania mierzalnego efektu. Oceniamy umiejętność, niezależnie od prestiżu dyplomu.'].map((d, i) => `<h4 class="${metrics[i][2]}">${icon(metrics[i][0], 18)}${metrics[i][1]}</h4><p>${d}</p>`).join('')}
- <p><b>1–3</b> niszowe zastosowanie · <b>4–6</b> zależne od środowiska · <b>7–8</b> mocna pozycja · <b>9–10</b> czołówka grupy. Sortowanie działa osobno dla każdej grupy.</p>
+ <p>To oceny autorskie, bez pomiaru udziału w rynku ani badania ofert pracy. Na mapie porównujesz narzędzia wewnątrz kategorii. Lista zbiorcza pozwala posortować wszystkie wyniki według jednego kryterium. Oceny nadal odnoszą się do zastosowań w danej kategorii.</p>
+ ${['Rozpoznawalność w danym obszarze, społeczność, dokumentacja i dostępność integracji.', 'Dojrzałość rozwiązania, utrzymanie wydań, ekosystem wsparcia i możliwość bezpiecznej eksploatacji. W grupie TRN oceniamy zastosowanie szkoleniowe.', 'Przydatność umiejętności w rekrutacji samodzielnego administratora, częstotliwość zadań i możliwość pokazania mierzalnego efektu. Oceniamy umiejętność, niezależnie od prestiżu dyplomu.'].map((d, i) => `<h4 class="${metrics[i][2]}">${icon(metrics[i][0], 18)}${metrics[i][1]}</h4><p>${d}</p>`).join('')}
+ <p><b>1–3</b> niszowe zastosowanie · <b>4–6</b> zależne od środowiska · <b>7–8</b> mocna pozycja · <b>9–10</b> czołówka grupy.</p>
+ <h3>Gwiazdki GitHuba</h3>
+ <p>Gwiazdki pokazują zainteresowanie repozytorium. Liczba wdrożeń i ocena popularności w kategorii to odrębne informacje. Każda karta wskazuje źródło i datę odczytu. Dla zestawów liczymy jedno repozytorium, np. Headscale lub Dovecot. Kopie kodu na GitHubie, np. panel Proxmox VE, mogą mieć mniej gwiazdek. Kreska oznacza brak danych.</p>
+ <p>W widoku listy wybierz „Odśwież gwiazdki”. Przeglądarka pobierze dane z publicznego API GitHuba i zapamięta je lokalnie. Jeśli GitHub ograniczy liczbę zapytań lub połączenie zostanie przerwane, przy brakujących odczytach pozostaną poprzednie wartości.</p>
  <h3>Poświadczenia i opłaty</h3>
  ${['Certyfikacja z egzaminem zdalnym. Praktyka i testy są opisane osobno.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
@@ -3889,7 +4446,8 @@ function clear() {
 function change(page) {
   clear();
   view = page;
-  if (location.hash !== '#' + page) history.pushState(null, '', '#' + page);
+  const route = page === 'mapa' && mode === 'list' ? '#lista' : '#' + page;
+  if (location.hash !== route) history.pushState(null, '', route);
   render();
   window.scrollTo(0, 0);
 }
@@ -3905,7 +4463,7 @@ function setExpanded(id) {
   const b = $('[data-tool="' + id + '"]');
   if (!b) return;
   if (view === 'mapa' && location.hash.startsWith('#karta/'))
-    history.replaceState(null, '', expanded ? '#karta/' + expanded : '#mapa');
+    history.replaceState(null, '', expanded ? '#karta/' + expanded : diagram() ? '#mapa' : '#lista');
   b.focus({ preventScroll: true });
   if (
     b.getBoundingClientRect().top < 0 ||
@@ -3913,6 +4471,9 @@ function setExpanded(id) {
   )
     b.scrollIntoView({ block: 'start' });
 }
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'list-field') sortList(e.target.value, '#list-field');
+});
 document.addEventListener('input', (e) => {
   if (e.target.id === 'query') {
     q = e.target.value;
@@ -3945,8 +4506,14 @@ document.addEventListener('click', (event) => {
     if ($('.layout').getBoundingClientRect().top < 0) $('.layout').scrollIntoView();
     if (window.innerWidth > 1060)
       $('#categories [data-cat="' + category + '"]').focus({ preventScroll: true });
-  } else if ('mode' in d) {
+  } else if ('order' in d) sortList(d.order, '[data-order="' + d.order + '"]');
+  else if ('direction' in d) sortList(order, '[data-direction]');
+  else if ('refreshStars' in d) refreshStars();
+  else if ('mode' in d) {
     mode = d.mode;
+    if (mode === 'list') f.sort = '';
+    if (view === 'mapa' && !location.hash.startsWith('#karta/'))
+      history.replaceState(null, '', mode === 'list' ? '#lista' : '#mapa');
     persist('mode', mode);
     bar();
     results();
@@ -4043,6 +4610,8 @@ isNarrow.addEventListener('change', results);
 function restorePage() {
   clear();
   view = current();
+  if (location.hash === '#lista') mode = 'list';
+  else if (location.hash === '#mapa') mode = 'map';
   const deep = location.hash.startsWith('#karta/') && byID(location.hash.slice(7));
   if (deep) expanded = deep.id;
   render();

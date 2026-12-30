@@ -131,11 +131,25 @@ const groups = [
 
 // Kolejność ocen: popularność w grupie, uznanie produkcyjne, użyteczność w CV.
 // Poziom 1 – rdzeń, 2 – rozszerzenie, 3 – specjalizacja. Oceny są opinią redakcyjną.
+// Pełne liczby gwiazdek na dzień przeglądu. Jedno repozytorium na narzędzie.
+// Dla produktów z osobną stroną projektu wskazujemy źródło licznika wprost.
+const starSnapshot = '30.12.2026';
+const starSources = {
+  tux: 'torvalds/linux',
+  proxmox: 'proxmox/pve-manager',
+  'proxmox-backup-server': 'proxmox/proxmox-backup',
+  wireguard: 'WireGuard/wireguard-tools',
+  postfix: 'dovecot/core',
+  postgresql: 'postgres/postgres',
+  caldera: 'apache/caldera',
+};
 const tools = [];
 function tool(group, id, name, role, license, scores, level, repo, stars, why, proof, refs = {}) {
   const paid = id === 'veeam';
-  const url = repo.startsWith('https:') ? repo : 'https://github.com/' + repo;
-  tools.push({ group, id, name, role, license, scores, level, url, stars, why, proof, refs, paid });
+  const projectSite = repo.startsWith('https:');
+  const url = projectSite ? repo : 'https://github.com/' + repo;
+  const github = projectSite ? starSources[id] ?? null : repo;
+  tools.push({ group, id, name, role, license, scores, level, url, github, stars, why, proof, refs, paid });
 }
 tool(
   'IT',
@@ -146,7 +160,7 @@ tool(
   [10, 10, 10],
   1,
   'https://www.debian.org/',
-  null,
+  258417,
   'Na Linuksie uruchomisz większość usług z tej mapy. Znajomość uprawnień, dzienników i sieci przydaje się przy każdej awarii. Debian w wariancie main pozwala oprzeć serwer na wolnym oprogramowaniu.',
   'Przygotuj szablon serwera Debian, harmonogram aktualizacji i instrukcję przywrócenia usługi po błędnej zmianie. Sprawdź, czy inna osoba potrafi z niej skorzystać.',
   { 'Jądro Linux': 'https://github.com/torvalds/linux' },
@@ -160,7 +174,7 @@ tool(
   [9, 9, 10],
   1,
   'https://www.proxmox.com/en/products/proxmox-virtual-environment/overview',
-  null,
+  123,
   'Maszyny KVM i kontenery LXC pozwalają rozdzielić usługi na wspólnym sprzęcie. Brak opłat licencyjnych obniża próg wejścia. Jeden host nadal oznacza pojedynczy punkt awarii, a repozytorium bez subskrypcji ma krótszy cykl testów.',
   'Pokaż schemat sieci i magazynów danych, szablon VM oraz protokół odtworzenia całej maszyny na innym hoście. Podaj zmierzony czas przerwy.',
   { 'Repozytoria pakietów': 'https://pve.proxmox.com/wiki/Package_Repositories' },
@@ -174,7 +188,7 @@ tool(
   [8, 9, 8],
   1,
   'netbox-community/netbox',
-  22.2,
+  22231,
   'Ewidencja adresów IP, sieci VLAN, urządzeń i połączeń pomaga przy zmianach i zastępstwach. Dojrzałe API ułatwia automatyzację, ale w małej sieci opłaca się rejestrować tylko dane, które ktoś aktualizuje.',
   'Udokumentuj fikcyjne biuro, magazyn i łącze zapasowe. Wyeksportuj listę urządzeń do inwentarza Ansible i pokaż, jak wykryjesz różnice.',
   { 'Szkolenia NetBox Labs': 'https://netboxlabs.com/netbox-training/' },
@@ -188,7 +202,7 @@ tool(
   [8, 9, 9],
   1,
   'https://www.proxmox.com/en/products/proxmox-backup-server/overview',
-  null,
+  271,
   'Dedupikacja, weryfikacja i integracja z Proxmox VE upraszczają codzienne kopie. Najwięcej daje w środowisku Proxmox. Oddziel zasoby dyskowe, uprawnienia i miejsce przechowywania kolejnej kopii.',
   'Odtwórz VM w izolowanej sieci. Sprawdź spójność danych aplikacji, ustal faktyczny punkt odzysku i opisz sposób odzyskania klucza po utracie hosta.',
   { 'Dokumentacja PBS': 'https://pbs.proxmox.com/docs/' },
@@ -202,7 +216,7 @@ tool(
   [8, 8, 8],
   1,
   'restic/restic',
-  38.4,
+  38384,
   'Sprawdza się przy plikach na serwerach i komputerach. Dobrze współpracuje ze skryptami i różnymi magazynami. O spójny eksport działającej bazy i raport błędów musisz zadbać oddzielnie.',
   'Przywróć trzy wersje dokumentu i kopię eksportu bazy do pustej lokalizacji. Udokumentuj próbę z nowego urządzenia oraz reakcję na brak nocnej kopii.',
 );
@@ -228,7 +242,7 @@ tool(
   [10, 10, 9],
   2,
   'keycloak/keycloak',
-  38.8,
+  38810,
   'Rozpoznawalny dostawca tożsamości dla aplikacji z OIDC i SAML. Daje szerokie możliwości integracji i wymaga planu aktualizacji, odtwarzania oraz awaryjnego dostępu.',
   'Zintegruj dwie aplikacje testowe. Ustal mapowanie grup na role, wymuś drugi składnik i zmierz czas utraty dostępu po odebraniu roli.',
 );
@@ -241,7 +255,7 @@ tool(
   [8, 8, 8],
   1,
   'goauthentik/authentik',
-  26.8,
+  26848,
   'Ułatwia wspólne logowanie do usług we własnej infrastrukturze. Przy kilku aplikacjach przydaje się funkcja pośrednika dostępu. Sprawdź zgodność potrzebnych funkcji z otwartym wydaniem.',
   'Udokumentuj przyjęcie i odejście pracownika. Przetestuj MFA, zakończenie sesji i awaryjne konto administratora przy niedostępności dostawcy tożsamości.',
 );
@@ -254,7 +268,7 @@ tool(
   [7, 9, 8],
   2,
   'FreeIPA/freeipa',
-  1.3,
+  1314,
   'Centralizuje konta, grupy i polityki dostępu do serwerów Linux. Wartość rośnie z liczbą hostów. W środowisku złożonym głównie z aplikacji WWW prostsze może być samo SSO.',
   'Pokaż nadawanie uprawnień do dwóch grup hostów oraz udaną próbę odtworzenia katalogu. Zaznacz zależności od DNS i synchronizacji czasu.',
 );
@@ -267,7 +281,7 @@ tool(
   [9, 9, 9],
   1,
   'samba-team/samba',
-  1.2,
+  1172,
   'Domena i współdzielone katalogi rozwiązują typowe potrzeby biura. Znajomość DNS, grup, ACL i zasad domenowych ma wartość także w środowiskach mieszanych.',
   'Rozpisz uprawnienia udziałów dla księgowości i sprzedaży. Przeprowadź przegląd dostępu użytkownika zmieniającego dział i próbę odzyskania katalogu domeny.',
   { 'Projekt Samba': 'https://www.samba.org/' },
@@ -281,7 +295,7 @@ tool(
   [9, 9, 7],
   1,
   'keepassxreboot/keepassxc',
-  31,
+  30970,
   'Dobry wybór dla pojedynczego operatora i kontrolowanej kopii danych awaryjnych. Jeden wspólny plik dla pięćdziesięciu osób utrudnia rozliczanie i odbieranie uprawnień.',
   'Na fikcyjnych wpisach sprawdź odzyskanie sejfu z kopii oraz procedurę przekazania dostępu zastępcy. Nie umieszczaj sekretów w portfolio.',
 );
@@ -294,7 +308,7 @@ tool(
   [7, 8, 8],
   2,
   'passbolt/passbolt_api',
-  6.3,
+  6297,
   'Umożliwia grupowe udostępnianie haseł. Przy wyborze Community Edition zweryfikuj proces odzyskiwania dla pracownika, który utracił klucz. Zaplanuj rotację współdzielonych sekretów po odejściu.',
   'Utwórz trzy grupy i testowych właścicieli zasobów. Udokumentuj, jak usunąć użytkownika bez pozostawienia osieroconych wpisów.',
 );
@@ -307,7 +321,7 @@ tool(
   [10, 9, 9],
   1,
   'pfsense/pfsense',
-  5.8,
+  5829,
   'Popularny wybór do segmentacji biura i obsługi wielu łączy. Wdrożenie dotyczy wyłącznie otwartej edycji CE. Przed sprzedażą sprzętu z preinstalacją sprawdź zasady dystrybucji i znaków towarowych.',
   'Zaprojektuj segmenty biura, gości i urządzeń IoT. Przedstaw macierz dozwolonych połączeń, wynik próby przełączenia łącza i plan wycofania zmiany.',
   { 'Projekt pfSense': 'https://www.pfsense.org/' },
@@ -321,7 +335,7 @@ tool(
   [9, 9, 9],
   1,
   'opnsense/core',
-  5,
+  4952,
   'Alternatywa dla pfSense CE z funkcjami routingu, VPN i filtrowania. W małej firmie wybierz jeden standard zapory i przetestuj procedurę wymiany urządzenia.',
   'Przygotuj dokumentację reguł z właścicielem i terminem przeglądu. Odtwórz konfigurację na urządzeniu zastępczym i sprawdź dostęp działów.',
   { 'Projekt OPNsense': 'https://opnsense.org/' },
@@ -335,7 +349,7 @@ tool(
   [10, 10, 9],
   1,
   'https://www.wireguard.com/',
-  null,
+  771,
   'Lekki VPN do łączenia dwóch lokalizacji lub kilku administratorów. Przy dużej rotacji pracowników ręczne utrzymywanie powiązań urządzeń i kluczy wymaga dyscypliny.',
   'Narysuj połączenie biura z oddziałem. Pokaż zakresy dostępnych usług, procedurę zgubienia laptopa i sposób potwierdzenia odebrania dostępu.',
 );
@@ -348,7 +362,7 @@ tool(
   [8, 8, 8],
   2,
   'netbirdio/netbird',
-  32.4,
+  32363,
   'Wersja samodzielnie hostowana łączy dostęp zdalny z tożsamością. Nadaje się dla zmiennych zespołów. Utrzymujesz też komponenty zarządzania, sygnalizacji i przekazywania ruchu.',
   'Przetestuj polityki dla księgowości i serwisu zewnętrznego. Zapisz wyniki odebrania dostępu po zakończeniu umowy i zachowanie przy przerwie w działaniu serwera.',
   { 'Wariant self-hosted': 'https://netbird.io/pricing' },
@@ -362,7 +376,7 @@ tool(
   [7, 6, 7],
   3,
   'juanfont/headscale',
-  47.5,
+  47559,
   'Użyj otwartego klienta tailscaled/CLI w Linuksie i niezależnego serwera Headscale. Usługa koordynacji Tailscale i zamknięte interfejsy graficzne są poza zakresem. Headscale zakłada jedną sieć i małe wdrożenia. Ocena dotyczy tej pary.',
   'Przeprowadź pilotaż na kilku urządzeniach. Udokumentuj zgodność klientów, zakres obsługiwanych polityk oraz procedurę odtworzenia serwera przed decyzją o wdrożeniu dla 50 osób.',
   {
@@ -380,7 +394,7 @@ tool(
   [6, 7, 7],
   2,
   'corazawaf/coraza',
-  4.2,
+  4161,
   'Silnik WAF napisany w Go. W połączeniu z OWASP Core Rule Set chroni aplikacje za zgodnym serwerem pośredniczącym. Sprawdź obsługę konkretnego konektora oraz wpływ na czas odpowiedzi.',
   'Przygotuj plan przejścia od rejestrowania zdarzeń do blokowania. Pokaż wyniki testów zwykłych formularzy, uzasadnienie wyjątków i sposób wycofania polityki.',
   { 'OWASP CRS': 'https://coreruleset.org/' },
@@ -394,7 +408,7 @@ tool(
   [9, 9, 8],
   2,
   'owasp-modsecurity/ModSecurity',
-  9.9,
+  9938,
   'Rozpoznawalny silnik ochrony HTTP, szczególnie w istniejących wdrożeniach. Dobierz utrzymywany moduł do serwera WWW i zaplanuj aktualizacje reguł oraz ochronę danych w logach.',
   'Pokaż tygodniowe zestawienie błędnych blokad w środowisku testowym oraz procedurę zatwierdzania i wygaszania wyjątków dla konkretnej aplikacji.',
   { 'Projekt OWASP': 'https://owasp.org/projects/modsecurity', 'OWASP CRS': 'https://coreruleset.org/' },
@@ -408,7 +422,7 @@ tool(
   [9, 9, 9],
   1,
   'nextcloud/server',
-  38.1,
+  38110,
   'Wspólny obieg plików daje użytkownikom widoczny efekt wdrożenia. Zaplanuj limity, wygaśnięcie linków i spójny backup bazy, danych oraz konfiguracji. Synchronizacja propaguje też przypadkowe usunięcia.',
   'Pokaż bezpieczne udostępnienie dokumentu kontrahentowi, odebranie dostępu i odzyskanie usuniętego folderu z kopii zapasowej.',
 );
@@ -421,7 +435,7 @@ tool(
   [7, 7, 9],
   1,
   'MeshCentral-org/MeshCentral',
-  8,
+  8010,
   'Ułatwia zdalny serwis komputerów z jednego panelu. Serwer zarządzający wymaga szczególnej ochrony, regularnych aktualizacji, ograniczonego dostępu i rejestrowania sesji.',
   'Opracuj procedurę zgody na sesję pomocy, podział uprawnień, dziennik interwencji i kontrolę usuwania agenta przy wycofaniu sprzętu.',
 );
@@ -434,7 +448,7 @@ tool(
   [7, 8, 8],
   2,
   'OCSInventory-NG/OCSInventory-Server',
-  0.405,
+  405,
   'Automatyczna inwentaryzacja stacji ułatwia planowanie wymiany sprzętu i aktualizacji. Jeśli GLPI Agent pokrywa potrzeby, unikaj powielania ewidencji.',
   'Przygotuj przykładowy raport o wersjach systemów i stanie gwarancji. Porównaj stan ewidencji przed i po wymianie laptopa.',
 );
@@ -447,7 +461,7 @@ tool(
   [9, 10, 8],
   3,
   'https://www.postfix.org/',
-  null,
+  1318,
   'Dojrzały zestaw do obsługi SMTP i IMAP. Utrzymanie reputacji adresu IP, zgodności DNS i ciągłości poczty może przekroczyć możliwości jednoosobowej obsługi. Przed ofertą policz koszt dyżurów.',
   'Opisz SPF, DKIM i DMARC dla przykładowej domeny, obsługę kolejki i odzyskiwanie skrzynki. Dodaj procedurę działania podczas niedostępności serwera.',
   { 'Dovecot CE': 'https://dovecot.org/' },
@@ -461,7 +475,7 @@ tool(
   [10, 10, 9],
   1,
   'https://www.postgresql.org/',
-  null,
+  23401,
   'Powszechny fundament usług biznesowych, w tym wielu aplikacji z tej mapy. Codzienna praca obejmuje role, pojemność dysku, kopie i aktualizacje głównych wersji.',
   'Odtwórz bazę do wskazanego punktu w czasie i sprawdź wynik zapytaniem biznesowym. Udokumentuj minimalne uprawnienia konta aplikacji.',
 );
@@ -474,7 +488,7 @@ tool(
   [8, 8, 8],
   2,
   'caddyserver/caddy',
-  80.6,
+  80620,
   'Upraszcza publikację usług WWW i automatyzuje obsługę certyfikatów TLS. Nadal potrzebujesz nadzoru nad DNS, odnowieniami i dostępem do paneli administracyjnych.',
   'Pokaż obsługę dwóch domen testowych, powiadomienie o zbliżającym się terminie ważności certyfikatu i bezpieczny powrót do poprzedniej konfiguracji.',
 );
@@ -487,7 +501,7 @@ tool(
   [10, 9, 10],
   1,
   'moby/moby',
-  72.6,
+  72558,
   'Ułatwia powtarzalne uruchamianie usług na serwerze Linux. Zakres obejmuje otwarty silnik i Compose, bez Docker Desktop. Najważniejsze eksploatacyjnie są trwałe dane, aktualizacje i uprawnienia.',
   'Przenieś przykładową usługę z wolumenem na nowy host. Pokaż kontrolę wersji, test działania i przywrócenie poprzedniego obrazu po nieudanej aktualizacji.',
   { 'Edycje silnika': 'https://docs.docker.com/engine/' },
@@ -501,7 +515,7 @@ tool(
   [9, 10, 6],
   3,
   'kubernetes/kubernetes',
-  128,
+  128029,
   'Ceniony w zespołach platformowych. Dla jednego administratora przy kilku usługach obsługa klastra oznacza dodatkowe aktualizacje, sieć, monitoring i kopie. Wybierz przy uzasadnionej potrzebie klienta.',
   'Porównaj roczny nakład pracy dla klastra i jednego hosta kontenerowego. Pokaż wymagania dostępności, które uzasadniają dodatkowe koszty.',
 );
@@ -514,7 +528,7 @@ tool(
   [10, 10, 10],
   1,
   'zabbix/zabbix',
-  6.7,
+  6737,
   'Obejmuje serwery, przełączniki, urządzenia biurowe i usługi. Gotowe szablony oraz zależności alertów pomagają jednej osobie ograniczyć lawinę powiadomień po awarii łącza.',
   'Zbuduj ekran dostępności biura, monitoruj wiek ostatniej kopii i ważność certyfikatu. Zasymuluj przerwę w łączu i pokaż jedno użyteczne powiadomienie.',
 );
@@ -527,7 +541,7 @@ tool(
   [10, 10, 9],
   2,
   'prometheus/prometheus',
-  68.5,
+  68538,
   'Standard w wielu środowiskach kontenerowych. Zapytania PromQL pozwalają opisać zachowanie aplikacji, ale koszty przechowywania rosną przy zbyt wielu kombinacjach etykiet.',
   'Pokaż wykres dostępności, opóźnień i błędów aplikacji. Uzasadnij okres przechowywania oraz próg alarmu na podstawie uzgodnionego poziomu usługi.',
 );
@@ -540,7 +554,7 @@ tool(
   [10, 10, 9],
   2,
   'grafana/grafana',
-  78.6,
+  78640,
   'Łączy dane z różnych źródeł na czytelnych pulpitach. Kompetencję widać najlepiej, gdy zarząd i administrator dostają różne widoki z odpowiednio ograniczonym dostępem.',
   'Przygotuj ekran zarządczy z dostępnością i czasem przywrócenia oraz techniczny z przyczynami alarmów. Wyeksportuj oba bez danych klientów.',
 );
@@ -553,7 +567,7 @@ tool(
   [8, 9, 7],
   3,
   'open-telemetry/opentelemetry-collector',
-  7.9,
+  7934,
   'Wspólny standard zbierania metryk, śladów i logów daje dużą wartość przy własnych aplikacjach. Do prostego monitorowania routerów nie jest konieczny.',
   'Pokaż przebieg jednego testowego żądania między usługami. Udokumentuj, które pola zawierające dane osobowe wykluczasz przed eksportem.',
 );
@@ -566,7 +580,7 @@ tool(
   [10, 10, 10],
   1,
   'ansible/ansible',
-  72.2,
+  72224,
   'Daje jednej osobie powtarzalny sposób zarządzania wieloma hostami. W ORC uwzględniamy go jako narzędzie koordynowania zmian bezpieczeństwa. Do samodzielnego wdrożenia wystarczy ansible-core i odpowiednie otwarte kolekcje.',
   'Przygotuj rolę zarządzania dostępem do serwerów, przegląd zmian i plan wycofania. Pokaż, że drugie wykonanie bez zmian wejściowych niczego nie modyfikuje.',
 );
@@ -579,7 +593,7 @@ tool(
   [9, 9, 10],
   1,
   'glpi-project/glpi',
-  6.8,
+  6791,
   'Łączy zgłoszenia i sprzęt. W taksonomii ORC pełni funkcję systemu obsługi zgłoszeń. Historia zgłoszeń pomaga wykazać czas reakcji i uzasadnić koszt obsługi IT.',
   'Udokumentuj wydanie laptopa, awarię dysku i zwrot sprzętu. Pokaż automatyczne przypisanie priorytetu oraz miesięczny raport czasu obsługi.',
   { 'Szkolenia GLPI': 'https://www.glpi-project.org/en/trainings/' },
@@ -593,7 +607,7 @@ tool(
   [6, 7, 6],
   3,
   'Shuffle/Shuffle',
-  2.5,
+  2544,
   'Łączy alerty bezpieczeństwa z systemem zgłoszeń. Samodzielny hosting ułatwia kontrolę danych. Przy małej liczbie incydentów porównaj oszczędność czasu z kosztem utrzymania integracji.',
   'Na fikcyjnym alercie pokaż utworzenie jednego zgłoszenia mimo powtórzeń, kolejkę błędów i obowiązkową akceptację operatora przed zmianą uprawnień.',
 );
@@ -606,7 +620,7 @@ tool(
   [8, 7, 8],
   2,
   'intuitem/ciso-assistant-community',
-  4.8,
+  4835,
   'Porządkuje ryzyka, kontrole i dowody dla przeglądów zarządczych. Zakres obejmuje wyłącznie edycję Community. Samo wdrożenie narzędzia nie potwierdza zgodności organizacji.',
   'Stwórz rejestr pięciu ryzyk z właścicielami, terminami i ryzykiem pozostałym. Podepnij wynik testu kopii jako dowód oraz dodaj decyzję o akceptacji ryzyka.',
 );
@@ -619,7 +633,7 @@ tool(
   [7, 7, 7],
   2,
   'OWASP/threat-dragon',
-  1.7,
+  1740,
   'Pozwala przełożyć diagram przepływu danych na decyzje o zabezpieczeniach. Przypisanie do GRC dotyczy analizy ryzyka projektu. Wartość rośnie przy wdrażaniu aplikacji z danymi klientów.',
   'Narysuj przepływ dokumentu od klienta do archiwum. Zaznacz granice zaufania i połącz trzy zagrożenia z kontrolami, właścicielami i sposobem weryfikacji.',
   { 'Projekt OWASP': 'https://owasp.org/projects/threat-dragon' },
@@ -633,7 +647,7 @@ tool(
   [10, 9, 9],
   2,
   'wazuh/wazuh',
-  18.5,
+  18524,
   'Łączy analizę zdarzeń i nadzór nad stacjami. Tutaj priorytet ma detekcja i reakcja XDR. Dla samego zbierania logów i SIEM właściwa jest też grupa MON. O wartości decydują strojenie reguł i gotowość do reakcji.',
   'Na testowych logach przygotuj raport zmian uprawnień, ścieżkę eskalacji i miarę liczby fałszywych alarmów. Oszacuj wymaganą przestrzeń dla 50 stacji.',
   { 'Szkolenia Wazuh': 'https://wazuh.com/services/training-courses/' },
@@ -647,7 +661,7 @@ tool(
   [9, 9, 8],
   2,
   'OISF/suricata',
-  7.1,
+  7101,
   'Przydatna do nadzoru nad ruchem w wybranych segmentach. Widoczność ograniczają szyfrowanie i miejsce obserwacji. Utrzymanie reguł wymaga czasu i wiedzy o normalnym ruchu firmy.',
   'Opracuj schemat punktów obserwacji i raport jakości danych na neutralnym ruchu testowym. Wskaż ograniczenia, retencję i właściciela przeglądu alarmów.',
 );
@@ -660,7 +674,7 @@ tool(
   [9, 8, 7],
   2,
   'Cisco-Talos/clamav',
-  7.9,
+  7945,
   'Rozpoznawalny silnik kontroli plików na bramie pocztowej lub serwerze współdzielonym. Wymaga aktualnej bazy i limitów przetwarzania. Pełna ochrona stacji wymaga także innych kontroli.',
   'Zaprojektuj nadzór nad aktualnością bazy, zachowanie przy braku odpowiedzi skanera oraz ścieżkę wyjaśniania fałszywego alarmu.',
 );
@@ -673,7 +687,7 @@ tool(
   [8, 9, 7],
   3,
   'rspamd/rspamd',
-  2.6,
+  2590,
   'Pomaga filtrować spam i oceniać uwierzytelnienie wiadomości przy własnej poczcie. Jakość wdrożenia zależy od kontroli skuteczności i obsługi błędnie zatrzymanych wiadomości.',
   'Przygotuj miesięczny raport fikcyjnej domeny z podziałem decyzji, pomyłkami i czasem reakcji na reklamacje. Nie publikuj treści korespondencji.',
 );
@@ -686,7 +700,7 @@ tool(
   [10, 9, 9],
   2,
   'greenbone/openvas-scanner',
-  5,
+  5044,
   'Skaner w otwartym zestawie Greenbone Community pomaga prowadzić cykl obsługi podatności. Potrzebuje aktualnego Community Feed i czasu na ocenę wyników. Uzgodnij zakres z właścicielami zasobów.',
   'Z przygotowanego raportu szkoleniowego zrób listę działań naprawczych z terminami. Pokaż, jak krytyczność usługi zmienia priorytet i jaki dowód pozwala zamknąć zgłoszenie.',
   { 'Greenbone Community': 'https://greenbone.github.io/docs/latest/' },
@@ -700,7 +714,7 @@ tool(
   [9, 9, 8],
   2,
   'aquasecurity/trivy',
-  41.5,
+  41507,
   'Przydatny dla zespołów utrzymujących własne obrazy kontenerów. Dane o składnikach pomagają planować aktualizacje. Ustal, kto odpowiada za akceptację wyjątków i kontrolę źródeł aktualizacji.',
   'Na przykładowym wykazie komponentów SBOM przygotuj decyzję o aktualizacji obrazu. Dodaj termin ponownego przeglądu i kryteria akceptacji.',
 );
@@ -713,7 +727,7 @@ tool(
   [7, 8, 6],
   3,
   'DefectDojo/django-DefectDojo',
-  5.5,
+  5461,
   'Centralizuje wyniki z różnych narzędzi i pomaga usuwać duplikaty. Sprawdza się przy wielu zespołach i cyklicznych audytach. Do pojedynczych raportów może wystarczyć system zgłoszeń.',
   'Na fikcyjnych ustaleniach z dwóch przeglądów pokaż ponowne otwarcie sprawy, akceptację ryzyka i pomiar czasu do naprawy.',
 );
@@ -726,7 +740,7 @@ tool(
   [9, 9, 8],
   2,
   'Velocidex/velociraptor',
-  4.7,
+  4661,
   'Pomaga zebrać i porównać artefakty z wielu urządzeń. Uprawnienia i zakres przetwarzania danych pracowników wymagają uzgodnienia z firmą. Przy poważnym incydencie zaplanuj kontakt z ekspertem DFIR.',
   'Na danych szkoleniowych sporządź oś czasu, listę osób z dostępem i rejestr przekazania materiału. Wyraźnie oddziel obserwacje od przypuszczeń.',
   { 'Materiały projektu': 'https://docs.velociraptor.app/training/' },
@@ -740,7 +754,7 @@ tool(
   [9, 9, 6],
   3,
   'sleuthkit/autopsy',
-  3.5,
+  3517,
   'Rozpoznawalne środowisko analizy danych z nośników. Przydaje się przy analizie pojedynczych spraw. W jednoosobowej obsłudze ważna jest umiejętność zabezpieczenia materiału dla specjalisty.',
   'Dla gotowego obrazu szkoleniowego przygotuj kartę sprawy z pochodzeniem materiału, weryfikacją integralności i ograniczeniami analizy.',
 );
@@ -753,7 +767,7 @@ tool(
   [10, 10, 7],
   3,
   'MISP/MISP',
-  6.8,
+  6835,
   'Uznany format i platforma wymiany informacji między organizacjami. Wymaga oceny wiarygodności i zasad dalszej dystrybucji. Dla małej firmy wartościowe mogą być już same komunikaty branżowego CSIRT.',
   'Na przykładowym biuletynie opracuj reguły oznaczania poufności, daty utraty aktualności i sposób udokumentowania decyzji administratora.',
 );
@@ -766,7 +780,7 @@ tool(
   [9, 9, 6],
   3,
   'OpenCTI-Platform/opencti',
-  10.7,
+  10709,
   'Pozwala mapować zależności między źródłami informacji, kampaniami i technologiami. Koszt utrzymania platformy uzasadnia raczej obsługa wielu firm ze wspólnymi potrzebami analitycznymi.',
   'Opracuj jednostronicowy biuletyn dla zarządu o ryzyku dotyczącym używanej technologii. Uwzględnij poziom pewności i zalecaną decyzję.',
 );
@@ -779,7 +793,7 @@ tool(
   [9, 8, 5],
   3,
   'https://caldera.apache.org/',
-  null,
+  7678,
   'Platforma stosowana przy specjalistycznej weryfikacji zabezpieczeń. Projekt jest w inkubacji Apache. Dla małej firmy zwykle korzystniej zamówić kontrolowany przegląd i zająć się wdrożeniem zaleceń.',
   'Przygotuj dla zewnętrznego zespołu wzór zasad współpracy obejmujący upoważnienia, wyłączenia, ochronę danych, warunki przerwania i odbiór raportu.',
 );
@@ -792,7 +806,7 @@ tool(
   [6, 7, 5],
   3,
   'OpenAEV-Platform/openaev',
-  1.9,
+  1913,
   'Dawniej OpenBAS. Organizuje programy walidacji gotowości na incydenty. Rozwiązanie przydatne, jeśli istnieje już zespół odpowiedzialny za odbiór wyników i realizację zaleceń.',
   'Sporządź wzór raportu z ćwiczenia sztabowego. Przypisz zadania do właścicieli i ustal termin przeglądu skuteczności zmian.',
 );
@@ -805,7 +819,7 @@ tool(
   [10, 9, 6],
   3,
   'juice-shop/juice-shop',
-  14.9,
+  14924,
   'Popularne środowisko szkoleniowe dla zespołów wytwarzających aplikacje. Zawiera celowe błędy. Wykorzystuj wyłącznie w izolowanym laboratorium, bez danych firmy i bez publicznego dostępu.',
   'Zaprojektuj zajęcia o zgłaszaniu problemów bezpieczeństwa. Przygotuj kryteria zaliczenia i ankietę przed oraz po szkoleniu.',
 );
@@ -818,7 +832,7 @@ tool(
   [9, 9, 5],
   3,
   'WebGoat/WebGoat',
-  9.6,
+  9552,
   'Lekcje o bezpieczeństwie aplikacji przydają się przy wewnętrznym wytwarzaniu oprogramowania. Aplikacja jest celowo podatna i przeznaczona wyłącznie do odizolowanego środowiska edukacyjnego.',
   'Przygotuj zestaw pytań do przeglądu zmian w aplikacji oraz krótką lekcję o odpowiedzialności za dane użytkownika.',
 );
@@ -831,7 +845,7 @@ tool(
   [8, 9, 5],
   3,
   'CTFd/CTFd',
-  7,
+  6963,
   'Ułatwia prowadzenie punktowanych zajęć z bezpieczeństwa. Dla administratora kilku firm ma sens przy powtarzalnych szkoleniach. Do jednorazowego warsztatu wystarczy prostszy format.',
   'Przygotuj scenariusz szkolenia o utracie laptopa, z punktami za właściwe decyzje, oraz anonimowy raport wyników dla właściciela firmy.',
 );

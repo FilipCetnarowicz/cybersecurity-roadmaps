@@ -18,6 +18,10 @@ for (const t of tools) {
   assert.ok(!t.paid || t.group === 'REC');
   assert.equal(t.scores.length, 3);
   assert.ok(t.scores.every((x) => Number.isInteger(x) && x >= 1 && x <= 10));
+  if (t.github) {
+    assert.match(t.github, /^[\w.-]+\/[\w.-]+$/);
+    assert.ok(Number.isSafeInteger(t.stars) && t.stars >= 0);
+  } else assert.equal(t.stars, null);
   https(t.url);
   Object.values(t.refs).forEach(https);
 }
@@ -44,6 +48,7 @@ const fields = {
   DATA: data,
   CREDENTIALS: credentials,
   APP: src('app.js'),
+  GITHUB: src('github.js'),
   CSS: css,
   HERO: src('hero.svg'),
   MARK: read('src/mark.svg', 'base64'),

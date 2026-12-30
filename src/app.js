@@ -57,6 +57,117 @@ const persist = (key, data) => {
     return false;
   }
 };
+const stars = githubStars(stored, persist);
+const starNumber = new Intl.NumberFormat('pl-PL', { useGrouping: 'always' });
+const nameOrder = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
+const listFields = [
+  ['stars', 'star', 'Gwiazdki GitHub', 'gold'],
+  ...metrics.map(([i, label, color], index) => [String(index + 1), i, label, color]),
+  ['name', null, 'Nazwa', ''],
+];
+const preference = stored('list-order', {});
+let order = listFields.some(([key]) => key === preference.key) ? preference.key : 'stars',
+  ascending = preference.ascending === true;
+function compareTools(a, b, key, asc) {
+  const tie = nameOrder.compare(a.name, b.name);
+  if (key === 'name') return asc ? tie : -tie;
+  const value = (t) => (key === 'stars' ? stars.count(t) : t.scores[Number(key) - 1]);
+  const x = value(a),
+    y = value(b);
+  if (x == null || y == null) return Number(x == null) - Number(y == null) || tie;
+  return (asc ? x - y : y - x) || tie;
+}
+function sortList(key, focus) {
+  ascending = order === key ? !ascending : key === 'name';
+  order = key;
+  persist('list-order', { key: order, ascending });
+  results();
+  $(focus)?.focus({ preventScroll: true });
+}
+function sortBar() {
+  const direction = ascending ? 'rosnąco' : 'malejąco';
+  const arrow =
+    '<span class="sort-arrow ' + (ascending ? '' : 'down') + '">' + icon('arrow-up', 15) + '</span>';
+  const buttons = listFields
+    .map(([key, i, label, color]) => {
+      const active = order === key;
+      const hint =
+        (active ? 'Teraz ' + direction + '. ' : '') +
+        'Sortuj ' +
+        ((active ? !ascending : key === 'name') ? 'rosnąco' : 'malejąco');
+      return `<button class="${color}" data-order="${key}" aria-pressed="${active}" aria-label="${label} · ${hint}" title="${hint}">${i ? icon(i, 16) : ''}${label}${active ? arrow : ''}</button>`;
+    })
+    .join('');
+  return `<div class="sort-bar" role="group" aria-label="Sortowanie listy zbiorczej"><span class="sort-caption">Sortuj</span>
+    <div class="sort-buttons">${buttons}</div>
+    <select aria-label="Sortuj listę według" id="list-field">${listFields.map(([key, , label]) => `<option value="${key}" ${key === order ? 'selected' : ''}>${label}</option>`).join('')}</select>
+    <button class="control" data-direction aria-label="Teraz ${direction}. Sortuj ${ascending ? 'malejąco' : 'rosnąco'}">${arrow} ${direction}</button>
+    <button class="sort-help" data-method aria-label="Jak czytać oceny?" title="Jak czytać oceny?">${icon('info', 17)}</button></div>`;
+}
+function starValue(t) {
+  const value = stars.count(t);
+  const title = t.github
+    ? t.github + ' · ' + stars.date(t.github)
+    : 'Brak porównywalnego repozytorium na GitHubie';
+  return `<span class="star-value ${value == null ? 'missing' : ''}" title="${title}" aria-label="Gwiazdki GitHub · ${value ?? 'brak danych'} · ${title}">${icon('star', 16)}${value == null ? '—' : starNumber.format(value)}</span>`;
+}
+function starDetail(t) {
+  if (!t.github) return '<p class="signal">Brak porównywalnego publicznego repozytorium na GitHubie.</p>';
+  const source = link(t.github, 'https://github.com/' + t.github);
+  const scope = {
+    tux: 'Jądro Linux',
+    proxmox: 'Kopia kodu panelu i API',
+    'proxmox-backup-server': 'Kopia kodu serwera i klienta',
+    freeipa: 'Kopia repozytorium FreeIPA',
+    samba: 'Kopia repozytorium Samba',
+    wireguard: 'Kopia kodu wireguard-tools',
+    postgresql: 'Kopia repozytorium PostgreSQL',
+    tailscale: 'Serwer Headscale',
+    postfix: 'Serwer Dovecot',
+  }[t.id];
+  return `<p class="signal">${starValue(t)} ${source} · ${stars.date(t.github)}${scope ? '<br>' + scope : ''}</p>`;
+}
+function combinedList(items) {
+  const title = category ? group(category).title : view === 'plan' ? 'Mój plan' : 'Wszystkie kategorie';
+  const rows = items
+    .sort((a, b) => compareTools(a, b, order, ascending))
+    .map(
+      (t) =>
+        `<div class="row ${group(t.group).color}">${card(t)}${t.id === expanded ? details(t) : ''}</div>`,
+    )
+    .join('');
+  return `${sortBar()}<section class="board list" aria-label="Lista zbiorcza" data-sorted="${order}">
+    <div class="list-header"><h2>${title} <span>${items.length}</span></h2>
+      <span id="star-update" role="status">${stars.status()}</span>
+      <button class="control" data-refresh-stars ${stars.busy ? 'disabled' : ''} title="Pobierz liczby gwiazdek dla wszystkich repozytoriów (${stars.size})">${icon('github', 17)}Odśwież gwiazdki</button>
+    </div>${rows}</section>`;
+}
+async function refreshStars() {
+  if (stars.busy) return;
+  await stars.refresh(() => {
+    const status = $('#star-update');
+    if (!status) return;
+    status.textContent = stars.status();
+    $('[data-refresh-stars]').disabled = true;
+  });
+  if (view === 'certyfikaty') return;
+  // Podczas pobierania można nadal zmieniać filtry i czytać karty. Zachowaj widoczną pozycję.
+  const anchor = $$('.tool, .details').find((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top < 0 && rect.bottom > 0;
+  });
+  const top = anchor?.getBoundingClientRect().top;
+  const focus = document.activeElement;
+  const activeId = focus?.closest('.tool')?.id;
+  results();
+  if (anchor) window.scrollBy(0, document.getElementById(anchor.id).getBoundingClientRect().top - top);
+  if (activeId)
+    document
+      .getElementById(activeId)
+      ?.querySelector(focus.matches('.save') ? '.save' : '.tool-face')
+      ?.focus({ preventScroll: true });
+}
+
 const filters = () => ({ type: '', level: '', cost: '', direct: false, software: false, done: '', sort: '' });
 const current = () => navs.find((n) => n[0] === location.hash.slice(1))?.[0] || 'mapa';
 const restoredIDs = (key) => {
@@ -205,13 +316,13 @@ function bar() {
     `<label class="query">${icon('search', 19)}<input type="search" id="query" aria-label="Wyszukaj narzędzie lub certyfikat" autocomplete="off" placeholder="Szukaj narzędzia lub certyfikatu…" value="${escapeHTML(q)}"><kbd>/</kbd></label>
  <button class="control mobile-cats" data-cats>${icon('layers')} ${category ? group(category).title : 'Kategorie'}</button>
  <button class="control filter ${num ? 'has-filter' : ''}" data-filter>${icon('sliders-horizontal', 17)} Filtry${num ? ` <span class="counter">${num}</span>` : ''}</button>
- ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" title="Widok listy" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista</button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
+ ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" aria-label="Mapa" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" aria-label="Lista zbiorcza" title="Lista zbiorcza z sortowaniem i gwiazdkami GitHuba" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista<span class="full-label">zbiorcza</span></button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
 }
 function legend() {
   return `<div class="legend">${metrics.map(([i, s, c]) => `<span class="${c}">${icon(i, 17)} ${s}</span>`).join('')}<button data-method aria-label="Jak czytać oceny?">${icon('info', 16)}<span>Jak czytać oceny?</span></button></div>`;
 }
 function score(t) {
-  return `<span class="scores">${metrics.map(([i, n, c], idx) => `<span aria-label="${n} ${t.scores[idx]} na 10" title="${n} · ${t.scores[idx]}/10" class="${c}">${icon(i, 17)}${t.scores[idx]}</span>`).join('')}</span>`;
+  return `<span class="scores">${metrics.map(([i, n, c], idx) => `<span aria-label="${n} ${t.scores[idx]} na 10" title="${n} · ${t.scores[idx]}/10" class="${c}" data-metric="${idx + 1}">${icon(i, 17)}${t.scores[idx]}</span>`).join('')}</span>`;
 }
 function badge(type, label = types[type]) {
   return `<span class="badge type-${type}">${icon(typeIcon[type], 15)}${label}</span>`;
@@ -237,13 +348,14 @@ function card(t) {
       : types[type];
   return `<article id="card-${t.id}" class="tool ${open ? 'open' : ''} ${done.has(t.id) ? 'complete' : ''}">
  <button data-tool="${t.id}" class="tool-face" aria-expanded="${open}" ${open ? 'aria-controls="details"' : ''}>
- <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${t.role}</span></span></span>
+ <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${diagram() ? '' : group(t.group).title + ' · '}${t.role}</span></span></span>
  <span class="badges">${priceTag(t)}${badge(type, desc)}${done.has(t.id) ? '<span class="finished" title="Ukończone" aria-label="Ukończone">' + icon('circle-check', 16) + '</span>' : ''}</span>
- <span class="tool-foot">${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
+ <span class="tool-foot">${diagram() ? '' : starValue(t)}${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
 }
 function studyLink(t) {
   if (t.id !== 'zabbix') return '';
-  const base = location.protocol === 'file:' ? 'https://filipcetnarowicz.github.io/cybersecurity-roadmaps/' : './';
+  const base =
+    location.protocol === 'file:' ? 'https://filipcetnarowicz.github.io/cybersecurity-roadmaps/' : './';
   return `<a class="study-link primary" href="${base}zabbix/zabbix-roadmapa.html">${icon('route', 18)}Mapa nauki Zabbix ZCS${icon('arrow-right', 17)}</a>`;
 }
 function credentialRow(c, standalone = false) {
@@ -264,7 +376,7 @@ function details(t) {
  ${studyLink(t)}
  <div class="detail-body"><div><h4>Rola w firmie</h4><p>${t.why}</p>
  <div class="breakdown">${metrics.map(([i, s, c], k) => `<div class="${c}">${icon(i, 16)}${s}<b>${t.scores[k]}/10</b></div>`).join('')}</div>
- ${t.stars ? `<p class="signal">${icon('star', 15)} ${t.stars < 1 ? t.stars * 1000 : t.stars.toLocaleString('pl-PL') + ' tys.'} gwiazdek repozytorium${t.id === 'tailscale' ? ' Headscale' : ''} na GitHubie</p>` : ''}
+ ${starDetail(t)}
  <div class="links">${link('Strona projektu', t.url)}${links(t.refs)}</div>
  <div class="proof"><h4>${icon('folder-open', 17)} Zadanie do portfolio</h4><p>${t.proof}</p></div>
  </div><div><h4>Jak potwierdzić umiejętności?</h4>
@@ -277,9 +389,8 @@ function details(t) {
  <button class="collapse" data-close-card>Zwiń ${icon('chevron-down', 16)}</button></div></section>`;
 }
 function toolGroup(g, ts) {
-  const tree = diagram(),
-    per = tree && !isNarrow.matches ? 3 : 1;
-  if (f.sort) ts.sort((a, b) => b.scores[Number(f.sort) - 1] - a.scores[Number(f.sort) - 1]);
+  const per = isNarrow.matches ? 1 : 3;
+  if (f.sort) ts.sort((a, b) => compareTools(a, b, f.sort, false));
   let rows = '';
   for (let i = 0; i < ts.length; ) {
     const n = per === 3 && ts.length - i === 4 ? 2 : per;
@@ -315,14 +426,17 @@ function results() {
       '</div>';
     return;
   }
+  if (!diagram()) {
+    $('#results').innerHTML = combinedList(items);
+    return;
+  }
   const body = groups
     .map((g) => {
       const ts = items.filter((t) => g.id === t.group);
       return ts.length ? toolGroup(g, ts) : '';
     })
     .join('');
-  $('#results').innerHTML =
-    legend() + '<div class="board ' + (diagram() ? 'tree' : 'list') + '">' + body + '</div>';
+  $('#results').innerHTML = legend() + '<div class="board tree">' + body + '</div>';
 }
 function render() {
   header();
@@ -360,7 +474,7 @@ function filterDialog() {
  ${select('type', 'Sposób potwierdzenia', available)}
  ${select('cost', 'Koszt poświadczenia online', { free: 'Bezpłatne', paid: 'Płatne' }, 'Dowolny')}
  ${select('level', 'Etap nauki', { 1: 'Podstawy', 2: 'Rozszerzenie', 3: 'Specjalizacja' })}
- ${view !== 'certyfikaty' ? select('sort', 'Kolejność w kategorii', Object.fromEntries(metrics.map((m, i) => [i + 1, m[1] + ' · malejąco'])), 'Sugerowana kolejność nauki') : ''}
+ ${diagram() ? select('sort', 'Kolejność w kategorii', Object.fromEntries([...metrics.map((m, i) => [i + 1, m[1] + ' · malejąco']), ['stars', 'Gwiazdki GitHub · malejąco']]), 'Sugerowana kolejność nauki') : ''}
  ${view === 'plan' ? select('done', 'Status zadania', { yes: 'Ukończone', no: 'Do zrobienia' }) : ''}
  <label class="checkbox"><input type="checkbox" name="direct" ${f.direct ? 'checked' : ''}>Tylko poświadczenia bezpośrednio związane z narzędziem</label>
  <label class="checkbox"><input type="checkbox" name="software" ${f.software ? 'checked' : ''}>Tylko bezpłatne oprogramowanie OSS</label>
@@ -397,9 +511,12 @@ function method() {
     'Jak czytać mapę?',
     `<p>Mapa pomaga wybrać narzędzia do obsługi firmy zatrudniającej około 50 osób. Kolejność grup to propozycja nauki. Rozgałęzienia pokazują narzędzia z danego obszaru. Wybierz te, których potrzebuje klient.</p>
  <h3>Trzy niezależne oceny od 1 do 10</h3>
- <p>To oceny autorskie, bez pomiaru udziału w rynku ani badania ofert pracy. Porównuj rozwiązania w obrębie jednej grupy i podobnego zastosowania. Wyników nie sumujemy.</p>
- ${['Rozpoznawalność w danym obszarze, społeczność, dokumentacja i dostępność integracji. Gwiazdki GitHub to osobny sygnał zainteresowania kodem. Nie przeliczamy ich na wdrożenia. Podano przybliżenia dla wskazanych repozytoriów, z pominięciem wybranych luster.', 'Dojrzałość rozwiązania, utrzymanie wydań, ekosystem wsparcia i możliwość bezpiecznej eksploatacji. W grupie TRN oceniamy zastosowanie szkoleniowe.', 'Przydatność umiejętności w rekrutacji samodzielnego administratora, częstotliwość zadań i możliwość pokazania mierzalnego efektu. Oceniamy umiejętność, niezależnie od prestiżu dyplomu.'].map((d, i) => `<h4 class="${metrics[i][2]}">${icon(metrics[i][0], 18)}${metrics[i][1]}</h4><p>${d}</p>`).join('')}
- <p><b>1–3</b> niszowe zastosowanie · <b>4–6</b> zależne od środowiska · <b>7–8</b> mocna pozycja · <b>9–10</b> czołówka grupy. Sortowanie działa osobno dla każdej grupy.</p>
+ <p>To oceny autorskie, bez pomiaru udziału w rynku ani badania ofert pracy. Na mapie porównujesz narzędzia wewnątrz kategorii. Lista zbiorcza pozwala posortować wszystkie wyniki według jednego kryterium. Oceny nadal odnoszą się do zastosowań w danej kategorii.</p>
+ ${['Rozpoznawalność w danym obszarze, społeczność, dokumentacja i dostępność integracji.', 'Dojrzałość rozwiązania, utrzymanie wydań, ekosystem wsparcia i możliwość bezpiecznej eksploatacji. W grupie TRN oceniamy zastosowanie szkoleniowe.', 'Przydatność umiejętności w rekrutacji samodzielnego administratora, częstotliwość zadań i możliwość pokazania mierzalnego efektu. Oceniamy umiejętność, niezależnie od prestiżu dyplomu.'].map((d, i) => `<h4 class="${metrics[i][2]}">${icon(metrics[i][0], 18)}${metrics[i][1]}</h4><p>${d}</p>`).join('')}
+ <p><b>1–3</b> niszowe zastosowanie · <b>4–6</b> zależne od środowiska · <b>7–8</b> mocna pozycja · <b>9–10</b> czołówka grupy.</p>
+ <h3>Gwiazdki GitHuba</h3>
+ <p>Gwiazdki pokazują zainteresowanie repozytorium. Liczba wdrożeń i ocena popularności w kategorii to odrębne informacje. Każda karta wskazuje źródło i datę odczytu. Dla zestawów liczymy jedno repozytorium, np. Headscale lub Dovecot. Kopie kodu na GitHubie, np. panel Proxmox VE, mogą mieć mniej gwiazdek. Kreska oznacza brak danych.</p>
+ <p>W widoku listy wybierz „Odśwież gwiazdki”. Przeglądarka pobierze dane z publicznego API GitHuba i zapamięta je lokalnie. Jeśli GitHub ograniczy liczbę zapytań lub połączenie zostanie przerwane, przy brakujących odczytach pozostaną poprzednie wartości.</p>
  <h3>Poświadczenia i opłaty</h3>
  ${['Certyfikacja z egzaminem zdalnym. Praktyka i testy są opisane osobno.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
@@ -459,7 +576,8 @@ function clear() {
 function change(page) {
   clear();
   view = page;
-  if (location.hash !== '#' + page) history.pushState(null, '', '#' + page);
+  const route = page === 'mapa' && mode === 'list' ? '#lista' : '#' + page;
+  if (location.hash !== route) history.pushState(null, '', route);
   render();
   window.scrollTo(0, 0);
 }
@@ -475,7 +593,7 @@ function setExpanded(id) {
   const b = $('[data-tool="' + id + '"]');
   if (!b) return;
   if (view === 'mapa' && location.hash.startsWith('#karta/'))
-    history.replaceState(null, '', expanded ? '#karta/' + expanded : '#mapa');
+    history.replaceState(null, '', expanded ? '#karta/' + expanded : diagram() ? '#mapa' : '#lista');
   b.focus({ preventScroll: true });
   if (
     b.getBoundingClientRect().top < 0 ||
@@ -483,6 +601,9 @@ function setExpanded(id) {
   )
     b.scrollIntoView({ block: 'start' });
 }
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'list-field') sortList(e.target.value, '#list-field');
+});
 document.addEventListener('input', (e) => {
   if (e.target.id === 'query') {
     q = e.target.value;
@@ -515,8 +636,14 @@ document.addEventListener('click', (event) => {
     if ($('.layout').getBoundingClientRect().top < 0) $('.layout').scrollIntoView();
     if (window.innerWidth > 1060)
       $('#categories [data-cat="' + category + '"]').focus({ preventScroll: true });
-  } else if ('mode' in d) {
+  } else if ('order' in d) sortList(d.order, '[data-order="' + d.order + '"]');
+  else if ('direction' in d) sortList(order, '[data-direction]');
+  else if ('refreshStars' in d) refreshStars();
+  else if ('mode' in d) {
     mode = d.mode;
+    if (mode === 'list') f.sort = '';
+    if (view === 'mapa' && !location.hash.startsWith('#karta/'))
+      history.replaceState(null, '', mode === 'list' ? '#lista' : '#mapa');
     persist('mode', mode);
     bar();
     results();
@@ -613,6 +740,8 @@ isNarrow.addEventListener('change', results);
 function restorePage() {
   clear();
   view = current();
+  if (location.hash === '#lista') mode = 'list';
+  else if (location.hash === '#mapa') mode = 'map';
   const deep = location.hash.startsWith('#karta/') && byID(location.hash.slice(7));
   if (deep) expanded = deep.id;
   render();
