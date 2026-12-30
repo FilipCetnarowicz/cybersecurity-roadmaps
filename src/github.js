@@ -43,8 +43,20 @@ function githubStars(read, save) {
       local = true,
       reason = '';
     // Najstarsze wpisy w pierwszej kolejności, żeby po wyczerpaniu limitu można było uzupełnić braki.
-    const queue = [...sources].sort((a, b) => time(a) - time(b));
-    for (const repo of queue) {
+    const pending = [...sources].sort((a, b) => time(a) - time(b));
+    // Odczyty pojedyncze wyczerpałyby limit 60 zapytań przed końcem katalogu.
+    // Wyszukiwanie po pełnych nazwach ma osobny limit i ograniczoną długość zapytania.
+    const queue = [];
+    while (pending.length) {
+      const batch = [pending.shift()];
+      let length = batch[0].length + 5;
+      while (size > 8 && batch.length < 8 && pending.length && length + pending[0].length + 6 <= 256) {
+        length += pending[0].length + 6;
+        batch.push(pending.shift());
+      }
+      queue.push(batch);
+    }
+    for (const batch of queue) {
       if (!navigator.onLine) {
         reason = 'Brak połączenia z internetem.';
         break;
@@ -52,7 +64,11 @@ function githubStars(read, save) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch('https://api.github.com/repos/' + repo, {
+        const search = batch.length > 1;
+        const path = search
+          ? 'search/repositories?q=' + encodeURIComponent(batch.map((repo) => 'repo:' + repo).join(' '))
+          : 'repos/' + batch[0];
+        const response = await fetch('https://api.github.com/' + path, {
           credentials: 'omit',
           referrerPolicy: 'no-referrer',
           cache: 'no-store',
@@ -63,12 +79,27 @@ function githubStars(read, save) {
           response.status === 403 ||
           response.headers.get('x-ratelimit-remaining') === '0';
         if (response.ok) {
-          const value = (await response.json()).stargazers_count;
-          if (validCount(value)) {
-            cache[repo] = { count: value, time: started };
-            updated++;
-            local = save(key, cache);
+          const result = await response.json();
+          const values = new Map();
+          if (search && Array.isArray(result?.items)) {
+            for (const row of result.items) {
+              if (typeof row?.full_name === 'string' && validCount(row.stargazers_count))
+                values.set(row.full_name.toLowerCase(), row.stargazers_count);
+            }
+          } else if (!search) values.set(batch[0].toLowerCase(), result?.stargazers_count);
+          let changed = false;
+          for (const repo of batch) {
+            const value = values.get(repo.toLowerCase());
+            if (validCount(value)) {
+              cache[repo] = { count: value, time: started };
+              updated++;
+              changed = true;
+            } else if (search && !limited) {
+              // Indeks wyszukiwarki czasem pomija kopie lub repozytoria po zmianie nazwy.
+              queue.push([repo]);
+            }
           }
+          if (changed) local = save(key, cache);
         }
         failures = 0;
         if (limited && updated < size) {
@@ -87,13 +118,13 @@ function githubStars(read, save) {
         }
       } finally {
         clearTimeout(timer);
-        progress++;
+        progress = updated;
         onProgress();
       }
     }
     busy = false;
     message = 'Odświeżono ' + updated + ' z ' + size + ' repozytoriów.';
-    if (updated === size) message = 'Odświeżono ' + size + ' repozytoriów · ' + date(sources[0]);
+    if (updated === size) message = 'Odświeżono wszystkie repozytoria (' + size + ') · ' + date(sources[0]);
     else message += ' ' + reason + ' Pozostałe wartości zachowano.';
     if (!local) message += ' Zmiany tylko w tej karcie.';
   }

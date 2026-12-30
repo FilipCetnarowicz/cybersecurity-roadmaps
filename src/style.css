@@ -641,6 +641,77 @@ aside {
   max-width: 640px;
   line-height: 1.62;
 }
+.staff-link,
+.staff-guide {
+  display: block;
+  margin-top: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.staff-link {
+  display: flex;
+  gap: 10px;
+  padding: 13px 15px;
+  align-items: center;
+  font-weight: 600;
+}
+.staff-link .i:last-child {
+  margin-left: auto;
+}
+.staff-guide h2 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.staff-guide ol {
+  margin: 15px 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  counter-reset: step;
+}
+.staff-guide li {
+  counter-increment: step;
+}
+.staff-guide li:before {
+  display: inline;
+  content: '0' counter(step) '  ';
+  color: var(--link);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.staff-guide p {
+  color: var(--text);
+  margin-top: 4px;
+}
+.staff-guide details {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.staff-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--link);
+}
+.staff-guide details p {
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .staff-guide {
+    padding: 16px;
+  }
+  .staff-guide ol {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin: 12px 0;
+  }
+}
 .tree .row {
   display: flex;
   justify-content: center;
@@ -790,6 +861,14 @@ aside {
 }
 .dark .logo-caldera {
   background-color: #203053;
+}
+.logo.logo-gophish {
+  border-radius: 7px;
+  padding: 4px;
+  background-color: #177d86;
+}
+.logo-pingcastle {
+  color-scheme: light;
 }
 .name {
   flex-direction: column;
@@ -2109,6 +2188,10 @@ select {
 .signal .star-value {
   vertical-align: middle;
   margin-right: 5px;
+}
+.signal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .list .tool-main {
   min-width: 0;

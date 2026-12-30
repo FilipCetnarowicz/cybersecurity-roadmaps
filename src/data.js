@@ -142,11 +142,14 @@ const starSources = {
   postfix: 'dovecot/core',
   postgresql: 'postgres/postgres',
   caldera: 'apache/caldera',
+  pingcastle: 'netwrix/pingcastle',
+  gophish: 'gophish/gophish',
+  moodle: 'moodle/moodle',
 };
 const tools = [];
 function tool(group, id, name, role, license, scores, level, repo, stars, why, proof, refs = {}) {
   const paid = id === 'veeam';
-  const oss = !paid && id !== 'purple-knight';
+  const oss = !paid && !['purple-knight', 'pingcastle'].includes(id);
   const projectSite = repo.startsWith('https:');
   const url = projectSite ? repo : 'https://github.com/' + repo;
   const github = projectSite ? (starSources[id] ?? null) : repo;
@@ -353,6 +356,23 @@ tool(
     'FAQ Semperis': 'https://www.semperis.com/purple-knight/faq/',
     'Materiały producenta': 'https://www.semperis.com/purple-knight/videos/',
     'Ćwiczenie online': 'https://www.hackthebox.com/semperis-partnership',
+  },
+);
+tool(
+  'IAM',
+  'pingcastle',
+  'PingCastle',
+  'Przegląd ryzyka w AD',
+  'Community • Non-Profit OSL 3.0 • poza OSS • 0 zł na własne potrzeby • audyt klienta wymaga płatnej licencji',
+  [9, 8, 8],
+  2,
+  'https://www.pingcastle.com/',
+  3035,
+  'PingCastle firmy Netwrix porządkuje ryzyka w Active Directory. Raport pomaga ustalić, które zalecenia wdrożyć najpierw i jak pokazać zarządowi postępy. Firma może bezpłatnie ocenić własne systemy w edycji Community. Jeśli audytujesz domenę klienta jako zewnętrzny administrator, potrzebujesz osobnej płatnej licencji.',
+  'Na fikcyjnym raporcie AD wybierz trzy priorytety na najbliższy miesiąc. Dla każdego podaj skutek biznesowy, właściciela, termin oraz sposób potwierdzenia poprawy. Przygotuj jednostronicowe podsumowanie dla zarządu.',
+  {
+    'Zasady użycia': 'https://www.pingcastle.com/download/',
+    'Licencja dla konsultantów': 'https://www.pingcastle.com/editions/',
   },
 );
 tool(
@@ -969,16 +989,56 @@ tool(
 );
 tool(
   'OFFSEC',
+  'gophish',
+  'Gophish',
+  'Symulacje phishingu',
+  'MIT • Community Edition',
+  [9, 5, 6],
+  2,
+  'https://getgophish.com/',
+  14549,
+  'Znany projekt do szkoleniowych kampanii phishingowych za zgodą organizacji. Przydaje się, gdy chcesz sprawdzić, czy pracownicy wiedzą, gdzie zgłosić podejrzaną wiadomość. Ostatnie oficjalne wydanie to v0.12.1 z września 2022 r. Przed użyciem w firmie oceń stan utrzymania i dostępność poprawek bezpieczeństwa.',
+  'Na fikcyjnych danych 50 osób porównaj odsetek zgłoszeń do IT przed szkoleniem i po nim. Pokaż wyniki zbiorcze oraz jedną zmianę w instrukcji dla pracowników. Nie zbieraj haseł ani nie twórz rankingu osób.',
+  { 'Historia wydań': 'https://github.com/gophish/gophish/releases' },
+);
+tool(
+  'OFFSEC',
   'openaev',
   'OpenAEV CE',
-  'Walidacja zabezpieczeń',
+  'Phishing i reakcja na incydent',
   'Apache-2.0 • Community',
   [6, 7, 5],
   3,
   'OpenAEV-Platform/openaev',
   1913,
-  'Dawniej OpenBAS. Organizuje programy walidacji gotowości na incydenty. Rozwiązanie przydatne, jeśli istnieje już zespół odpowiedzialny za odbiór wyników i realizację zaleceń.',
-  'Sporządź wzór raportu z ćwiczenia sztabowego. Przypisz zadania do właścicieli i ustal termin przeglądu skuteczności zmian.',
+  'OpenAEV (dawniej OpenBAS) pozwala połączyć symulację phishingu z ćwiczeniem reakcji na incydent. Pracownik zgłasza problem, IT potwierdza odbiór, a kierownik podejmuje decyzję o dalszej komunikacji. Wymaga więcej przygotowania niż Gophish. Sprawdza się, gdy firma chce przećwiczyć także zastępstwo za jedynego administratora.',
+  'Przygotuj anonimową oś czasu ćwiczenia. Zaznacz pierwsze zgłoszenie, odpowiedź IT i decyzję kierownika. Wskaż, kto przejmuje sprawę przy nieobecności administratora i kiedy zespół sprawdzi poprawioną procedurę.',
+  {
+    'Zastosowania OpenAEV': 'https://filigran.io/docs/openaev/',
+    'Zakres Community': 'https://filigran.io/docs/start/editions/',
+    'Przykład wdrożenia':
+      'https://filigran.io/customer-stories/how-switzerlands-fdfa-trains-smarter-with-openaev',
+    'OpenAEV 101 online': 'https://academy.filigran.io/course/getting-started-with-openaev',
+  },
+);
+tool(
+  'TRN',
+  'moodle',
+  'Moodle + H5P',
+  'Lekcje i quizy dla pracowników',
+  'Moodle LMS GPL-3.0+ • H5P MIT i GPL',
+  [10, 10, 7],
+  2,
+  'https://moodle.org/',
+  7750,
+  'Na własnym serwerze Moodle LMS możesz udostępnić krótką lekcję po symulacji phishingu. Wbudowane H5P pozwala pokazać konsekwencje wyborów, a quiz Moodle i raport ukończenia ułatwiają ocenę postępów. Przyda się też przy wdrażaniu nowych osób. Do samej symulacji e-mail służą osobne narzędzia.',
+  'Opracuj pięciominutową lekcję o zmianie numeru konta dostawcy. Pracownik ma wskazać, jak niezależnie potwierdzić zmianę i komu zgłosić wątpliwości. Dodaj wyjaśnienia do odpowiedzi i porównaj zbiorczy wynik quizu z wynikiem po miesiącu.',
+  {
+    'H5P w Moodle': 'https://docs.moodle.org/en/H5P',
+    'Ukończenie zajęć': 'https://docs.moodle.org/en/Activity_completion',
+    'Statystyki Moodle': 'https://stats.moodle.org/',
+    'Licencje H5P': 'https://h5p.org/licensing',
+  },
 );
 tool(
   'TRN',

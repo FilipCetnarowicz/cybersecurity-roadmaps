@@ -228,6 +228,17 @@ credential(
   LF + 'training/getting-started-with-opentelemetry-lfs148/',
 );
 credential(
+  'moodle',
+  'badge',
+  'Moodle Academy',
+  'Moodle Admin Basics',
+  '0 zł',
+  'Online · we własnym tempie',
+  'Po ukończeniu wszystkich kursów programu otrzymasz bezpłatną odznakę za podstawy administracji Moodle. Program obejmuje m.in. konta, kursy i raporty. Opcjonalne zaświadczenie jest płatne. Odznaka dotyczy administratora platformy, a wyniki quizu pracowników dokumentujesz osobno.',
+  'https://moodle.academy/course/view.php?id=60',
+  { 'Opis programu i odznaki': 'https://moodle.academy/course/search.php?search=Moodle%20Admin%20Basics' },
+);
+credential(
   'juice-shop',
   'badge',
   'Linux Foundation',
@@ -252,6 +263,12 @@ credential(
   true,
 );
 const extra = {
+  gophish:
+    'Pokaż zanonimizowane podsumowanie ćwiczenia i sposób oceny efektów szkolenia. Dołącz uzasadnienie decyzji, czy stan utrzymania projektu pozwala na użycie go w firmie.',
+  openaev:
+    'Filigran Academy udostępnia ścieżkę OpenAEV 101 online. W CV opisz zakres ćwiczenia, za który odpowiadasz, oraz usprawnienia w obsłudze zgłoszeń.',
+  pingcastle:
+    'Pokaż, jak przełożyć wyniki przeglądu na decyzje o priorytetach. Do portfolio dołącz przykładowy raport bez nazw rzeczywistych domen, kont i klientów.',
   'atomic-red-team':
     'W CV opisz zakres oceny skuteczności detekcji. Jeśli odpowiadałeś za analizę raportu, wskaż poprawione reguły monitoringu i skrócenie czasu obsługi zgłoszeń.',
   borgbackup:

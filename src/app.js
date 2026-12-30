@@ -23,7 +23,15 @@ const normalize = (s) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replaceAll('ł', 'l');
 const byID = (id) => tools.find((t) => t.id === id);
-const group = (id) => groups.find((g) => g.id === id);
+// Skrót tematyczny zachowuje grupę ECSO i oceny każdego narzędzia.
+const staff = {
+  id: 'pracownicy',
+  title: 'Dla pracowników',
+  icon: 'clipboard-check',
+  simulations: ['gophish', 'openaev'],
+};
+const forStaff = (t) => t.id === 'moodle' || staff.simulations.includes(t.id);
+const group = (id) => (id === staff.id ? staff : groups.find((g) => g.id === id));
 const types = {
   exam: 'Egzamin online',
   course: 'Kurs z zaświadczeniem',
@@ -210,7 +218,7 @@ function filtered() {
       g = group(t.group),
       cs = row.tool ? [row] : courseList(t.id);
     if (
-      (category && category !== g.id) ||
+      (category === staff.id ? !forStaff(t) : category && category !== g.id) ||
       (f.level && Number(f.level) !== t.level) ||
       (f.software && !t.oss) ||
       (f.done && (f.done === 'yes') !== done.has(t.id))
@@ -231,6 +239,12 @@ function filtered() {
         ...cs.flatMap((c) => [c.name, c.issuer]),
         t.id === 'openvas' ? 'greenbone gvm' : '',
         t.id === 'purple-knight' ? 'semperis purpleknight active directory entra id okta ispm' : '',
+        t.id === 'pingcastle' ? 'ping castle netwrix active directory domena ispm' : '',
+        forStaff(t) ? 'szkolenia szkolenie dla pracowników pracownicy świadomość security awareness' : '',
+        staff.simulations.includes(t.id)
+          ? 'kampanie kampania kampanii phishingowe phishingowa phishingowych symulacja symulacje phishingu phishing e-mail'
+          : '',
+        t.id === 'moodle' ? 'lms e-learning quiz h5p' : '',
         t.id === 'atomic-red-team' ? 'atomicredteam mitre att&ck red canary' : '',
         t.id === 'borgbackup' ? 'borg backup archiwa' : '',
         t.id === 'vaultwarden' ? 'bitwarden' : '',
@@ -316,6 +330,7 @@ function categories() {
   }
   const rows = (arr) => arr.map((g) => cat(g.id, g.icon, g.title, counts[g.id] || 0)).join('');
   return `<div class="cat-title">Kategorie</div>${cat('', 'layout-grid', 'Wszystkie', baseList().length)}
+ ${view === 'mapa' ? cat(staff.id, staff.icon, staff.title, tools.filter(forStaff).length) : ''}
  ${rows(groups.filter((g) => !g.page))}
  <div class="rule"></div><div class="cat-source">${link('ECSO / Cyberhive', taxonomy)}</div>
  ${rows(groups.filter((g) => g.page))}`;
@@ -345,6 +360,7 @@ function bookmark(t) {
 }
 function licenseTag(t) {
   if (t.paid) return '<span class="paid">Płatne</span>';
+  if (t.id === 'pingcastle') return '<span class="non-oss">Tylko wewnętrznie</span>';
   return t.oss ? '' : '<span class="non-oss">0 zł · poza OSS</span>';
 }
 function card(t) {
@@ -401,6 +417,23 @@ function details(t) {
  <button class="control" data-share="${t.id}">${icon('link', 16)} Kopiuj link</button>
  <button class="collapse" data-close-card>Zwiń ${icon('chevron-down', 16)}</button></div></section>`;
 }
+function staffGuide() {
+  if (view !== 'mapa') return '';
+  if (category === 'TRN' || category === 'OFFSEC')
+    return `<a class="staff-link" href="#pracownicy">${icon(staff.icon)} Szkolenia pracowników i symulacje phishingu ${icon('arrow-right', 16)}</a>`;
+  if (category !== staff.id) return '';
+  return `<section class="staff-guide" aria-labelledby="staff-heading">
+    <h2 id="staff-heading">Jak nauczyć 50 osób rozpoznawać i zgłaszać phishing?</h2>
+    <ol>
+      <li><b>Wybierz jedną symulację</b><p>W OpenAEV CE przećwiczysz zgłoszenie i reakcję IT. Gophish skupia się na e-mailach. Sprawdź dostępność poprawek do Gophish, bo ostatnie wydanie pochodzi z 2022 r.</p></li>
+      <li><b>Omów decyzje z zespołem</b><p>W Moodle z H5P pokaż, jak potwierdzić zmianę rachunku, dzwoniąc na znany wcześniej numer dostawcy. Wyjaśnij, gdzie zgłosić wątpliwości.</p></li>
+      <li><b>Wróć do tematu po miesiącu</b><p>Porównaj odsetek zgłoszeń i czas odpowiedzi IT. Przekaż pracownikom, co udało się poprawić.</p></li>
+    </ol>
+    <details><summary>Przykładowy wynik i zasady prywatności</summary>
+    <p>W fikcyjnej firmie przy pierwszym ćwiczeniu 12 z 50 osób zgłosiło problem, a przy kolejnym 21 z 50. To wzrost z 24% do 42%, czyli o 18 punktów procentowych. Samo ukończenie quizu nie mierzy gotowości do zgłoszenia.</p>
+    <p>Uzgodnij zakres ćwiczenia z kierownictwem i osobą odpowiedzialną za ochronę danych. Nie zbieraj haseł. Pokazuj wyniki całej firmy bez nazwisk i rankingu pracowników.</p></details>
+  </section>`;
+}
 function toolGroup(g, ts) {
   const per = isNarrow.matches ? 1 : 3;
   if (f.sort) ts.sort((a, b) => compareTools(a, b, f.sort, false));
@@ -414,7 +447,8 @@ function toolGroup(g, ts) {
   }
   const source = g.page ? `<small>${g.id}</small>` : '';
   return `<section class="group ${g.color}" id="group-${g.id}"><h2><span>${icon(g.icon, 19)}${g.title}${source}</span></h2>
- ${category ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
+ ${category === g.id ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
+ ${g.id === 'TRN' && !category && view === 'mapa' ? '<div class="intro-group"><a href="#pracownicy">Szkolenia pracowników i symulacje phishingu ' + icon('arrow-right', 15) + '</a></div>' : ''}
  <div class="branches">${rows}</div></section>`;
 }
 function results() {
@@ -428,6 +462,7 @@ function results() {
   $('#count').textContent = 'Liczba wyników: ' + items.length;
   if (!items.length) {
     $('#results').innerHTML =
+      (category === 'TRN' || category === 'OFFSEC' ? staffGuide() : '') +
       `<div class="blank">${icon(empty ? 'bookmark' : 'search', 32)}<h2>${empty ? 'Zbuduj własny plan' : 'Brak wyników'}</h2><p>${empty ? 'Zapisuj wybrane narzędzia ikoną zakładki lub zacznij od zestawu dla małej firmy.' : 'Zmień zapytanie lub usuń wybrane filtry.'}</p><button class="primary" ${empty ? 'data-pack' : 'data-clear'}>${empty ? 'Dodaj zestaw startowy (8)' : 'Wyczyść wyszukiwanie i filtry'}</button>
   ${empty ? '<p>Linux, Proxmox VE, NetBox, Proxmox Backup Server, pfSense CE, Zabbix, Ansible i GLPI</p>' : ''}</div>`;
     return;
@@ -440,7 +475,7 @@ function results() {
     return;
   }
   if (!diagram()) {
-    $('#results').innerHTML = combinedList(items);
+    $('#results').innerHTML = staffGuide() + combinedList(items);
     return;
   }
   const body = groups
@@ -449,7 +484,7 @@ function results() {
       return ts.length ? toolGroup(g, ts) : '';
     })
     .join('');
-  $('#results').innerHTML = legend() + '<div class="board tree">' + body + '</div>';
+  $('#results').innerHTML = staffGuide() + legend() + '<div class="board tree">' + body + '</div>';
 }
 function render() {
   header();
@@ -491,7 +526,7 @@ function filterDialog() {
  ${view === 'plan' ? select('done', 'Status zadania', { yes: 'Ukończone', no: 'Do zrobienia' }) : ''}
  <label class="checkbox"><input type="checkbox" name="direct" ${f.direct ? 'checked' : ''}>Tylko poświadczenia bezpośrednio związane z narzędziem</label>
  <label class="checkbox"><input type="checkbox" name="software" ${f.software ? 'checked' : ''}>Tylko bezpłatne oprogramowanie OSS</label>
- <p class="hint">Koszt kursu lub egzaminu jest niezależny od licencji programu. Płatny jest tylko Veeam. Purple Knight Community jest bezpłatny i ma zamknięty kod. Filtr OSS ukrywa oba narzędzia.</p>
+ <p class="hint">Filtr OSS ukrywa płatny backup Veeam, zamknięty Purple Knight oraz PingCastle Community, który jest bezpłatny tylko na własne potrzeby. Kursy i egzaminy rozlicza się osobno.</p>
  <div class="modal-foot"><button type="button" class="control" data-reset>Resetuj</button><button class="primary" type="submit">Zastosuj filtry</button></div></form>`,
   );
   const form = $('#filters');
@@ -533,8 +568,9 @@ function method() {
  <h3>Poświadczenia i opłaty</h3>
  ${['Certyfikacja z egzaminem zdalnym. Praktyka i testy są opisane osobno.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
- <p>Poza OSS są dwie oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny, a Veeam to płatny backup. Pozostałe wskazane wydania są bezpłatne i otwarte. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
+ <p>Poza OSS są trzy oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny. PingCastle Community udostępnia kod, ale bezpłatna licencja obejmuje audyt własnej organizacji. Audyt klienta wymaga osobnej płatnej licencji. Veeam to płatny backup. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
  <h3>Taksonomia i źródła</h3>
+ <p>„Dla pracowników” łączy symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Każde narzędzie liczymy raz, w jego kategorii ECSO.</p>
  <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=8')} definiuje 12 funkcjonalnych kategorii bezpieczeństwa (slajdy 8–20). Fundamenty IT i Usługi firmowe to dwa dodatki spoza taksonomii. Przypisania i oceny są niezależną interpretacją według głównego zastosowania w tej firmie.</p>
  <p>W każdej karcie znajdziesz stronę projektu, a przy poświadczeniu ofertę organizatora. Dane i ceny zebrano ${stamp}. Dostępność może się zmienić. ${link('Źródła i licencje', repository + '#źródła-i-licencje')}</p>`,
   );
@@ -585,6 +621,9 @@ function clear() {
   f = filters();
   expanded = '';
   q = '';
+}
+function mapRoute() {
+  return category === staff.id ? '#pracownicy' : mode === 'list' ? '#lista' : '#mapa';
 }
 function change(page) {
   clear();
@@ -645,6 +684,7 @@ document.addEventListener('click', (event) => {
     if (modal.open) modal.close();
     category = d.cat;
     expanded = '';
+    if (view === 'mapa') history.replaceState(null, '', mapRoute());
     render();
     if ($('.layout').getBoundingClientRect().top < 0) $('.layout').scrollIntoView();
     if (window.innerWidth > 1060)
@@ -655,8 +695,7 @@ document.addEventListener('click', (event) => {
   else if ('mode' in d) {
     mode = d.mode;
     if (mode === 'list') f.sort = '';
-    if (view === 'mapa' && !location.hash.startsWith('#karta/'))
-      history.replaceState(null, '', mode === 'list' ? '#lista' : '#mapa');
+    if (view === 'mapa' && !location.hash.startsWith('#karta/')) history.replaceState(null, '', mapRoute());
     persist('mode', mode);
     bar();
     results();
@@ -710,6 +749,7 @@ document.addEventListener('click', (event) => {
     results();
   } else if ('clear' in d) {
     clear();
+    if (view === 'mapa') history.replaceState(null, '', mapRoute());
     render();
   } else if ('method' in d) method();
   else if ('start' in d) start();
@@ -755,10 +795,12 @@ function restorePage() {
   view = current();
   if (location.hash === '#lista') mode = 'list';
   else if (location.hash === '#mapa') mode = 'map';
+  else if (location.hash === '#pracownicy') category = staff.id;
   const deep = location.hash.startsWith('#karta/') && byID(location.hash.slice(7));
   if (deep) expanded = deep.id;
   render();
   if (deep) $('#card-' + deep.id).scrollIntoView({ block: 'start' });
+  else if (category === staff.id) $('.layout').scrollIntoView({ block: 'start' });
   else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', restorePage);

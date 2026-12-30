@@ -1,8 +1,8 @@
 # AdminPath · Roadmapa administratora IT
 
-[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
+[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Dla pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
 
-Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 62 narzędzia i zestawy, zadania do portfolio oraz 21 ścieżek potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
+Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 65 narzędzi i zestawów, zadania do portfolio oraz 22 ścieżki potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
 
 ## Jak korzystać
 
@@ -13,7 +13,23 @@ Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie lic
 
 Plan i preferencje, w tym kolejność listy, są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
 
-## Nowe karty narzędzi
+## [Szkolenia dla pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy)
+
+Widok **Dla pracowników** łączy dwie symulacje phishingu (OFFSEC) i platformę do nauki (TRN). Możesz go też otworzyć z kategorii **Szkolenia** lub **Testy zabezpieczeń**. Podział i oceny nawiązują do [taksonomii ECSO, slajdy 15 i 20](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=20). Każdą kartę liczymy raz.
+
+| Narzędzie | Kiedy warto je rozważyć | Co sprawdzić |
+| --- | --- | --- |
+| [OpenAEV CE](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/openaev) | Wspólne ćwiczenie dla pracowników, IT i kierownictwa | Kto podejmie decyzję po otrzymaniu zgłoszenia i kto zastąpi administratora |
+| [Gophish](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/gophish) | Szkoleniowa symulacja phishingu przez e-mail | Stan utrzymania i dostępność poprawek. [Ostatnie wydanie](https://github.com/gophish/gophish/releases) pochodzi z 2022 r. |
+| [Moodle + H5P](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/moodle) | Interaktywna lekcja po ćwiczeniu i szkolenie nowych pracowników | Czy pracownik umie wybrać bezpieczną reakcję i wie, gdzie zgłosić problem |
+
+Wybierz jedno narzędzie do symulacji. Lekcję w Moodle możesz przygotować oddzielnie. Uzgodnij zakres ćwiczenia i zasady ochrony danych z firmą. Oceniaj zbiorcze wyniki, bez haseł i rankingów osób. Administrator może zdobyć bezpłatną odznakę online [Moodle Admin Basics](https://moodle.academy/course/search.php?search=Moodle%20Admin%20Basics).
+
+## [PingCastle Community](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/pingcastle)
+
+W grupie **Tożsamość i dostęp** znajdziesz kartę PingCastle z przykładem planu poprawy bezpieczeństwa Active Directory. Bezpłatna edycja służy do przeglądu własnych systemów. [Netwrix wymaga płatnej licencji do audytu innej organizacji](https://www.pingcastle.com/editions/). Ograniczenie widać też w pobranym planie.
+
+## Wcześniejsze rozszerzenia katalogu
 
 Kolejność poniżej odpowiada liczbie gwiazdek w dniu dodania kart. Aktualne wyniki sprawdzisz na [liście zbiorczej](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista). W każdej karcie znajdziesz zadanie do portfolio i wskazówki, jak udokumentować umiejętności.
 
@@ -32,10 +48,10 @@ Kolejność poniżej odpowiada liczbie gwiazdek w dniu dodania kart. Aktualne wy
 
 ## Odświeżanie gwiazdek GitHuba
 
-W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 60 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
+W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 63 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
 
 - Bez internetu możesz korzystać z ostatnio pobranych wartości lub danych dołączonych do strony. Zwykłe otwarcie strony nie wysyła zapytań do API GitHuba.
-- Przycisk korzysta z [publicznego API GitHuba](https://docs.github.com/en/rest/repos/repos#get-a-repository) bez logowania. Jeden pełny odczyt wymaga 60 zapytań. [Limit GitHuba](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) wynosi zwykle 60 zapytań na godzinę z jednego adresu IP. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
+- Przycisk korzysta z [wyszukiwania repozytoriów w publicznym API GitHuba](https://docs.github.com/en/rest/search/search#search-repositories) bez logowania. Pełny odczyt zwykle wymaga 8 zapytań. Brakujące pozycje przeglądarka sprawdza pojedynczo. GitHub stosuje [limity zapytań](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), więc ponowne odświeżenie może wymagać odczekania. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
 - Dla każdego narzędzia z licznikiem wskazujemy jedno repozytorium. Dla Linuksa liczymy gwiazdki jądra, dla Proxmox VE kopii kodu panelu i API, dla Tailscale + Headscale serwera Headscale, a dla Postfix + Dovecot projektu Dovecot. Kopie kodu mogą mieć niewiele gwiazdek mimo popularności oprogramowania. Purple Knight i Veeam nie mają tu porównywalnych repozytoriów. Przy sortowaniu według gwiazdek brak danych oznaczamy kreską i umieszczamy na końcu w obu kierunkach.
 
 ## [Mapa nauki Zabbix Certified Specialist 8.0](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/zabbix/zabbix-roadmapa.html)
@@ -52,9 +68,9 @@ Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów.
 
 **Oceny 1–10.** Popularność odnosi się do rozpoznawalności i ekosystemu w grupie. Uznanie w produkcji uwzględnia dojrzałość, wsparcie i eksploatację. Wartość w CV dotyczy przydatności kompetencji dla jedynego administratora. To jakościowe wskazówki do porównań zbliżonych zastosowań, bez statystyki udziałów rynkowych lub badania ofert pracy. Lista zbiorcza sortuje według jednego kryterium naraz. Oceny zachowują kontekst kategorii. Gwiazdki pokazują zainteresowanie konkretnym repozytorium, a liczbę wdrożeń trudno z nich wywnioskować.
 
-**Poświadczenia.** Katalog rozdziela 13 ścieżek egzaminacyjnych, 3 kursy z zaświadczeniem i 5 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
+**Poświadczenia.** Katalog rozdziela 13 ścieżek egzaminacyjnych, 3 kursy z zaświadczeniem i 6 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
 
-**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 60 otwartych pozycji. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
+**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 62 otwarte pozycje. Wyłącza PingCastle Community ze względu na ograniczenia wykorzystania komercyjnego, Purple Knight i Veeam. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt w proponowanym zestawie to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
 
 ## Uruchomienie i aktualizacje
 
@@ -91,4 +107,4 @@ Warunki egzaminów i ceny pochodzą ze stron organizatorów dostępnych na karta
 - [Lucide](https://lucide.dev/) 0.545.0, [ISC i MIT](licenses/Lucide.txt). Wybrane symbole złożono w jeden plik SVG.
 - [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), [Apache 2.0](licenses/Dashboard-Icons.txt). Ikony produktów podlegają również zasadom odpowiednich projektów.
 - Pozostałe oznaczenia pochodzą z profili GitHub projektów intuitem, Samba, Shuffle, Coraza, OWASP ModSecurity, OpenTelemetry, OCSInventory-NG, DefectDojo, Sleuth Kit, OpenAEV, Juice Shop, WebGoat oraz CTFd. Użyto też ikon ze stron [Suricata](https://suricata.io/) i [Threat Dragon](https://www.threatdragon.com/) oraz logo [ClamAV](https://github.com/Cisco-Talos/clamav).
-- Nowe ikony pochodzą z Dashboard Icons oraz stron [Atomic Red Team](https://www.atomicredteam.io/), [Purple Knight](https://www.semperis.com/purple-knight/) i [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/settings-ui/Settings.UI/Assets/Settings/logo.png).
+- Ikona Moodle pochodzi z Dashboard Icons. Inne oznaczenia pobrano ze stron [Gophish](https://getgophish.com/img/logo.min.svg), [PingCastle](https://www.pingcastle.com/assets/img/favicon.svg), [Atomic Red Team](https://www.atomicredteam.io/), [Purple Knight](https://www.semperis.com/purple-knight/) i [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/settings-ui/Settings.UI/Assets/Settings/logo.png).
