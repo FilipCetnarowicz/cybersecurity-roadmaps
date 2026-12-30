@@ -146,10 +146,27 @@ const starSources = {
 const tools = [];
 function tool(group, id, name, role, license, scores, level, repo, stars, why, proof, refs = {}) {
   const paid = id === 'veeam';
+  const oss = !paid && id !== 'purple-knight';
   const projectSite = repo.startsWith('https:');
   const url = projectSite ? repo : 'https://github.com/' + repo;
-  const github = projectSite ? starSources[id] ?? null : repo;
-  tools.push({ group, id, name, role, license, scores, level, url, github, stars, why, proof, refs, paid });
+  const github = projectSite ? (starSources[id] ?? null) : repo;
+  tools.push({
+    group,
+    id,
+    name,
+    role,
+    license,
+    scores,
+    level,
+    url,
+    github,
+    stars,
+    why,
+    proof,
+    refs,
+    paid,
+    oss,
+  });
 }
 tool(
   'IT',
@@ -194,6 +211,23 @@ tool(
   { 'Szkolenia NetBox Labs': 'https://netboxlabs.com/netbox-training/' },
 );
 tool(
+  'IT',
+  'powertoys',
+  'Microsoft PowerToys',
+  'Narzędzia stacji roboczej',
+  'MIT',
+  [9, 8, 5],
+  1,
+  'microsoft/PowerToys',
+  143287,
+  'Zestaw narzędzi dla firmowych komputerów z Windows. FancyZones pomaga ułożyć okna na stanowisku z kilkoma monitorami, a PowerRename porządkuje nazwy plików. Zasady grupy pozwalają ograniczyć dostępne moduły.',
+  'Przygotuj dwa profile stanowisk, np. recepcji i księgowości. Uzasadnij wybór modułów, sprawdź ustawienia na koncie pracownika i opisz sposób cofnięcia zmian.',
+  {
+    'Dokumentacja Microsoft': 'https://learn.microsoft.com/en-us/windows/powertoys/',
+    'Zasady grupy': 'https://learn.microsoft.com/en-us/windows/powertoys/grouppolicy',
+  },
+);
+tool(
   'REC',
   'proxmox-backup-server',
   'Proxmox Backup Server',
@@ -219,6 +253,23 @@ tool(
   38384,
   'Sprawdza się przy plikach na serwerach i komputerach. Dobrze współpracuje ze skryptami i różnymi magazynami. O spójny eksport działającej bazy i raport błędów musisz zadbać oddzielnie.',
   'Przywróć trzy wersje dokumentu i kopię eksportu bazy do pustej lokalizacji. Udokumentuj próbę z nowego urządzenia oraz reakcję na brak nocnej kopii.',
+);
+tool(
+  'REC',
+  'borgbackup',
+  'BorgBackup',
+  'Deduplikacja i kopie plików',
+  'BSD-3-Clause',
+  [9, 9, 8],
+  1,
+  'borgbackup/borg',
+  14187,
+  'Tworzy wersjonowane, szyfrowane archiwa plików. Deduplikacja ogranicza zużycie miejsca przy kolejnych kopiach podobnych danych. W małej firmie sprawdzi się przy serwerach Linux i udziałach plikowych. Klucz odzyskiwania przechowuj oddzielnie od repozytorium.',
+  'Wykonaj dwie kopie katalogu testowego po zmianie części danych. Porównaj zajęte miejsce, odtwórz starszą wersję na innym hoście i sprawdź sumy kontrolne oraz uprawnienia. Zapisz czas odtworzenia i możliwą utratę danych.',
+  {
+    'Projekt BorgBackup': 'https://www.borgbackup.org/',
+    'Dokumentacja stabilnego wydania': 'https://borgbackup.readthedocs.io/en/stable/quickstart.html',
+  },
 );
 tool(
   'REC',
@@ -288,6 +339,24 @@ tool(
 );
 tool(
   'IAM',
+  'purple-knight',
+  'Purple Knight',
+  'Ocena bezpieczeństwa AD',
+  'Semperis Community • bezpłatne, poza OSS',
+  [8, 8, 7],
+  2,
+  'https://www.semperis.com/purple-knight/',
+  null,
+  'Purple Knight Community firmy Semperis pomaga ocenić stan zabezpieczeń Active Directory, Entra ID i Okta. Raport porządkuje zalecenia dotyczące tożsamości. Narzędzie jest bezpłatne i ma zamknięty kod. Przed usługą dla klienta sprawdź warunki licencji dla zewnętrznych konsultantów.',
+  'Przygotuj plan obsługi trzech zaleceń z fikcyjnego raportu. Podaj ich wpływ na firmę, osobę odpowiedzialną, termin oraz dowód usunięcia problemu. Do portfolio dołącz wersję bez danych katalogowych.',
+  {
+    'FAQ Semperis': 'https://www.semperis.com/purple-knight/faq/',
+    'Materiały producenta': 'https://www.semperis.com/purple-knight/videos/',
+    'Ćwiczenie online': 'https://www.hackthebox.com/semperis-partnership',
+  },
+);
+tool(
+  'IAM',
   'keepassxc',
   'KeePassXC',
   'Lokalny sejf haseł',
@@ -311,6 +380,20 @@ tool(
   6297,
   'Umożliwia grupowe udostępnianie haseł. Przy wyborze Community Edition zweryfikuj proces odzyskiwania dla pracownika, który utracił klucz. Zaplanuj rotację współdzielonych sekretów po odejściu.',
   'Utwórz trzy grupy i testowych właścicieli zasobów. Udokumentuj, jak usunąć użytkownika bez pozostawienia osieroconych wpisów.',
+);
+tool(
+  'IAM',
+  'vaultwarden',
+  'Vaultwarden',
+  'Zespołowy sejf haseł',
+  'AGPL-3.0',
+  [9, 7, 8],
+  2,
+  'dani-garcia/vaultwarden',
+  73576,
+  'Niezależny serwer zgodny z klientami Bitwarden. Pozwala rozdzielić dostęp do współdzielonych wpisów między działy. Przy samodzielnym utrzymaniu ustal odpowiedzialność za aktualizacje, drugi składnik logowania i odtworzenie sejfu.',
+  'Na fikcyjnych wpisach sprawdź, co widzą dwa działy. Odbierz dostęp testowemu użytkownikowi i zaplanuj zmianę udostępnionych mu haseł. Odtwórz bazę oraz załącznik w osobnym środowisku.',
+  { 'Kopie sejfu': 'https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault' },
 );
 tool(
   'DSP',
@@ -428,6 +511,20 @@ tool(
 );
 tool(
   'OPS',
+  'syncthing',
+  'Syncthing',
+  'Synchronizacja folderów',
+  'MPL-2.0',
+  [9, 8, 7],
+  2,
+  'syncthing/syncthing',
+  92343,
+  'Synchronizuje wybrane katalogi pomiędzy zaufanymi urządzeniami, np. w biurze i w oddziale. Usunięcia i błędne zmiany mogą przenieść się na pozostałe urządzenia. Zaplanuj niezależne kopie zapasowe.',
+  'Na dwóch maszynach sprawdź synchronizację, konflikt równoległych zmian i usunięcie dokumentu. Odtwórz plik z osobnej kopii i opisz procedurę wycofania urządzenia.',
+  { 'Dokumentacja i FAQ': 'https://docs.syncthing.net/users/faq.html' },
+);
+tool(
+  'OPS',
   'meshcentral',
   'MeshCentral',
   'Zdalna pomoc użytkownikom',
@@ -438,6 +535,37 @@ tool(
   8010,
   'Ułatwia zdalny serwis komputerów z jednego panelu. Serwer zarządzający wymaga szczególnej ochrony, regularnych aktualizacji, ograniczonego dostępu i rejestrowania sesji.',
   'Opracuj procedurę zgody na sesję pomocy, podział uprawnień, dziennik interwencji i kontrolę usuwania agenta przy wycofaniu sprzętu.',
+);
+tool(
+  'OPS',
+  'rustdesk',
+  'RustDesk',
+  'Zdalna pomoc użytkownikom',
+  'AGPL-3.0 • klient i Server OSS',
+  [9, 8, 8],
+  2,
+  'rustdesk/rustdesk',
+  138681,
+  'Pomaga obsłużyć pracownika poza biurem. Bezpłatny RustDesk Server OSS pozwala utrzymać własny serwer identyfikacji i przekazywania ruchu. Administrator odpowiada za aktualizacje i sposób zatwierdzania sesji. Zakres obejmuje klienta i serwer OSS.',
+  'Na dwóch testowych komputerach zademonstruj sesję za zgodą użytkownika. Sprawdź odmowę, zakończenie połączenia i ponowną prośbę o dostęp. Przygotuj krótki protokół do zgłoszenia serwisowego.',
+  {
+    'Serwer OSS': 'https://github.com/rustdesk/rustdesk-server',
+    'Własny serwer': 'https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/',
+  },
+);
+tool(
+  'OPS',
+  'scrcpy',
+  'scrcpy',
+  'Wsparcie urządzeń z Androidem',
+  'Apache-2.0',
+  [9, 7, 5],
+  2,
+  'Genymobile/scrcpy',
+  159718,
+  'Wyświetla ekran służbowego urządzenia z Androidem na komputerze. Ułatwia instruktaż i diagnozę problemów za zgodą użytkownika. Przy dostępie przez USB uwzględnij politykę debugowania oraz prywatność treści ekranu.',
+  'Przygotuj instrukcję pomocy na telefonie testowym. Uwzględnij zgodę, ukrycie powiadomień, zakończenie sesji i cofnięcie uprawnień komputera. Sprawdź, czy kolejna sesja wymaga ponownego potwierdzenia.',
+  { 'Dokumentacja połączeń': 'https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md' },
 );
 tool(
   'OPS',
@@ -520,6 +648,20 @@ tool(
   'Porównaj roczny nakład pracy dla klastra i jednego hosta kontenerowego. Pokaż wymagania dostępności, które uzasadniają dodatkowe koszty.',
 );
 tool(
+  'OPS',
+  'ollama',
+  'Ollama',
+  'Lokalne modele AI',
+  'MIT • silnik lokalny',
+  [9, 6, 6],
+  3,
+  'ollama/ollama',
+  191959,
+  'Pozwala uruchomić lokalny model do pracy z instrukcjami pomocy technicznej. Wybierz tryb lokalny z wyłączonymi funkcjami chmurowymi. Licencję modelu i zgodę na użytek komercyjny sprawdź osobno. Uwzględnij pamięć, zużycie energii i kontrolę poprawności odpowiedzi.',
+  'Na fikcyjnych zgłoszeniach porównaj odpowiedzi modelu z zatwierdzonymi instrukcjami. Zmierz czas odpowiedzi, odsetek błędów i zużycie pamięci. Zapisz nazwę oraz licencję modelu.',
+  { 'Tryb lokalny i wymagania': 'https://docs.ollama.com/faq' },
+);
+tool(
   'MON',
   'zabbix',
   'Zabbix',
@@ -531,6 +673,20 @@ tool(
   6737,
   'Obejmuje serwery, przełączniki, urządzenia biurowe i usługi. Gotowe szablony oraz zależności alertów pomagają jednej osobie ograniczyć lawinę powiadomień po awarii łącza.',
   'Zbuduj ekran dostępności biura, monitoruj wiek ostatniej kopii i ważność certyfikatu. Zasymuluj przerwę w łączu i pokaż jedno użyteczne powiadomienie.',
+);
+tool(
+  'MON',
+  'uptime-kuma',
+  'Uptime Kuma',
+  'Dostępność usług i alerty',
+  'MIT',
+  [9, 8, 8],
+  1,
+  'louislam/uptime-kuma',
+  96106,
+  'Sprawdza, czy firmowy portal odpowiada i czy certyfikat wkrótce wygaśnie. Przydaje się jako prosty punkt obserwacji poza serwerem aplikacji. Publiczna strona statusu powinna ujawniać wyłącznie informacje przeznaczone dla odbiorców.',
+  'Przygotuj kontrolę testowego portalu, zasymuluj krótką przerwę serwisową i zmierz czas powiadomienia o awarii oraz powrocie usługi. Pokaż, jakie dane zobaczy pracownik.',
+  { 'Dokumentacja projektu': 'https://github.com/louislam/uptime-kuma/wiki' },
 );
 tool(
   'MON',
@@ -783,6 +939,20 @@ tool(
   10709,
   'Pozwala mapować zależności między źródłami informacji, kampaniami i technologiami. Koszt utrzymania platformy uzasadnia raczej obsługa wielu firm ze wspólnymi potrzebami analitycznymi.',
   'Opracuj jednostronicowy biuletyn dla zarządu o ryzyku dotyczącym używanej technologii. Uwzględnij poziom pewności i zalecaną decyzję.',
+);
+tool(
+  'OFFSEC',
+  'atomic-red-team',
+  'Atomic Red Team',
+  'Weryfikacja detekcji',
+  'MIT',
+  [9, 8, 6],
+  3,
+  'redcanaryco/atomic-red-team',
+  13064,
+  'Biblioteka krótkich testów zabezpieczeń powiązanych z MITRE ATT&CK. Przydaje się przy odbiorze systemu monitorowania bezpieczeństwa. Administrator może na podstawie raportu ocenić, które zdarzenia trafiły do Wazuh i czy zespół zareagował w uzgodnionym czasie.',
+  'Na fikcyjnym raporcie z laboratorium porównaj oczekiwane sygnały, odebrane zdarzenia i zgłoszenia. Rozróżnij brak danych od braku alertu. Dla każdej luki przypisz właściciela, termin i kryterium ponownego odbioru.',
+  { 'O projekcie': 'https://www.atomicredteam.io/' },
 );
 tool(
   'OFFSEC',

@@ -837,6 +837,7 @@ aside {
 }
 .badge,
 .paid,
+.non-oss,
 .related {
   display: inline-flex;
   align-items: center;
@@ -868,6 +869,15 @@ aside {
   color: #a44907;
   background: #fff0d9;
   font-weight: 720;
+}
+.non-oss {
+  background: #f0eefb;
+  color: #604699;
+  font-weight: 670;
+}
+.dark .non-oss {
+  background: #393253;
+  color: #e2d4ff;
 }
 .finished {
   display: flex;
@@ -1739,6 +1749,7 @@ select {
     width: 14px;
   }
   .list .badge,
+  .list .non-oss,
   .list .paid {
     font-size: 10.5px;
     padding: 4px 6px;
@@ -1889,6 +1900,7 @@ select {
   }
 }
 
+.non-oss,
 .paid {
   white-space: nowrap;
   flex-shrink: 0;

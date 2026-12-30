@@ -252,6 +252,26 @@ credential(
   true,
 );
 const extra = {
+  'atomic-red-team':
+    'W CV opisz zakres oceny skuteczności detekcji. Jeśli odpowiadałeś za analizę raportu, wskaż poprawione reguły monitoringu i skrócenie czasu obsługi zgłoszeń.',
+  borgbackup:
+    'Pokaż protokół odtworzenia z datą i wynikiem próby. Dołącz dowód, że zastępca potrafi odzyskać dane na podstawie instrukcji bez ujawniania klucza.',
+  'purple-knight':
+    'Semperis i Hack The Box oferują ćwiczenie online Purple Knight w serii Sherlock. W CV możesz opisać je jako ukończone laboratorium i pokazać plan naprawczy.',
+  ollama:
+    'W portfolio rozdziel obsługę silnika, wybór licencji modelu i ocenę jakości odpowiedzi. Pokaż, które zadania można wykonać lokalnie i kiedy potrzebna jest weryfikacja przez człowieka.',
+  scrcpy:
+    'Dołącz do portfolio instrukcję dla pracownika i listę czynności zamykających sesję serwisową na telefonie.',
+  powertoys:
+    'Pokaż na koncie testowym, jak ograniczyć dostęp do wybranych funkcji. Opisz różnice między ustawieniem użytkownika a zasadą wymuszoną przez administratora.',
+  rustdesk:
+    'W CV wskaż wersję Server OSS. Do portfolio dołącz diagram połączeń, opis aktualizacji i warunki, w których pracownik może odmówić pomocy zdalnej.',
+  'uptime-kuma':
+    'Pokaż przykładową stronę statusu i oś czasu awarii. Wyjaśnij, jak odróżniasz awarię monitorowanej usługi od przerwy w działaniu samego monitoringu.',
+  syncthing:
+    'Opisz odłączenie utraconego urządzenia oraz odzyskanie pliku. Zaznacz, że usunięcie dostępu nie kasuje istniejących lokalnych kopii.',
+  vaultwarden:
+    'Dołącz protokół odtworzenia i zestawienie uprawnień do fikcyjnych kolekcji. W CV użyj nazwy Vaultwarden, żeby było jasne, który serwer utrzymywałeś.',
   netbox:
     'NetBox Labs oferuje bezpłatne wprowadzenie na żądanie i zajęcia wirtualne. W opisie tych zajęć nie potwierdzono egzaminu ani poświadczenia.',
   wazuh:

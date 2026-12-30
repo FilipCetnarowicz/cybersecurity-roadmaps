@@ -123,6 +123,7 @@ function starDetail(t) {
     wireguard: 'Kopia kodu wireguard-tools',
     postgresql: 'Kopia repozytorium PostgreSQL',
     tailscale: 'Serwer Headscale',
+    rustdesk: 'Klient RustDesk',
     postfix: 'Serwer Dovecot',
   }[t.id];
   return `<p class="signal">${starValue(t)} ${source} · ${stars.date(t.github)}${scope ? '<br>' + scope : ''}</p>`;
@@ -211,7 +212,7 @@ function filtered() {
     if (
       (category && category !== g.id) ||
       (f.level && Number(f.level) !== t.level) ||
-      (f.software && t.paid) ||
+      (f.software && !t.oss) ||
       (f.done && (f.done === 'yes') !== done.has(t.id))
     )
       return false;
@@ -221,6 +222,7 @@ function filtered() {
     const hay = normalize(
       [
         t.name,
+        t.id,
         t.role,
         t.license,
         g.en,
@@ -228,6 +230,14 @@ function filtered() {
         g.title,
         ...cs.flatMap((c) => [c.name, c.issuer]),
         t.id === 'openvas' ? 'greenbone gvm' : '',
+        t.id === 'purple-knight' ? 'semperis purpleknight active directory entra id okta ispm' : '',
+        t.id === 'atomic-red-team' ? 'atomicredteam mitre att&ck red canary' : '',
+        t.id === 'borgbackup' ? 'borg backup archiwa' : '',
+        t.id === 'vaultwarden' ? 'bitwarden' : '',
+        t.id === 'powertoys' ? 'windows power toys' : '',
+        t.id === 'rustdesk' ? 'pulpit zdalny pomoc zdalna' : '',
+        t.id === 'uptime-kuma' ? 'uptimekuma' : '',
+        t.id === 'ollama' ? 'llm sztuczna inteligencja' : '',
         t.id === 'veeam' ? 'backup' : '',
         t.id === 'tux' ? 'debian' : '',
         t.id === 'proxmox' ? 'pve' : '',
@@ -333,7 +343,10 @@ function bookmark(t) {
     label = on ? 'Usuń z planu' : 'Dodaj do planu';
   return `<button class="save" data-save="${t.id}" aria-pressed="${on}" aria-label="${label} · ${t.name}" title="${label}">${icon('bookmark', 19)}</button>`;
 }
-const priceTag = (t) => (t.paid ? '<span class="paid">Płatne</span>' : '');
+function licenseTag(t) {
+  if (t.paid) return '<span class="paid">Płatne</span>';
+  return t.oss ? '' : '<span class="non-oss">0 zł · poza OSS</span>';
+}
 function card(t) {
   const cs = courseList(t.id),
     top = cs.find(matches) || cs[0],
@@ -349,7 +362,7 @@ function card(t) {
   return `<article id="card-${t.id}" class="tool ${open ? 'open' : ''} ${done.has(t.id) ? 'complete' : ''}">
  <button data-tool="${t.id}" class="tool-face" aria-expanded="${open}" ${open ? 'aria-controls="details"' : ''}>
  <span class="tool-main">${logo(t)}<span class="name"><strong>${t.name}</strong><span>${diagram() ? '' : group(t.group).title + ' · '}${t.role}</span></span></span>
- <span class="badges">${priceTag(t)}${badge(type, desc)}${done.has(t.id) ? '<span class="finished" title="Ukończone" aria-label="Ukończone">' + icon('circle-check', 16) + '</span>' : ''}</span>
+ <span class="badges">${licenseTag(t)}${badge(type, desc)}${done.has(t.id) ? '<span class="finished" title="Ukończone" aria-label="Ukończone">' + icon('circle-check', 16) + '</span>' : ''}</span>
  <span class="tool-foot">${diagram() ? '' : starValue(t)}${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
 }
 function studyLink(t) {
@@ -361,7 +374,7 @@ function studyLink(t) {
 function credentialRow(c, standalone = false) {
   const t = byID(c.tool);
   return `<article class="credential ${standalone ? 'standalone' : ''}">
- ${standalone ? `<div class="cert-label">${logo(t)}<span>${t.name} ${priceTag(t)}</span>${bookmark(t)}</div>` : ''}
+ ${standalone ? `<div class="cert-label">${logo(t)}<span>${t.name} ${licenseTag(t)}</span>${bookmark(t)}</div>` : ''}
  <div class="mini">${badge(c.type)}${c.related ? '<span class="related">Pokrewne</span>' : ''}<span>${c.issuer}</span></div>
  <h4>${c.name}</h4>
  <div class="conditions"><b>${icon('tag', 15)}${c.price}</b><span>${icon('clock', 15)}${c.format}</span></div>
@@ -371,8 +384,8 @@ function details(t) {
   const cs = courseList(t.id),
     g = group(t.group);
   return `<section class="details" id="details" aria-label="Szczegóły · ${t.name}">
- <div class="detail-title"><div>${logo(t)}<h3>${t.name}</h3>${priceTag(t)}</div><button data-close-card aria-label="Zwiń opis">${icon('x', 20)}</button></div>
- <div class="meta">${g.title} · ${levels[t.level]} · ${t.paid ? 'Licencja komercyjna' : 'Bezpłatne OSS · ' + t.license}</div>
+ <div class="detail-title"><div>${logo(t)}<h3>${t.name}</h3>${licenseTag(t)}</div><button data-close-card aria-label="Zwiń opis">${icon('x', 20)}</button></div>
+ <div class="meta">${g.title} · ${levels[t.level]} · ${t.oss ? 'Bezpłatne OSS · ' + t.license : t.license}</div>
  ${studyLink(t)}
  <div class="detail-body"><div><h4>Rola w firmie</h4><p>${t.why}</p>
  <div class="breakdown">${metrics.map(([i, s, c], k) => `<div class="${c}">${icon(i, 16)}${s}<b>${t.scores[k]}/10</b></div>`).join('')}</div>
@@ -478,7 +491,7 @@ function filterDialog() {
  ${view === 'plan' ? select('done', 'Status zadania', { yes: 'Ukończone', no: 'Do zrobienia' }) : ''}
  <label class="checkbox"><input type="checkbox" name="direct" ${f.direct ? 'checked' : ''}>Tylko poświadczenia bezpośrednio związane z narzędziem</label>
  <label class="checkbox"><input type="checkbox" name="software" ${f.software ? 'checked' : ''}>Tylko bezpłatne oprogramowanie OSS</label>
- <p class="hint">Koszt kursu lub egzaminu jest niezależny od licencji programu. Tylko w kopiach zapasowych jest płatne oprogramowanie.</p>
+ <p class="hint">Koszt kursu lub egzaminu jest niezależny od licencji programu. Płatny jest tylko Veeam. Purple Knight Community jest bezpłatny i ma zamknięty kod. Filtr OSS ukrywa oba narzędzia.</p>
  <div class="modal-foot"><button type="button" class="control" data-reset>Resetuj</button><button class="primary" type="submit">Zastosuj filtry</button></div></form>`,
   );
   const form = $('#filters');
@@ -520,7 +533,7 @@ function method() {
  <h3>Poświadczenia i opłaty</h3>
  ${['Certyfikacja z egzaminem zdalnym. Praktyka i testy są opisane osobno.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
- <p>Bezpłatność dotyczy wskazanego wydania oprogramowania. Serwer, wsparcie, praca i egzaminy mogą kosztować. Wyjątkiem jest wyraźnie oznaczony płatny backup Veeam. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
+ <p>Poza OSS są dwie oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny, a Veeam to płatny backup. Pozostałe wskazane wydania są bezpłatne i otwarte. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
  <h3>Taksonomia i źródła</h3>
  <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=8')} definiuje 12 funkcjonalnych kategorii bezpieczeństwa (slajdy 8–20). Fundamenty IT i Usługi firmowe to dwa dodatki spoza taksonomii. Przypisania i oceny są niezależną interpretacją według głównego zastosowania w tej firmie.</p>
  <p>W każdej karcie znajdziesz stronę projektu, a przy poświadczeniu ofertę organizatora. Dane i ceny zebrano ${stamp}. Dostępność może się zmienić. ${link('Źródła i licencje', repository + '#źródła-i-licencje')}</p>`,

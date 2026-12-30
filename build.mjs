@@ -15,7 +15,8 @@ assert.equal(groups.filter((g) => g.page).length, 12);
 const https = (url) => assert.ok(new URL(url).protocol === 'https:', url);
 for (const t of tools) {
   assert.ok(groups.some((g) => g.id === t.group));
-  assert.ok(!t.paid || t.group === 'REC');
+  assert.ok(!t.paid || (t.group === 'REC' && !t.oss));
+  assert.ok(t.oss || t.paid || t.id === 'purple-knight');
   assert.equal(t.scores.length, 3);
   assert.ok(t.scores.every((x) => Number.isInteger(x) && x >= 1 && x <= 10));
   if (t.github) {
