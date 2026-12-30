@@ -25,7 +25,7 @@ Plan i preferencje są zapisywane lokalnie w przeglądarce. Nie synchronizują s
 
 ## Uruchomienie i aktualizacje
 
-Gotowy [index.html](index.html) zawiera skrypty, czcionki, style i ikony. Można go pobrać i otworzyć offline w przeglądarce z włączonym JavaScriptem. Odnośniki do źródeł wymagają połączenia z internetem. GitHub Pages obsługuje gałąź `main` z katalogu głównego.
+Gotowy [index.html](index.html) zawiera skrypty, czcionki, style i ikony. Można go pobrać i otworzyć offline w przeglądarce z włączonym JavaScriptem. Odnośniki do źródeł wymagają połączenia z internetem. Źródła są w gałęzi `main`. GitHub Pages publikuje zawartość katalogu głównego gałęzi `gh-pages`.
 
 - [src/data.js](src/data.js) zawiera grupy, opisy, metryki, wersje licencji i odnośniki do projektów.
 - [src/credentials.js](src/credentials.js) zawiera poświadczenia, ceny i odnośniki organizatorów.
@@ -41,6 +41,8 @@ python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
 Otwórz [stronę lokalną](http://127.0.0.1:3000/). Przed publikacją sprawdź wyszukiwanie, filtry, zapis i pobranie planu, widok mobilny oraz link do [przykładowej karty](http://127.0.0.1:3000/#karta/proxmox).
+
+Po zatwierdzeniu zmian w `main` opublikuj sprawdzoną wersję z lokalnej gałęzi `main` poleceniem `git push origin main main:gh-pages`.
 
 ## Źródła i licencje
 
