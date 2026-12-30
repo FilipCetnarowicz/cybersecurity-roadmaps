@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmapa administratora IT · AdminPath</title>
+<meta name="description" content="Praktyczna mapa narzędzi open source i certyfikacji online dla administratora małej firmy. Porównaj rozwiązania, zaplanuj egzaminy i zbuduj portfolio.">
+<meta name="theme-color" content="#225cf6">
+<link rel="icon" href="data:image/svg+xml;base64,@MARK@">
+<style>@CSS@</style>
+<script>try{if(localStorage.getItem('adminpath-theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#results">Przejdź do wyników</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">@SPRITE@</svg>
+<header><div class="wrap top">
+ <a href="#mapa" data-nav="mapa" class="brand"><img width="34" height="34" alt="" src="data:image/svg+xml;base64,@MARK@">AdminPath</a>
+ <nav id="nav" aria-label="Nawigacja główna"></nav>
+ <div id="actions"></div>
+</div></header>
+<main class="wrap">
+ <section class="intro">
+  <div id="heading"></div>
+  <div class="illustration">@HERO@</div>
+ </section>
+ <div id="special"></div>
+ <div class="layout">
+  <aside id="categories" aria-label="Wybór kategorii"></aside>
+  <section class="workspace" aria-label="Narzędzia i poświadczenia">
+   <div id="bar"></div>
+   <div id="active"></div>
+   <div id="results" tabindex="-1"></div>
+   <div class="end"></div>
+  </section>
+ </div>
+ <noscript>Włącz JavaScript, aby przeglądać mapę i zapisywać postępy.</noscript>
+</main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="modal" aria-labelledby="modalName"></dialog>
+<div id="status" role="status" aria-atomic="true"></div>
+<div class="sr" id="count" aria-live="polite"></div>
+<button id="up" aria-label="Wróć na górę" hidden></button>
+<script>
+'use strict';
+const brands=@BRANDS@;
+@DATA@
+@CREDENTIALS@
+@APP@
+</script>
+<!-- @LICENSES@ -->
+</body></html>
