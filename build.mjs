@@ -70,3 +70,51 @@ console.log(
     Buffer.byteLength(html) +
     ' bytes',
 );
+
+// Zabbix is a standalone page. Never embed a working learner's local state in the published file.
+const zfile = (ext) => text('zabbix/zabbix-' + ext);
+const zdata = zfile('dane.js');
+const zapp = zfile('aplikacja.js');
+const z = runInNewContext(zdata + '\n;({stages,topics,questions})');
+const itemIds = new Set(z.topics.map((t) => t.id));
+assert.equal(itemIds.size, z.topics.length);
+assert.equal(new Set(z.stages.map((s) => s.id)).size, z.stages.length);
+assert.ok(z.stages.every((s) => s.topics.filter((t) => t.lab).length === 1));
+assert.equal(new Set(z.questions.map(([id]) => id)).size, z.questions.length);
+for (const t of z.topics) https(t.url);
+for (const [id, , choices, answer] of z.questions) assert.ok(itemIds.has(id) && choices[answer]);
+const blank = JSON.parse(zfile('stan.json'));
+assert.deepEqual(
+  blank,
+  { format: 'zabbix-zcs-8.0', version: 1, items: {}, quiz: {} },
+  'Plik zabbix-stan.json w repozytorium musi pozostać pustym wzorem. Zachowaj osobisty zapis poza repozytorium.',
+);
+const zfields = {
+  ...fields,
+  STATE: JSON.stringify(blank),
+  LOGO: read('assets/brands/zabbix.svg', 'base64'),
+  FONTS: css.substring(0, css.indexOf(':root')),
+  CSS: zfile('styl.css'),
+  SPRITE: sprite + zfile('ikony.svg').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1],
+  DATA: zdata,
+  APP: zapp,
+};
+const zhtml = zfile('szablon.tpl')
+  .replace(/@I:([a-z-]+)@/g, (_, name) => {
+    assert.ok(zfields.SPRITE.includes('id="i-' + name + '"'));
+    return '<svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  })
+  .replace(/@([A-Z]+)@/g, (_, key) => {
+    assert.ok(zfields[key], key);
+    return zfields[key];
+  });
+writeFileSync('zabbix/zabbix-roadmapa.html', zhtml);
+console.log(
+  'Zabbix ZCS:',
+  z.stages.length,
+  'stages,',
+  z.topics.length,
+  'topics,',
+  z.questions.length,
+  'review questions.',
+);

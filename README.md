@@ -13,6 +13,14 @@ Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie lic
 
 Plan i preferencje są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
 
+## [Mapa nauki Zabbix Certified Specialist 8.0](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/zabbix/zabbix-roadmapa.html)
+
+Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów. Ścieżka obejmuje 10 etapów i 48 tematów, w tym 10 laboratoriów. Każdy temat ma zadanie, kryterium ukończenia i odnośnik do źródła. Program oparto na [kursie ZCS](https://www.zabbix.com/training_specialist#program). Autorski test z 10 pytaniami służy powtórce przed oficjalnym egzaminem.
+
+- Zaznacz kwadrat przy temacie, aby go ukończyć. Kliknij nazwę, żeby wybrać **W trakcie** lub zapisać notatkę. **Kontynuuj** otwiera pierwszy rozpoczęty temat, a następnie pierwszy pozostały.
+- Postęp, notatki i odpowiedzi zapisują się lokalnie w przeglądarce, niezależnie od ogólnego planu. W menu **Zapis postępu** pobierz kopię `zabbix-stan.json`. Na innym urządzeniu wybierz **Wczytaj plik postępu**. Wczytanie po potwierdzeniu zastępuje obecny stan.
+- Do pracy lokalnej zapisz [zabbix-roadmapa.html](zabbix/zabbix-roadmapa.html) oraz swój plik stanu w jednym folderze `zabbix`. W przeglądarce z obsługą bezpośredniego zapisu możesz połączyć plik na czas sesji. Po odświeżeniu połącz go ponownie. [zabbix-stan.json](zabbix/zabbix-stan.json) w publicznym repozytorium jest pustym wzorem. Nie publikuj własnego pliku z notatkami.
+
 ## Co oznaczają dane
 
 **Podział.** Źródłem jest prezentacja [ECSO / The Cyberhive Europe, A new Taxonomy for Cybersecurity solutions](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=8), slajdy 7–20. Uwzględniono wszystkie 12 kategorii. ECSO wyłącza ogólną infrastrukturę, dlatego **Fundamenty IT** i **Usługi firmowe** stanowią dwa osobne dodatki. Kolejność nauki, przypisania i oceny są autorskie. Główną funkcję narzędzia oceniamy w realiach małej firmy. Przykładowo Wazuh jest pokazany jako XDR w DnR, a pełni też funkcję SIEM z MON.
@@ -30,12 +38,15 @@ Gotowy [index.html](index.html) zawiera skrypty, czcionki, style i ikony. Można
 - [src/data.js](src/data.js) zawiera grupy, opisy, metryki, wersje licencji i odnośniki do projektów.
 - [src/credentials.js](src/credentials.js) zawiera poświadczenia, ceny i odnośniki organizatorów.
 - [src/app.js](src/app.js) obsługuje interakcje i datę przeglądu danych. Szablon, ilustracja i style znajdują się w [src](src/).
-- [build.mjs](build.mjs) sprawdza poprawność danych i składa dokument. Wymaga Node.js 20+ i nie pobiera zależności.
+- [build.mjs](build.mjs) sprawdza poprawność danych i składa obie strony. Wymaga Node.js 20+ i nie pobiera zależności.
 
-Po zmianie źródeł wykonaj poniższe polecenia w katalogu repozytorium i dołącz zaktualizowany `index.html` do zmiany.
+Źródła osobnej mapy są w [zabbix](zabbix/). Treść etapów i testu zawiera [zabbix-dane.js](zabbix/zabbix-dane.js). Zachowaj identyfikatory tematów przy aktualizacjach, bo korzystają z nich zapisane stany.
+
+Po zmianie źródeł wykonaj poniższe polecenia w katalogu repozytorium i dołącz zmienione pliki HTML do aktualizacji.
 
 ```sh
 node --check src/app.js
+node --check zabbix/zabbix-aplikacja.js
 node build.mjs
 python3 -m http.server 3000 --bind 127.0.0.1
 ```

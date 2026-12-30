@@ -1024,6 +1024,18 @@ footer {
   font-size: 12px;
   color: var(--sub);
 }
+.study-link.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-top: 15px;
+  text-decoration: none;
+}
 .detail-body,
 .catalog {
   display: grid;
@@ -3659,6 +3671,11 @@ function card(t) {
  <span class="badges">${priceTag(t)}${badge(type, desc)}${done.has(t.id) ? '<span class="finished" title="Ukończone" aria-label="Ukończone">' + icon('circle-check', 16) + '</span>' : ''}</span>
  <span class="tool-foot">${score(t)}<span class="chev">${icon('chevron-down', 18)}</span></span></button>${bookmark(t)}</article>`;
 }
+function studyLink(t) {
+  if (t.id !== 'zabbix') return '';
+  const base = location.protocol === 'file:' ? 'https://filipcetnarowicz.github.io/cybersecurity-roadmaps/' : './';
+  return `<a class="study-link primary" href="${base}zabbix/zabbix-roadmapa.html">${icon('route', 18)}Mapa nauki Zabbix ZCS${icon('arrow-right', 17)}</a>`;
+}
 function credentialRow(c, standalone = false) {
   const t = byID(c.tool);
   return `<article class="credential ${standalone ? 'standalone' : ''}">
@@ -3666,7 +3683,7 @@ function credentialRow(c, standalone = false) {
  <div class="mini">${badge(c.type)}${c.related ? '<span class="related">Pokrewne</span>' : ''}<span>${c.issuer}</span></div>
  <h4>${c.name}</h4>
  <div class="conditions"><b>${icon('tag', 15)}${c.price}</b><span>${icon('clock', 15)}${c.format}</span></div>
- <p>${c.info}</p><div class="links">${link('Program i zapisy', c.url)}${links(c.more)}</div></article>`;
+ <p>${c.info}</p>${standalone ? studyLink(t) : ''}<div class="links">${link('Program i zapisy', c.url)}${links(c.more)}</div></article>`;
 }
 function details(t) {
   const cs = courseList(t.id),
@@ -3674,6 +3691,7 @@ function details(t) {
   return `<section class="details" id="details" aria-label="Szczegóły · ${t.name}">
  <div class="detail-title"><div>${logo(t)}<h3>${t.name}</h3>${priceTag(t)}</div><button data-close-card aria-label="Zwiń opis">${icon('x', 20)}</button></div>
  <div class="meta">${g.title} · ${levels[t.level]} · ${t.paid ? 'Licencja komercyjna' : 'Bezpłatne OSS · ' + t.license}</div>
+ ${studyLink(t)}
  <div class="detail-body"><div><h4>Rola w firmie</h4><p>${t.why}</p>
  <div class="breakdown">${metrics.map(([i, s, c], k) => `<div class="${c}">${icon(i, 16)}${s}<b>${t.scores[k]}/10</b></div>`).join('')}</div>
  ${t.stars ? `<p class="signal">${icon('star', 15)} ${t.stars < 1 ? t.stars * 1000 : t.stars.toLocaleString('pl-PL') + ' tys.'} gwiazdek repozytorium${t.id === 'tailscale' ? ' Headscale' : ''} na GitHubie</p>` : ''}

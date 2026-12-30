@@ -1015,6 +1015,18 @@ footer {
   font-size: 12px;
   color: var(--sub);
 }
+.study-link.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-top: 15px;
+  text-decoration: none;
+}
 .detail-body,
 .catalog {
   display: grid;
