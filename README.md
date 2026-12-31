@@ -1,8 +1,8 @@
 # AdminPath · Roadmapa administratora IT
 
-[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Biuro i współpraca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro) · [Szkolenia pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
+[Otwórz mapę](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/) · [Lokalne CA (PKI)](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pki) · [Biuro i współpraca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro) · [Szkolenia pracowników](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pracownicy) · [Lista zbiorcza](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#lista) · [Poświadczenia online](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#certyfikaty) · [Mój plan](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#plan)
 
-Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 81 narzędzi i zestawów, zadania do portfolio oraz 25 ścieżek potwierdzania umiejętności online. Stan przeglądu ofert to 30.12.2026.
+Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie liczącej około 50 osób. Zawiera 82 narzędzia i zestawów, zadania do portfolio oraz 25 ścieżek potwierdzania umiejętności online. Ostatni przegląd danych odbył się 30–31.12.2026.
 
 ## Jak korzystać
 
@@ -12,6 +12,15 @@ Polskojęzyczna mapa dla osoby, która samodzielnie odpowiada za IT w firmie lic
 4. Użyj zakładki, aby zapisać narzędzie. Wykonaj zadanie, zachowaj zanonimizowany dowód i oznacz pozycję jako ukończoną. Możesz pobrać plan w formacie Markdown.
 
 Plan i preferencje, w tym kolejność listy, są zapisywane lokalnie w przeglądarce. Nie synchronizują się między urządzeniami. Mapa nie wysyła ich do serwera. Przycisk **Kopiuj link** udostępnia adres karty, bez postępów użytkownika.
+
+## [Lokalne CA (PKI)](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#pki)
+
+Własny urząd certyfikacji (CA) pozwala firmie wystawiać certyfikaty TLS na potrzeby usług wewnętrznych. Urządzeniom pracowników trzeba bezpiecznie przekazać publiczny certyfikat główny firmy. Przeglądarki na obcych urządzeniach domyślnie mu nie ufają. Obie karty znajdziesz w kategorii **Tożsamość i dostęp (IAM)** zgodnie z [taksonomią ECSO, slajd 10](https://thecyberhive.eu/sites/default/files/ecso-the-cyberhive-a-new-taxonomy.pdf#page=10).
+
+- **[step-ca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/step-ca)** to pierwszy wybór do HTTPS w intranecie. Klient ACME może automatycznie odnawiać certyfikaty usług. Zaplanuj [ochronę klucza głównego offline](https://smallstep.com/docs/step-ca/certificate-authority-server-production/) oraz czas ważności certyfikatów. Przy [domyślnym unieważnianiu](https://smallstep.com/docs/step-ca/revocation/) klient nadal może zaakceptować wydany certyfikat aż do jego wygaśnięcia.
+- **[FreeIPA](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#karta/freeipa)** sprawdzi się, gdy firma już korzysta z domeny Linux z wbudowanym urzędem Dogtag. Przećwicz [obsługę certyfikatów przez certmonger](https://freeipa.readthedocs.io/en/latest/workshop/6-cert-management.html). Zarządzanie wbudowanym CA w Red Hat IdM jest jednym z celów pokrewnego egzaminu [EX362](https://www.redhat.com/en/services/training/ex362-red-hat-certified-specialist-identity-management-exam).
+
+Rozwiń **Trzy próby przed wdrożeniem produkcyjnym**. Udokumentuj, które urządzenia ufają usłudze, czy serwer po odnowieniu przedstawia nowy certyfikat i ile trwa odtworzenie testowego CA z kopii. W portfolio umieść zanonimizowane wyniki. Zachowaj klucze prywatne i kopie zapasowe poza materiałami do udostępnienia.
 
 ## [Biuro i współpraca](https://filipcetnarowicz.github.io/cybersecurity-roadmaps/#biuro)
 
@@ -65,7 +74,7 @@ Kolejność poniżej odpowiada liczbie gwiazdek w dniu dodania kart. Aktualne wy
 
 ## Odświeżanie gwiazdek GitHuba
 
-W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 79 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
+W widoku listy kliknij **Odśwież gwiazdki**. Przeglądarka pobierze stan wszystkich 80 wskazanych repozytoriów, także gdy lista jest przefiltrowana. Przy każdej pozycji widać liczbę gwiazdek, a po rozwinięciu karty także odnośnik do źródła i datę odczytu. Nowe wartości zapisują się w tej przeglądarce. Odświeżenie nie zmienia ocen w skali 1–10.
 
 - Bez internetu możesz korzystać z ostatnio pobranych wartości lub danych dołączonych do strony. Zwykłe otwarcie strony nie wysyła zapytań do API GitHuba.
 - Przycisk korzysta z [wyszukiwania repozytoriów w publicznym API GitHuba](https://docs.github.com/en/rest/search/search#search-repositories) bez logowania. Pełny odczyt zwykle wymaga 10 zapytań. Brakujące pozycje przeglądarka sprawdza pojedynczo. GitHub stosuje [limity zapytań](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), więc ponowne odświeżenie może wymagać odczekania. Przy przerwanej aktualizacji zachowujemy poprzednie wartości dla brakujących odczytów. Następna próba zaczyna się od najstarszych danych.
@@ -87,7 +96,7 @@ Otwórz **Mapę nauki Zabbix ZCS** z karty Zabbixa lub z katalogu certyfikatów.
 
 **Poświadczenia.** Katalog rozdziela 15 ścieżek certyfikacji, w tym dwie z oceną doświadczenia przez komisję, 4 kursy z zaświadczeniem i 6 bezpłatnych odznak. Oznaczenie „pokrewne” wskazuje inną edycję, środowisko lub szerszy zakres tematyczny niż konkretne narzędzie. Dla produktów bez potwierdzonego poświadczenia online przewidziano portfolio. Zawsze sprawdź warunki na stronie organizatora, w tym dostępność terminu zdalnego w Twoim kraju, język, wymagania sprzętowe, podatki i koszty obowiązkowych szkoleń.
 
-**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 78 otwartych pozycji. Wyłącza PingCastle Community ze względu na ograniczenia wykorzystania komercyjnego, Purple Knight i Veeam. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt w proponowanym zestawie to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
+**Koszty i licencje.** Filtr **Tylko bezpłatne oprogramowanie OSS** obejmuje 79 otwartych pozycji. Wyłącza PingCastle Community ze względu na ograniczenia wykorzystania komercyjnego, Purple Knight i Veeam. [Purple Knight Community](https://www.semperis.com/purple-knight/faq/) jest bezpłatny, ma zamknięty kod i oznaczenie **0 zł · poza OSS**. Przed pracą na rzecz klienta sprawdź warunki licencji Semperis dla konsultantów. Jedyny płatny produkt w proponowanym zestawie to Veeam w kategorii REC. W przypadku Ollama ocena dotyczy lokalnego silnika. Modele mają własne licencje. Koszt egzaminu i szkoleń jest odrębny. Dla Tailscale uwzględniono otwarty klient linuksowy z niezależnym serwerem Headscale. Netgate egzaminuje z pfSense Plus, a proponowane wdrożenie obejmuje wyłącznie CE. Przed ofertą dla klienta uwzględnij koszty utrzymania, zasady dystrybucji oraz licencje poszczególnych składników i rozszerzeń.
 
 ## Uruchomienie i aktualizacje
 
@@ -126,5 +135,5 @@ Warunki egzaminów i ceny pochodzą ze stron organizatorów dostępnych na karta
 - [Lucide](https://lucide.dev/) 0.545.0, [ISC i MIT](licenses/Lucide.txt). Wybrane symbole złożono w jeden plik SVG.
 - [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), [Apache 2.0](licenses/Dashboard-Icons.txt). Ikony produktów podlegają również zasadom odpowiednich projektów.
 - Pozostałe oznaczenia pochodzą z profili GitHub projektów intuitem, Samba, Shuffle, Coraza, OWASP ModSecurity, OpenTelemetry, OCSInventory-NG, DefectDojo, Sleuth Kit, OpenAEV, Juice Shop, WebGoat oraz CTFd. Użyto też ikon ze stron [Suricata](https://suricata.io/) i [Threat Dragon](https://www.threatdragon.com/) oraz logo [ClamAV](https://github.com/Cisco-Talos/clamav).
-- Ikona Moodle pochodzi z Dashboard Icons. Inne oznaczenia pobrano ze stron [Gophish](https://getgophish.com/img/logo.min.svg), [PingCastle](https://www.pingcastle.com/assets/img/favicon.svg), [Atomic Red Team](https://www.atomicredteam.io/), [Purple Knight](https://www.semperis.com/purple-knight/) i [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/settings-ui/Settings.UI/Assets/Settings/logo.png).
+- Ikony Moodle i step-ca pochodzą z Dashboard Icons. Inne oznaczenia pobrano ze stron [Gophish](https://getgophish.com/img/logo.min.svg), [PingCastle](https://www.pingcastle.com/assets/img/favicon.svg), [Atomic Red Team](https://www.atomicredteam.io/), [Purple Knight](https://www.semperis.com/purple-knight/) i [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/settings-ui/Settings.UI/Assets/Settings/logo.png).
 - Ikony biurowe pochodzą z Dashboard Icons i Lucide. [Ikona PDF Arranger](https://github.com/pdfarranger/pdfarranger/blob/main/data/icons/hicolor/scalable/apps/com.github.jeromerobert.pdfarranger.svg) pochodzi z projektu PDF Arranger i jest dołączona w oryginalnej postaci na [licencji GPL-3.0](licenses/PDF-Arranger.txt).

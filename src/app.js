@@ -15,7 +15,7 @@ const links = (refs) =>
     .map(([label, url]) => link(label, url))
     .join('');
 const repository = 'https://github.com/FilipCetnarowicz/cybersecurity-roadmaps';
-const stamp = '30.12.2026';
+const stamp = '30–31.12.2026';
 const normalize = (s) =>
   s
     .toLowerCase()
@@ -23,20 +23,31 @@ const normalize = (s) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replaceAll('ł', 'l');
 const byID = (id) => tools.find((t) => t.id === id);
-// Skrót tematyczny zachowuje grupę ECSO i oceny każdego narzędzia.
+// Skróty tematyczne zachowują grupę ECSO i oceny każdego narzędzia.
 const staff = {
   id: 'pracownicy',
   title: 'Szkolenia pracowników',
+  short: 'Szkolenia',
   icon: 'clipboard-check',
   simulations: ['gophish', 'openaev'],
+  matches: (t) => t.id === 'moodle' || staff.simulations.includes(t.id),
 };
-const forStaff = (t) => t.id === 'moodle' || staff.simulations.includes(t.id);
-const group = (id) => (id === staff.id ? staff : id === office.id ? office : groups.find((g) => g.id === id));
+const pki = {
+  id: 'pki',
+  title: 'Lokalne CA (PKI)',
+  short: 'Lokalne CA',
+  icon: 'badge-check',
+  matches: (t) => t.id === 'step-ca' || t.id === 'freeipa',
+};
+const topics = [staff, pki];
+const sections = [office, ...topics, ...groups];
+const group = (id) => sections.find((g) => g.id === id);
 const officeIDs = new Set(officeGroups.map((g) => g.id));
 const inOffice = (t) => officeIDs.has(t.group);
 function inCategory(t) {
   if (category === office.id) return inOffice(t);
-  if (category === staff.id) return forStaff(t);
+  const topic = topics.find((s) => s.id === category);
+  if (topic) return topic.matches(t);
   return !category || category === t.group;
 }
 const officeAliases = {
@@ -274,7 +285,14 @@ function filtered() {
         t.id === 'openvas' ? 'greenbone gvm' : '',
         t.id === 'purple-knight' ? 'semperis purpleknight active directory entra id okta ispm' : '',
         t.id === 'pingcastle' ? 'ping castle netwrix active directory domena ispm' : '',
-        forStaff(t) ? 'szkolenia szkolenie dla pracowników pracownicy świadomość security awareness' : '',
+        staff.matches(t)
+          ? 'szkolenia szkolenie dla pracowników pracownicy świadomość security awareness'
+          : '',
+        pki.matches(t)
+          ? 'pki ca lokalne lokalny prywatne własny urząd centrum certyfikacji certyfikaty certyfikatów tls x509 x.509 certificate authority'
+          : '',
+        t.id === 'step-ca' ? 'smallstep stepca step ca acme https' : '',
+        t.id === 'freeipa' ? 'free ipa dogtag certmonger katalog użytkowników linux red hat idm' : '',
         staff.simulations.includes(t.id)
           ? 'kampanie kampania kampanii phishingowe phishingowa phishingowych symulacja symulacje phishingu phishing e-mail'
           : '',
@@ -294,7 +312,12 @@ function filtered() {
         t.id === 'wazuh' ? 'monitoring logi' : '',
       ].join(' '),
     );
-    return tokens.every((token) => hay.includes(token));
+    // Wyszukiwanie „step” nie powinno zwracać całej kategorii „dostęp”.
+    return tokens.every((token) => {
+      if (token === 'ca') return pki.matches(t);
+      if (token === 'step') return /\bstep/.test(hay);
+      return hay.includes(token);
+    });
   });
 }
 function toast(text) {
@@ -373,7 +396,7 @@ function categories() {
   </div>`
     : '';
   return `<div class="cat-title">Kategorie</div>${cat('', 'layout-grid', 'Wszystkie', baseList().length)}
- ${view === 'mapa' ? cat(staff.id, staff.icon, staff.title, tools.filter(forStaff).length) : ''}
+ ${view === 'mapa' ? topics.map((t) => cat(t.id, t.icon, t.title, tools.filter(t.matches).length)).join('') : ''}
  ${rows(groups.filter((g) => !g.page && !g.office))}
  ${officeMenu}
  <div class="rule"></div><div class="cat-source">${link('ECSO / Cyberhive', taxonomy)}</div>
@@ -383,7 +406,7 @@ function bar() {
   const num = Object.values(f).filter(Boolean).length;
   $('#bar').innerHTML =
     `<label class="query">${icon('search', 19)}<input type="search" id="query" aria-label="Wyszukaj narzędzie lub certyfikat" autocomplete="off" placeholder="Szukaj narzędzia lub certyfikatu…" value="${escapeHTML(q)}"><kbd>/</kbd></label>
- <button class="control mobile-cats" data-cats>${icon('layers')} ${category === office.id ? 'Biuro' : category === staff.id ? 'Szkolenia' : category ? group(category).title : 'Kategorie'}</button>
+ <button class="control mobile-cats" data-cats>${icon('layers')} ${category === office.id ? 'Biuro' : category ? group(category).short || group(category).title : 'Kategorie'}</button>
  <button class="control filter ${num ? 'has-filter' : ''}" data-filter>${icon('sliders-horizontal', 17)} Filtry${num ? ` <span class="counter">${num}</span>` : ''}</button>
  ${view !== 'certyfikaty' ? `<div class="seg" role="group" aria-label="Widok"><button data-mode="map" aria-label="Mapa" title="Widok mapy" aria-pressed="${mode === 'map'}">${icon('network', 17)}Mapa</button><button data-mode="list" aria-label="Lista zbiorcza" title="Lista zbiorcza z sortowaniem i gwiazdkami GitHuba" aria-pressed="${mode === 'list'}">${icon('list', 18)}Lista<span class="full-label">zbiorcza</span></button></div>` : '<button class="control" data-method>' + icon('info', 17) + ' O danych</button>'}`;
 }
@@ -480,12 +503,48 @@ function officeGuide() {
     ${remaining ? `<button class="control" data-office-pack>${icon('bookmark', 16)} Dodaj do planu (${remaining})</button>` : `<a href="#plan" data-nav="plan">${icon('circle-check', 17)} Zestaw w planie ${icon('arrow-right', 16)}</a>`}
   </section>`;
 }
+function pkiGuide(items) {
+  if (view !== 'mapa') return '';
+  if (category === 'IAM')
+    return `<a class="staff-link" href="#pki">${icon(pki.icon)} Lokalne centrum certyfikacji · step-ca i FreeIPA ${icon('arrow-right', 16)}</a>`;
+  if (category !== pki.id) return '';
+  const choices = [
+    [
+      'step-ca',
+      'Chcę włączyć HTTPS w intranecie',
+      'Zacznij tutaj, gdy potrzebujesz certyfikatów dla usług takich jak Nextcloud czy Zabbix. Protokół ACME pozwala zautomatyzować ich odnawianie.',
+    ],
+    [
+      'freeipa',
+      'Zarządzam już kontami w FreeIPA',
+      'Jeśli w domenie działa wbudowany urząd Dogtag, użyj go do wystawiania certyfikatów hostom i usługom. Na Linuksie odnawianie możesz powierzyć usłudze certmonger.',
+    ],
+  ].filter(([id]) => items.some((t) => t.id === id));
+  return `<section class="topic-guide pki-guide" aria-labelledby="pki-heading">
+    <h2 id="pki-heading">Lokalne centrum certyfikacji dla małej firmy</h2>
+    <p>Urząd certyfikacji (CA) to część infrastruktury klucza publicznego (PKI). Wystawia certyfikaty, dzięki którym przeglądarka może rozpoznać firmowy serwer. Na służbowych urządzeniach dodaj do zaufanych wyłącznie publiczny certyfikat główny firmy. Klucza prywatnego CA nigdy nie rozsyłaj.</p>
+    <div class="pki-choices">${choices
+      .map(
+        ([id, title, text]) => `<div>
+      <button data-jump="${id}">${logo(byID(id))}<span><b>${title}</b><span>${byID(id).name} ${icon('arrow-right', 15)}</span></span></button>
+      <p>${text}</p></div>`,
+      )
+      .join('')}</div>
+    <details${$('.pki-guide details')?.open ? ' open' : ''}><summary>Trzy próby przed wdrożeniem produkcyjnym</summary>
+    <ol>
+      <li><b>Zaufanie</b><p>Sprawdź nazwę serwera i łańcuch certyfikatów. Firmowy laptop powinien ufać usłudze. Urządzenie bez certyfikatu głównego firmy powinno wyświetlić ostrzeżenie.</p></li>
+      <li><b>Odnowienie</b><p>Sprawdź, czy po odnowieniu serwer rzeczywiście pokazuje nowy certyfikat. Przetestuj alarm o zbliżającym się terminie ważności.</p></li>
+      <li><b>Awaria</b><p>Odtwórz testowy urząd z chronionej kopii w odizolowanym środowisku. Zmierz czas przywrócenia usługi i przygotuj instrukcję dla zastępcy.</p></li>
+    </ol>
+    <p><b>Ważne przy step-ca.</b> Domyślne unieważnienie blokuje odnowienie danego certyfikatu. Klient może nadal go zaakceptować aż do wygaśnięcia. Dobierz czas ważności do ryzyka i sprawdź, kto może uzyskać kolejny certyfikat.</p></details>
+  </section>`;
+}
 function staffGuide() {
   if (view !== 'mapa') return '';
   if (category === 'TRN' || category === 'OFFSEC')
     return `<a class="staff-link" href="#pracownicy">${icon(staff.icon)} Szkolenia pracowników i symulacje phishingu ${icon('arrow-right', 16)}</a>`;
   if (category !== staff.id) return '';
-  return `<section class="staff-guide" aria-labelledby="staff-heading">
+  return `<section class="topic-guide staff-guide" aria-labelledby="staff-heading">
     <h2 id="staff-heading">Jak nauczyć 50 osób rozpoznawać i zgłaszać phishing?</h2>
     <ol>
       <li><b>Wybierz jedną symulację</b><p>W OpenAEV CE przećwiczysz zgłoszenie i reakcję IT. Gophish skupia się na e-mailach. Sprawdź dostępność poprawek do Gophish, bo ostatnie wydanie pochodzi z 2022 r.</p></li>
@@ -512,6 +571,7 @@ function toolGroup(g, ts) {
   return `<section class="group ${g.color}" id="group-${g.id}"><h2><span>${icon(g.icon, 19)}${g.title}${source}</span></h2>
  ${category === g.id || category === office.id ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
  ${g.id === 'TRN' && !category && view === 'mapa' ? '<div class="intro-group"><a href="#pracownicy">Szkolenia pracowników i symulacje phishingu ' + icon('arrow-right', 15) + '</a></div>' : ''}
+ ${g.id === 'IAM' && !category && view === 'mapa' && ts.some(pki.matches) ? '<div class="intro-group"><a href="#pki">Jak wybrać lokalny urząd certyfikacji? ' + icon('arrow-right', 15) + '</a></div>' : ''}
  <div class="branches">${rows}</div></section>`;
 }
 function results() {
@@ -537,7 +597,7 @@ function results() {
       '</div>';
     return;
   }
-  const guide = officeGuide() + staffGuide();
+  const guide = officeGuide() + staffGuide() + pkiGuide(items);
   if (!diagram()) {
     $('#results').innerHTML = guide + combinedList(items);
     return;
@@ -647,7 +707,7 @@ function method() {
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
  <p>Poza OSS są trzy oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny. PingCastle Community udostępnia kod, ale bezpłatna licencja obejmuje audyt własnej organizacji. Audyt klienta wymaga osobnej płatnej licencji. Veeam to płatny backup. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
  <h3>Taksonomia i źródła</h3>
- <p>„Szkolenia pracowników” łączą symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Każde narzędzie liczymy raz, w jego kategorii ECSO.</p>
+ <p>„Szkolenia pracowników” łączą symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Widok „Lokalne CA (PKI)” pokazuje narzędzia z kategorii ${link('Tożsamość i dostęp (IAM)', taxonomy + '#page=10')}. Każde narzędzie liczymy raz.</p>
  <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=7')} wyłącza z taksonomii rozwiązania, których głównym celem jest ogólna obsługa IT lub praca w aplikacji (slajd 7). Dlatego Fundamenty IT, Obsługa IT oraz sześć grup w sekcji Biuro i współpraca są dodatkiem do 12 kategorii bezpieczeństwa. O przypisaniu decyduje główne zastosowanie. Przykładowo poczta należy do biura, a filtrowanie spamu do detekcji i reakcji.</p>
  <p>W każdej karcie znajdziesz stronę projektu, a przy poświadczeniu ofertę organizatora. Dane i ceny zebrano ${stamp}. Dostępność może się zmienić. ${link('Źródła i licencje', repository + '#źródła-i-licencje')}</p>`,
   );
@@ -702,7 +762,8 @@ function clear() {
 function mapRoute() {
   if (category === office.id) return '#biuro';
   if (officeIDs.has(category)) return '#biuro/' + category;
-  return category === staff.id ? '#pracownicy' : mode === 'list' ? '#lista' : '#mapa';
+  if (topics.some((s) => s.id === category)) return '#' + category;
+  return mode === 'list' ? '#lista' : '#mapa';
 }
 function change(page) {
   clear();
@@ -890,7 +951,7 @@ function restorePage() {
   view = current();
   if (location.hash === '#lista') mode = 'list';
   else if (location.hash === '#mapa') mode = 'map';
-  else if (location.hash === '#pracownicy') category = staff.id;
+  else if (topics.some((s) => '#' + s.id === location.hash)) category = location.hash.slice(1);
   else if (location.hash === '#biuro') category = office.id;
   else if (location.hash.startsWith('#biuro/') && officeIDs.has(location.hash.slice(7)))
     category = location.hash.slice(7);

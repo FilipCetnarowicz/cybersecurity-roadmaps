@@ -115,7 +115,7 @@ credential(
   'Red Hat Certified Specialist in Identity Management (EX362)',
   'Cena regionalna',
   'Praktyczny · Remote Exam',
-  'Produkt egzaminacyjny to Red Hat IdM, oparty na FreeIPA. Zalecany poziom RHCSA lub równoważne doświadczenie. Wybierz termin zdalny i sprawdź sprzęt przed rejestracją.',
+  'Egzamin dotyczy systemu Red Hat IdM opartego na FreeIPA. Obejmuje m.in. zarządzanie wbudowanym urzędem certyfikacji. Zalecany poziom RHCSA lub równoważne doświadczenie. Wybierz termin Remote Exam i sprawdź sprzęt przed rejestracją.',
   RH + 'ex362-red-hat-certified-specialist-identity-management-exam',
   remoteRH,
   true,
@@ -300,6 +300,8 @@ credential(
   'https://www.openproject.org/training-and-consulting/#certification',
 );
 const extra = {
+  'step-ca':
+    'W CV opisz projekt prywatnej infrastruktury klucza publicznego (PKI). Pokaż, jak szybko wykrywasz nieudane odnowienie i ile trwa przywrócenie usługi. Dołącz schemat zaufania i protokół testów bez kluczy prywatnych.',
   gophish:
     'Pokaż zanonimizowane podsumowanie ćwiczenia i sposób oceny efektów szkolenia. Dołącz uzasadnienie decyzji, czy stan utrzymania projektu pozwala na użycie go w firmie.',
   openaev:

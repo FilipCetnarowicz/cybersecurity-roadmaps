@@ -693,7 +693,7 @@ aside {
   line-height: 1.62;
 }
 .staff-link,
-.staff-guide {
+.topic-guide {
   display: block;
   margin-top: 16px;
   background: var(--canvas);
@@ -823,12 +823,12 @@ aside {
     display: none;
   }
 }
-.staff-guide h2 {
+.topic-guide h2 {
   font-size: 17px;
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
-.staff-guide ol {
+.topic-guide ol {
   margin: 15px 0;
   padding: 0;
   display: grid;
@@ -837,37 +837,75 @@ aside {
   list-style: none;
   counter-reset: step;
 }
-.staff-guide li {
+.topic-guide li {
   counter-increment: step;
 }
-.staff-guide li:before {
+.topic-guide li:before {
   display: inline;
   content: '0' counter(step) '  ';
   color: var(--link);
   font-weight: 700;
   margin-right: 4px;
 }
-.staff-guide p {
+.topic-guide p {
   color: var(--text);
   margin-top: 4px;
 }
-.staff-guide details {
+.topic-guide details {
   border-top: 1px solid var(--edge);
   padding-top: 12px;
 }
-.staff-guide summary {
+.topic-guide summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--link);
 }
-.staff-guide details p {
+.topic-guide details p {
   margin-top: 10px;
 }
+.pki-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.pki-choices > div {
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  background: var(--card);
+  padding: 14px 16px;
+}
+.pki-choices button {
+  text-align: left;
+  justify-content: flex-start;
+  line-height: 1.4;
+  gap: 12px;
+  border-radius: 6px;
+}
+.pki-choices .logo {
+  width: 31px;
+  height: 31px;
+}
+.pki-choices button span span {
+  display: block;
+  font-weight: 600;
+  color: var(--link);
+  margin-top: 2px;
+}
+.pki-choices button:hover span span {
+  text-decoration: underline;
+}
+.pki-choices p {
+  margin-top: 8px;
+}
+.pki-guide li p {
+  margin-top: 4px;
+}
 @media (max-width: 720px) {
-  .staff-guide {
+  .topic-guide {
     padding: 16px;
   }
-  .staff-guide ol {
+  .topic-guide ol {
     grid-template-columns: 1fr;
     gap: 11px;
     margin: 12px 0;
