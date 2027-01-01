@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const { tools, groups, officePack, officeGroups } = runInNewContext(
-  read('src/data.js') + '\n;({tools,groups,officePack,officeGroups})',
+  read('src/data.js') + '\n' + read('src/cloudflare.js') + '\n;({tools,groups,officePack,officeGroups})',
 );
 const byID = new Map(tools.map((t) => [t.id, t]));
 

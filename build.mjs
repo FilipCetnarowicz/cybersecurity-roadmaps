@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 const text = (path) => read(path, 'utf8');
 const src = (file) => text('src/' + file);
-const data = src('data.js'),
+const data = src('data.js') + '\n' + src('cloudflare.js'),
   credentials = src('credentials.js');
 const { tools, groups, certs, officePack } = runInNewContext(
   data + '\n' + credentials + '\n;({tools,groups,certs:credentials,officePack})',
@@ -16,14 +16,18 @@ assert.equal(groups.filter((g) => g.page).length, 12);
 const officeGroups = groups.filter((g) => g.office);
 const officeTools = tools.filter((t) => officeGroups.some((g) => t.group === g.id));
 assert.ok(officeGroups.every((g) => !g.page && officeTools.some((t) => t.group === g.id)));
-assert.ok(officeTools.every((t) => t.oss && !t.paid));
+assert.ok(officeTools.every((t) => !t.paid && (t.oss || t.id === 'cloudflare-email-routing')));
 assert.equal(new Set(officePack).size, officePack.length);
 assert.ok(officePack.every((id) => officeTools.some((t) => t.id === id)));
 const https = (url) => assert.ok(new URL(url).protocol === 'https:', url);
 for (const t of tools) {
   assert.ok(groups.some((g) => g.id === t.group));
   assert.ok(!t.paid || (t.group === 'REC' && !t.oss));
-  assert.ok(t.oss || t.paid || ['purple-knight', 'pingcastle'].includes(t.id));
+  if (t.cloud) {
+    assert.ok(!t.paid && !t.oss && t.id.startsWith('cloudflare-'));
+    assert.ok(t.cloud.limit && t.cloud.price && Object.keys(t.refs).length);
+  }
+  assert.ok(t.oss || t.paid || t.cloud || ['purple-knight', 'pingcastle'].includes(t.id));
   assert.equal(t.scores.length, 3);
   assert.ok(t.scores.every((x) => Number.isInteger(x) && x >= 1 && x <= 10));
   if (t.github) {
@@ -42,12 +46,12 @@ for (const c of certs) {
 const brands = {};
 for (const file of readdirSync('assets/brands')) {
   const [id, ext] = file.split('.');
-  if (!ids.has(id)) continue;
+  if (!ids.has(id) && id !== 'cloudflare') continue;
   const mime = { svg: 'svg+xml', png: 'png', ico: 'x-icon', jpg: 'jpeg' }[ext];
   assert.ok(mime);
   brands[id] = 'data:image/' + mime + ';base64,' + read('assets/brands/' + file, 'base64');
 }
-for (const id of ids) assert.ok(brands[id], id);
+for (const t of tools) assert.ok(brands[t.cloud ? 'cloudflare' : t.id], t.id);
 const symbols = (path) => text(path).match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1];
 const sprite = symbols('assets/icons.svg');
 const licenses = (files) =>

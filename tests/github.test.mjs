@@ -27,7 +27,12 @@ function app(fetch, storage = new Map(), online = true, catalog = tools) {
   );
 }
 const noop = () => {};
-const catalog = runInNewContext(readFileSync(new URL('../src/data.js', import.meta.url), 'utf8') + '\ntools');
+const catalog = runInNewContext(
+  readFileSync(new URL('../src/data.js', import.meta.url), 'utf8') +
+    '\n' +
+    readFileSync(new URL('../src/cloudflare.js', import.meta.url), 'utf8') +
+    '\ntools',
+);
 const names = (url) =>
   new URL(url).searchParams
     .get('q')

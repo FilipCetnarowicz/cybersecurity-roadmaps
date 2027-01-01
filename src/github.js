@@ -47,10 +47,16 @@ function githubStars(read, save) {
     // Odczyty pojedyncze wyczerpałyby limit 60 zapytań przed końcem katalogu.
     // Wyszukiwanie po pełnych nazwach ma osobny limit i ograniczoną długość zapytania.
     const queue = [];
+    const batchLimit = Math.max(8, Math.ceil(size / 10));
     while (pending.length) {
       const batch = [pending.shift()];
       let length = batch[0].length + 5;
-      while (size > 8 && batch.length < 8 && pending.length && length + pending[0].length + 6 <= 256) {
+      while (
+        size > 8 &&
+        batch.length < batchLimit &&
+        pending.length &&
+        length + pending[0].length + 6 <= 256
+      ) {
         length += pending[0].length + 6;
         batch.push(pending.shift());
       }

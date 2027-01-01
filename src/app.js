@@ -15,7 +15,7 @@ const links = (refs) =>
     .map(([label, url]) => link(label, url))
     .join('');
 const repository = 'https://github.com/FilipCetnarowicz/cybersecurity-roadmaps';
-const stamp = '30–31.12.2026';
+const stamp = '30.12.2026–01.01.2027';
 const normalize = (s) =>
   s
     .toLowerCase()
@@ -39,13 +39,15 @@ const pki = {
   icon: 'badge-check',
   matches: (t) => t.id === 'step-ca' || t.id === 'freeipa',
 };
-const topics = [staff, pki];
+const cloudflare = { id: 'cloudflare', title: 'Cloudflare', icon: 'cloud', matches: (t) => !!t.cloud };
+const topics = [staff, pki, cloudflare];
 const sections = [office, ...topics, ...groups];
 const group = (id) => sections.find((g) => g.id === id);
 const officeIDs = new Set(officeGroups.map((g) => g.id));
 const inOffice = (t) => officeIDs.has(t.group);
 function inCategory(t) {
   if (category === office.id) return inOffice(t);
+  if (category === 'cloudflare' && cfPath) return t.cloud?.paths.includes(cfPath);
   const topic = topics.find((s) => s.id === category);
   if (topic) return topic.matches(t);
   return !category || category === t.group;
@@ -161,6 +163,7 @@ function starDetail(t) {
   if (!t.github) return '<p class="signal">Brak porównywalnego publicznego repozytorium na GitHubie.</p>';
   const source = link(t.github, 'https://github.com/' + t.github);
   const scope = {
+    'cloudflare-tunnel': 'Otwarty łącznik cloudflared. Licznik dotyczy tylko klienta.',
     tux: 'Jądro Linux',
     proxmox: 'Kopia kodu panelu i API',
     'proxmox-backup-server': 'Kopia kodu serwera i klienta',
@@ -230,6 +233,7 @@ const saved = restoredIDs('saved'),
   done = restoredIDs('done');
 let view = current(),
   category = '',
+  cfPath = '',
   officeExpanded = true,
   q = '',
   f = filters(),
@@ -277,6 +281,7 @@ function filtered() {
         t.id,
         t.role,
         t.license,
+        t.cloud ? 'cloud flare chmura cf ' + t.cloud.keywords : '',
         g.en || g.keywords,
         g.id,
         g.title,
@@ -314,6 +319,7 @@ function filtered() {
     );
     // Wyszukiwanie „step” nie powinno zwracać całej kategorii „dostęp”.
     return tokens.every((token) => {
+      if (token === 'cf') return !!t.cloud;
       if (token === 'ca') return pki.matches(t);
       if (token === 'step') return /\bstep/.test(hay);
       return hay.includes(token);
@@ -340,7 +346,7 @@ function header() {
   const [title, subtitle] = {
     mapa: [
       'Roadmapa administratora IT',
-      'Open source i certyfikaty online dla administratora biura do 50 osób.',
+      'Open source, usługi chmurowe i certyfikaty online dla administratora małej firmy.',
     ],
     certyfikaty: [
       'Certyfikaty online',
@@ -419,13 +425,15 @@ function score(t) {
 function badge(type, label = types[type]) {
   return `<span class="badge type-${type}">${icon(typeIcon[type], 15)}${label}</span>`;
 }
-const logo = (t) => `<img class="logo logo-${t.id}" width="40" height="40" alt="" src="${brands[t.id]}">`;
+const logo = (t) =>
+  `<img class="logo logo-${t.id}" width="40" height="40" alt="" src="${brands[t.cloud ? 'cloudflare' : t.id]}">`;
 function bookmark(t) {
   const on = saved.has(t.id),
     label = on ? 'Usuń z planu' : 'Dodaj do planu';
   return `<button class="save" data-save="${t.id}" aria-pressed="${on}" aria-label="${label} · ${t.name}" title="${label}">${icon('bookmark', 19)}</button>`;
 }
 function licenseTag(t) {
+  if (t.cloud) return `<span class="non-oss cf-tag" title="Usługa chmurowa poza OSS">${t.cloud.limit}</span>`;
   if (t.paid) return '<span class="paid">Płatne</span>';
   if (t.id === 'pingcastle') return '<span class="non-oss">Tylko wewnętrznie</span>';
   return t.oss ? '' : '<span class="non-oss">0 zł · poza OSS</span>';
@@ -470,16 +478,16 @@ function details(t) {
     g = group(t.group);
   return `<section class="details" id="details" aria-label="Szczegóły · ${t.name}">
  <div class="detail-title"><div>${logo(t)}<h3>${t.name}</h3>${licenseTag(t)}</div><button data-close-card aria-label="Zwiń opis">${icon('x', 20)}</button></div>
- <div class="meta">${g.title} · ${levels[t.level]} · ${t.oss ? 'Bezpłatne OSS · ' + t.license : t.license}</div>
+ <div class="meta">${g.title} · ${levels[t.level]} · ${t.cloud ? 'Usługa chmurowa poza OSS' : t.oss ? 'Bezpłatne OSS · ' + t.license : t.license}</div>
  ${studyLink(t)}
  <div class="detail-body"><div><h4>Rola w firmie</h4><p>${t.why}</p>
  <div class="breakdown">${metrics.map(([i, s, c], k) => `<div class="${c}">${icon(i, 16)}${s}<b>${t.scores[k]}/10</b></div>`).join('')}</div>
  ${starDetail(t)}
  <div class="links">${link('Strona projektu', t.url)}${links(t.refs)}</div>
  <div class="proof"><h4>${icon('folder-open', 17)} Zadanie do portfolio</h4><p>${t.proof}</p></div>
- </div><div><h4>Jak potwierdzić umiejętności?</h4>
+ </div><div>${cloudOffer(t)}<h4>Jak potwierdzić umiejętności?</h4>
  ${cs.some((c) => c.related) && !cs.some((c) => !c.related) ? '<p>To ścieżka pokrewna. Nie potwierdzono odrębnego poświadczenia online dla tej edycji. W CV wpisz dokładną nazwę programu.</p>' : ''}
- ${cs.length ? cs.map((c) => credentialRow(c)).join('') : '<p>Nie potwierdzono poświadczenia online dla tej edycji. ' + (extra[t.id] || 'Pokaż opis wdrożenia i rezultat zadania z portfolio. W CV umieść je w sekcji projektów.') + '</p>'}
+ ${cs.length ? cs.map((c) => credentialRow(c)).join('') : '<p>Nie potwierdzono ' + (t.cloud ? 'ogólnodostępnego poświadczenia online dla tej usługi. ' : 'poświadczenia online dla tej edycji. ') + (extra[t.id] || 'Pokaż opis wdrożenia i rezultat zadania z portfolio. W CV umieść je w sekcji projektów.') + '</p>'}
  </div></div>
  <div class="detail-bottom"><button class="control" data-save="${t.id}">${icon('bookmark', 16)}${saved.has(t.id) ? 'Usuń z planu' : 'Dodaj do planu'}</button>
  <button class="primary" data-done="${t.id}">${icon('check', 16)}${done.has(t.id) ? 'Cofnij ukończenie' : 'Oznacz jako ukończone'}</button>
@@ -502,6 +510,71 @@ function officeGuide() {
     <div class="office-shortcuts">${links}</div>
     ${remaining ? `<button class="control" data-office-pack>${icon('bookmark', 16)} Dodaj do planu (${remaining})</button>` : `<a href="#plan" data-nav="plan">${icon('circle-check', 17)} Zestaw w planie ${icon('arrow-right', 16)}</a>`}
   </section>`;
+}
+const cfUsage = { seats: 50, storage: 10, writes: 0, reads: 0 };
+const cfUsd = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function cfPriceResult() {
+  const quote = cloudflareCosts(cfUsage);
+  if (!quote) return '<span>Wpisz poprawne wartości w polach kalkulatora.</span>';
+  return `<strong>${cfUsd.format(quote.total)} USD</strong><span>Zero Trust ${cfUsd.format(quote.zero)} · R2 ${cfUsd.format(quote.r2)}</span>`;
+}
+function cfSeatMessage() {
+  const n = cfUsage.seats;
+  if (!Number.isInteger(n)) return 'Wpisz liczbę osób od 0 do 10 000.';
+  if (n > 50)
+    return `Free zablokuje logowanie kolejnych osób. Symulacja zakłada świadome przejście na Pay-as-you-go dla całego zespołu (${n} × 7 USD). Cloudflare nie włączy tego planu automatycznie.`;
+  return n === 50
+    ? '50 z 50 miejsc Free. Ta sama osoba w Access i Gateway zajmuje jedno miejsce. Dodatkowy konsultant logujący się do Access potrzebuje kolejnego.'
+    : `Wykorzystanie puli Free wynosi ${n} z 50 miejsc. Tę samą tożsamość w Access i Gateway policz tylko raz.`;
+}
+function cfInput(key, label, max, step = 1) {
+  return `<label>${label}<input type="number" inputmode="${step === 1 ? 'numeric' : 'decimal'}" data-usage="${key}" min="0" max="${max}" step="${step}" required value="${cfUsage[key] ?? ''}"></label>`;
+}
+function cfGuide(items) {
+  if (view !== 'mapa' || category !== 'cloudflare') return '';
+  const path = cfPaths[cfPath];
+  const choices = [['', 'Wszystkie'], ...Object.entries(cfPaths).map(([id, p]) => [id, p.title])];
+  const links = (path?.start || ['dns', 'waf', 'access', 'tunnel', 'r2'])
+    .map((id) => items.find((t) => t.id === 'cloudflare-' + id))
+    .filter(Boolean)
+    .map(
+      (t) =>
+        `<button data-jump="${t.id}">${t.name.replace(/^Cloudflare /, '')} ${icon('arrow-right', 14)}</button>`,
+    )
+    .join('');
+  return `<section class="topic-guide cf-guide" aria-labelledby="cf-heading">
+    <div class="cf-title"><img src="${brands.cloudflare}" width="42" height="24" alt=""><h2 id="cf-heading">Cloudflare w małej firmie</h2><span>Chmura poza OSS</span></div>
+    <div class="cf-tabs" role="group" aria-label="Zastosowanie usług Cloudflare">${choices.map(([id, label]) => `<button data-cf-path="${id}" aria-pressed="${cfPath === id}">${label}</button>`).join('')}</div>
+    <p>${path?.intro || 'Do ochrony strony zacznij od DNS i WAF. Do zdalnego dostępu do portalu pracowników połącz Access z Tunnel. Jeśli potrzebujesz drugiej lokalizacji na kopie, sprawdź koszt R2.'}</p>
+    ${links ? `<div class="cf-shortcuts">Przejdź do karty ${links}</div>` : ''}
+    <div class="cf-budget">
+      <div class="cf-fields">
+        <h3>${icon('tag', 17)} Koszt miesięczny<small>Zero Trust + R2 Standard</small></h3>
+        ${cfInput('seats', 'Osoby w Zero Trust', 10000)}
+        ${cfInput('storage', 'R2 · GB-mies.', 1000000, 'any')}
+        <output id="cf-price" aria-label="Szacowany koszt miesięczny" aria-live="polite">${cfPriceResult()}</output>
+      </div>
+      <p id="cf-seats" aria-live="polite">${cfSeatMessage()}</p>
+      <details id="cf-rates"${$('#cf-rates')?.open ? ' open' : ''}><summary>Stawki i liczba operacji R2</summary>
+        <div class="cf-requests">${cfInput('writes', 'Operacje A / mies. (np. zapis)', 10000000000)}${cfInput('reads', 'Operacje B / mies. (np. odczyt)', 10000000000)}</div>
+        <p>Wpisz liczbę operacji w sztukach. R2 Standard daje miesięcznie 10 GB-mies., 1 mln A i 10 mln B bez opłat. Powyżej limitu płacisz za rozpoczęte jednostki po 0,0185 USD za GB-mies., 4,50 USD za mln A i 0,36 USD za mln B. Transfer wychodzący z R2 jest darmowy. Średnią z dziennych szczytów zajętości policz ze wszystkimi wersjami kopii.</p>
+        <p>Symulacja dla nowych subskrypcji od 1.01.2027, do 100 tys. zasobników R2. Wcześniejsze subskrypcje bez przerwy w usłudze zachowują stawkę 0,015 USD za GB-mies. do zmiany 15.03.2027. Ceny przed podatkami, bez domeny, serwerów i dodatków. Pula 50 osób obejmuje łącznie Access i Gateway. Przy 51 osobach plan za 7 USD za miejsce kosztuje 357 USD miesięcznie. Wpisz 0, jeśli nie używasz danej usługi.</p>
+        <div class="links">${link('Cennik Zero Trust', cfZero)}${link('Liczenie miejsc', cfSeats)}${link('Cennik R2', cfR2)}</div>
+      </details>
+    </div>
+    <details id="cf-client"${$('#cf-client')?.open ? ' open' : ''}><summary>Wdrożenie u klienta i ograniczenia planu Free</summary>
+      <p><b>Konto klienta.</b> Poproś, aby klient sam założył konto, zachował dostęp właściciela i nadał Ci minimalne uprawnienia. Włączcie MFA. Rozliczaj pracę wdrożeniową. Bez wyraźnej pisemnej zgody Cloudflare warunki samoobsługowe wykluczają zakładanie kont w imieniu osób trzecich i odsprzedaż dostępu.</p>
+      <p><b>Dane i ciągłość pracy.</b> Nie zbieraj ani nie przetwarzaj danych kart kredytowych na witrynach korzystających z usług Free. Uzgodnij zakres danych, warunki powierzenia i procedurę awaryjną. Zero Trust Free nie obejmuje gwarancji dostępności SLA. Przećwicz niezależny dostęp awaryjny do systemów krytycznych.</p>
+      <div class="links">${link('Regulamin § 2.2.1', cfTerms)}${link('Nadawanie uprawnień', cfDocs + '/fundamentals/manage-members/manage/')}${link('Przetwarzanie danych', 'https://www.cloudflare.com/cloudflare-customer-dpa/')}</div>
+    </details>
+  </section>`;
+}
+function cloudOffer(t) {
+  if (!t.cloud) return '';
+  return `<div class="cf-offer"><h4>${icon('tag', 16)} Koszt i limity · ${cfReview}</h4>
+    <p>${t.cloud.price}</p>
+    ${category === 'cloudflare' ? '<button data-budget>Przejdź do kalkulatora ' + icon('arrow-up', 15) + '</button>' : '<a href="#cloudflare">Cloudflare · kalkulator i warunki dla firm ' + icon('arrow-right', 15) + '</a>'}
+    </div>`;
 }
 function pkiGuide(items) {
   if (view !== 'mapa') return '';
@@ -570,6 +643,7 @@ function toolGroup(g, ts) {
   const source = g.page ? `<small>${g.id}</small>` : '';
   return `<section class="group ${g.color}" id="group-${g.id}"><h2><span>${icon(g.icon, 19)}${g.title}${source}</span></h2>
  ${category === g.id || category === office.id ? `<div class="intro-group">${g.intro} ${g.page ? link(g.en, taxonomy + '#page=' + g.page) : ''}</div>` : ''}
+ ${g.id === 'DSP' && !category && view === 'mapa' && ts.some(cloudflare.matches) ? '<div class="intro-group"><a href="#cloudflare">Cloudflare dla firmy · limity i kalkulator kosztów ' + icon('arrow-right', 15) + '</a></div>' : ''}
  ${g.id === 'TRN' && !category && view === 'mapa' ? '<div class="intro-group"><a href="#pracownicy">Szkolenia pracowników i symulacje phishingu ' + icon('arrow-right', 15) + '</a></div>' : ''}
  ${g.id === 'IAM' && !category && view === 'mapa' && ts.some(pki.matches) ? '<div class="intro-group"><a href="#pki">Jak wybrać lokalny urząd certyfikacji? ' + icon('arrow-right', 15) + '</a></div>' : ''}
  <div class="branches">${rows}</div></section>`;
@@ -583,6 +657,12 @@ function results() {
     ? `<span>${category ? group(category).title + ' · ' : ''}Wyniki (${items.length})</span><button data-clear>Wyczyść ${icon('x', 15)}</button>`
     : '';
   $('#count').textContent = 'Liczba wyników: ' + items.length;
+  if (!items.length && category === 'cloudflare') {
+    $('#results').innerHTML =
+      cfGuide(items) +
+      `<div class="blank"><h2>Brak pasujących usług</h2><p>${f.software ? 'Cloudflare to usługi chmurowe poza OSS, także z otwartym łącznikiem cloudflared. Wyłącz filtr OSS, by zobaczyć karty.' : 'Sprawdź wyszukiwanie i filtry. Dla kart Cloudflare dostępne są zadania do portfolio.'}</p><button class="primary" data-reset-cloud>Wyczyść filtry i wyszukiwanie</button></div>`;
+    return;
+  }
   if (!items.length) {
     $('#results').innerHTML =
       (category === 'TRN' || category === 'OFFSEC' ? staffGuide() : '') +
@@ -597,7 +677,7 @@ function results() {
       '</div>';
     return;
   }
-  const guide = officeGuide() + staffGuide() + pkiGuide(items);
+  const guide = officeGuide() + staffGuide() + pkiGuide(items) + cfGuide(items);
   if (!diagram()) {
     $('#results').innerHTML = guide + combinedList(items);
     return;
@@ -663,7 +743,7 @@ function filterDialog() {
  ${view === 'plan' ? select('done', 'Status zadania', { yes: 'Ukończone', no: 'Do zrobienia' }) : ''}
  <label class="checkbox"><input type="checkbox" name="direct" ${f.direct ? 'checked' : ''}>Tylko poświadczenia bezpośrednio związane z narzędziem</label>
  <label class="checkbox"><input type="checkbox" name="software" ${f.software ? 'checked' : ''}>Tylko bezpłatne oprogramowanie OSS</label>
- <p class="hint">Filtr OSS ukrywa płatny backup Veeam, zamknięty Purple Knight oraz PingCastle Community, który jest bezpłatny tylko na własne potrzeby. Kursy i egzaminy rozlicza się osobno.</p>
+ <p class="hint">Filtr OSS ukrywa usługi Cloudflare, płatny backup Veeam, zamknięty Purple Knight oraz PingCastle Community, który jest bezpłatny tylko na własne potrzeby. Kursy i egzaminy rozlicza się osobno.</p>
  <div class="modal-foot"><button type="button" class="control" data-reset>Resetuj</button><button class="primary" type="submit">Zastosuj filtry</button></div></form>`,
   );
   const form = $('#filters');
@@ -705,7 +785,7 @@ function method() {
  <h3>Poświadczenia i opłaty</h3>
  ${['Certyfikacja z egzaminem zdalnym. Przy LibreOffice komisja ocenia portfolio i prowadzi rozmowę online w uzgodnionym terminie.', 'Dokument ukończenia kursu online.', 'Odznaka za naukę online.', 'Nie potwierdzono poświadczenia online dla tej edycji. Karta zawiera zadanie pokazujące umiejętności.'].map((s, i) => `<p>${badge(Object.keys(types)[i])} ${s}</p>`).join('')}
  <p>Karta pokazuje jeden typ skrótowo. Rozwiń opis, aby zobaczyć wszystkie opcje. Poświadczenie pokrewne dotyczy innej edycji lub szerszej kompetencji. Brak potwierdzenia nie przesądza o braku ofert.</p>
- <p>Poza OSS są trzy oznaczone pozycje. Purple Knight Community ma zamknięty kod i jest bezpłatny. PingCastle Community udostępnia kod, ale bezpłatna licencja obejmuje audyt własnej organizacji. Audyt klienta wymaga osobnej płatnej licencji. Veeam to płatny backup. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
+ <p>Usługi Cloudflare są poza OSS, także przy zerowym koszcie w ramach limitu. Zakres planów i opłaty opisano w kartach. Purple Knight Community ma zamknięty kod i jest bezpłatny. PingCastle Community udostępnia kod, ale bezpłatna licencja obejmuje audyt własnej organizacji. Audyt klienta wymaga osobnej płatnej licencji. Veeam to płatny backup. Serwer, wsparcie, praca i egzaminy mogą kosztować. Przed zakupem sprawdź wersję egzaminu, cenę z VAT, język, wymagania sprzętowe i zdalne terminy w Polsce.</p>
  <h3>Taksonomia i źródła</h3>
  <p>„Szkolenia pracowników” łączą symulacje phishingu z testów zabezpieczeń (OFFSEC) i naukę w ramach szkoleń (TRN). Widok „Lokalne CA (PKI)” pokazuje narzędzia z kategorii ${link('Tożsamość i dostęp (IAM)', taxonomy + '#page=10')}. Każde narzędzie liczymy raz.</p>
  <p>${link('ECSO / The Cyberhive Europe', taxonomy + '#page=7')} wyłącza z taksonomii rozwiązania, których głównym celem jest ogólna obsługa IT lub praca w aplikacji (slajd 7). Dlatego Fundamenty IT, Obsługa IT oraz sześć grup w sekcji Biuro i współpraca są dodatkiem do 12 kategorii bezpieczeństwa. O przypisaniu decyduje główne zastosowanie. Przykładowo poczta należy do biura, a filtrowanie spamu do detekcji i reakcji.</p>
@@ -732,6 +812,14 @@ function exportPlan() {
     lines.push('## ' + g.title, '');
     for (const t of ts) {
       lines.push(`- [${done.has(t.id) ? 'x' : ' '}] [${t.name}](${t.url}) — ${t.license}`, '  - ' + t.proof);
+      if (t.cloud)
+        lines.push(
+          '  - Koszt i limity (' + cfReview + ') · ' + t.cloud.price,
+          '  - ' +
+            Object.entries(t.refs)
+              .map(([label, url]) => '[' + label + '](' + url + ')')
+              .join(' · '),
+        );
       for (const c of courseList(t.id))
         lines.push(
           '  - [' +
@@ -755,11 +843,13 @@ function exportPlan() {
 }
 function clear() {
   category = '';
+  cfPath = '';
   f = filters();
   expanded = '';
   q = '';
 }
 function mapRoute() {
+  if (category === 'cloudflare' && cfPath) return '#cloudflare/' + cfPath;
   if (category === office.id) return '#biuro';
   if (officeIDs.has(category)) return '#biuro/' + category;
   if (topics.some((s) => s.id === category)) return '#' + category;
@@ -797,6 +887,12 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'list-field') sortList(e.target.value, '#list-field');
 });
 document.addEventListener('input', (e) => {
+  if (e.target.hasAttribute('data-usage')) {
+    const field = e.target;
+    cfUsage[field.dataset.usage] = field.validity.valid ? field.valueAsNumber : null;
+    $('#cf-price').innerHTML = cfPriceResult();
+    $('#cf-seats').textContent = cfSeatMessage();
+  }
   if (e.target.id === 'query') {
     q = e.target.value;
     expanded = '';
@@ -824,6 +920,20 @@ document.addEventListener('click', (event) => {
       button.setAttribute('aria-expanded', String(officeExpanded));
       button.closest('.office-menu').querySelector('.office-rows').hidden = !officeExpanded;
     }
+  } else if ('budget' in d) {
+    $('.cf-budget').scrollIntoView({ block: 'center' });
+    $('[data-usage=seats]').focus({ preventScroll: true });
+  } else if ('resetCloud' in d) {
+    q = '';
+    f = filters();
+    render();
+    $('#query').focus();
+  } else if ('cfPath' in d) {
+    cfPath = d.cfPath;
+    expanded = '';
+    history.replaceState(null, '', mapRoute());
+    results();
+    $('[data-cf-path="' + cfPath + '"]').focus({ preventScroll: true });
   } else if ('jump' in d) {
     if (expanded !== d.jump) setExpanded(d.jump);
     const card = $('#card-' + d.jump);
@@ -838,6 +948,7 @@ document.addEventListener('click', (event) => {
   else if ('cat' in d) {
     if (modal.open) modal.close();
     category = d.cat;
+    cfPath = '';
     if (category === office.id) officeExpanded = true;
     expanded = '';
     if (view === 'mapa') history.replaceState(null, '', mapRoute());
@@ -952,7 +1063,13 @@ function restorePage() {
   if (location.hash === '#lista') mode = 'list';
   else if (location.hash === '#mapa') mode = 'map';
   else if (topics.some((s) => '#' + s.id === location.hash)) category = location.hash.slice(1);
-  else if (location.hash === '#biuro') category = office.id;
+  else if (
+    location.hash.startsWith('#cloudflare/') &&
+    Object.hasOwn(cfPaths, location.hash.slice('#cloudflare/'.length))
+  ) {
+    category = 'cloudflare';
+    cfPath = location.hash.slice('#cloudflare/'.length);
+  } else if (location.hash === '#biuro') category = office.id;
   else if (location.hash.startsWith('#biuro/') && officeIDs.has(location.hash.slice(7)))
     category = location.hash.slice(7);
   if (category === office.id || officeIDs.has(category)) officeExpanded = true;

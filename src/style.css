@@ -2602,3 +2602,226 @@ select {
     gap: 5px;
   }
 }
+
+/* Usługi Cloudflare i kalkulator dla małej firmy. */
+.cf-title,
+.cf-tabs,
+.cf-shortcuts,
+.cf-offer h4,
+.cf-offer button,
+.cf-offer a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cf-title span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--sub);
+}
+.cf-tabs {
+  gap: 6px;
+  margin: 16px 0 12px;
+}
+.cf-tabs button {
+  padding: 7px 12px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 550;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.cf-tabs button[aria-pressed='true'] {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+.dark .cf-tabs button[aria-pressed='true'] {
+  background: #2559db;
+}
+.cf-tabs button:hover {
+  border-color: var(--link);
+}
+.cf-shortcuts {
+  margin: 7px 0 12px;
+  color: var(--sub);
+  font-size: 12px;
+  gap: 4px 14px;
+}
+.cf-shortcuts button,
+.cf-offer button,
+.cf-offer a {
+  color: var(--link);
+  font-size: 13px;
+  gap: 4px;
+  font-weight: 600;
+  min-height: 28px;
+}
+.cf-shortcuts button:hover,
+.cf-offer button:hover {
+  text-decoration: underline;
+}
+.cf-budget {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 16px 18px 12px;
+}
+.cf-fields,
+.cf-requests {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.3fr) repeat(2, minmax(112px, 1fr)) minmax(175px, 1.35fr);
+  align-items: center;
+  gap: 14px;
+}
+.cf-fields h3 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+.cf-fields h3 .i {
+  margin-right: 6px;
+  vertical-align: -3px;
+  color: var(--link);
+}
+.cf-fields small,
+#cf-price span {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.cf-budget label {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 550;
+}
+.cf-budget input {
+  display: block;
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  margin-top: 3px;
+}
+.cf-budget input:invalid {
+  border-color: #d94d3b;
+}
+#cf-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#cf-price strong {
+  color: var(--link);
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.cf-budget #cf-seats {
+  margin: 12px 0 10px;
+  font-size: 12.5px;
+}
+.cf-guide .cf-budget details,
+.cf-guide #cf-client {
+  border: 0;
+  padding-top: 0;
+}
+.cf-requests {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin: 12px 0;
+}
+.cf-offer {
+  background: var(--canvas);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.cf-offer a,
+.cf-offer button {
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+  justify-content: start;
+  margin-top: 9px;
+}
+.cf-offer h4 .i {
+  color: var(--link);
+}
+.non-oss.cf-tag {
+  color: #854008;
+  background: #fff0dd;
+}
+.dark .non-oss.cf-tag {
+  color: #ffc78b;
+  background: #452d20;
+}
+@media (max-width: 1160px) {
+  .cf-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cf-fields h3 {
+    grid-column: span 2;
+  }
+  .cf-fields small {
+    display: inline;
+    margin-left: 10px;
+  }
+  #cf-price {
+    grid-column: span 2;
+    text-align: left;
+  }
+}
+@media (max-width: 720px) {
+  .cf-title {
+    gap: 6px;
+  }
+  .cf-title img {
+    width: 31px;
+    height: 20px;
+  }
+  .cf-title h2 {
+    font-size: 16px;
+    flex: 1;
+  }
+  .cf-title span {
+    width: 100%;
+    margin-left: 37px;
+  }
+  .cf-tabs button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .cf-fields small {
+    display: block;
+    margin-left: 0;
+  }
+  .cf-budget {
+    padding: 13px;
+  }
+  .cf-budget input {
+    font-size: 16px;
+  }
+  .cf-fields {
+    align-items: end;
+  }
+  .cf-shortcuts {
+    gap: 3px 12px;
+  }
+  .cf-shortcuts button {
+    min-height: 32px;
+  }
+}
